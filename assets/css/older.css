@@ -1,0 +1,12 @@
+/* Short pages at the addresses of the retired older pages.
+   Linked after snptx.css. Written for tools/build_older_pages.py. */
+
+.hero.moved { padding: 72px 0 80px; }
+.hero.moved h1 { font-size: clamp(2.2rem, 4.2vw, 3.4rem); }
+.hero.moved .lede { margin-top: 22px; max-width: 40em; font-size: clamp(1.12rem, 1.5vw, 1.3rem); line-height: 1.5; }
+.hero.moved .go { margin-top: 30px; }
+.hero.moved .btn.primary { background: #eef2f4; border-color: #eef2f4; color: #101a21; font-size: 1rem; padding: 10px 20px; }
+.hero.moved .btn.primary:hover { background: #ffffff; border-color: #ffffff; }
+.hero.moved .go { display: flex; flex-wrap: wrap; gap: 12px; }
+.hero.moved .btn:not(.primary) { background: transparent; border-color: #a3b0ba; color: #eef2f4; font-size: 1rem; padding: 10px 20px; }
+.hero.moved .btn:not(.primary):hover { border-color: #eef2f4; }

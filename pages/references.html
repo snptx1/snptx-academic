@@ -3,474 +3,179 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0d1117">
-<meta name="description" content="SNPTX bibliography: literature underwriting the framework's claims on reproducibility, experimental design, uncertainty, causal inference, graph learning, multimodal fusion, and biomedical foundation models.">
-<title>SNPTX - References</title>
-<style>
-  :root {
-    color-scheme: dark;
-    --border: #30363d;
-    --text-primary: #e6edf3;
-    --text-secondary: #8b949e;
-    --text-tertiary: #6e7681;
-    --accent-blue: #58a6ff;
-    --accent-green: #3fb950;
-    --accent-orange: #d29922;
-    --accent-purple: #bc8cff;
-    --font-stack: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif;
-    --font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
-  }
-
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  body {
-    background:
-      radial-gradient(circle at top left, rgba(88,166,255,0.08), transparent 28%),
-      radial-gradient(circle at top right, rgba(188,140,255,0.06), transparent 24%),
-      linear-gradient(180deg, #0d1117 0%, #0f1620 100%);
-    color: var(--text-primary);
-    font-family: var(--font-stack);
-    line-height: 1.6;
-    padding: 40px 24px 80px;
-  }
-  .page { max-width: 1180px; margin: 0 auto; }
-
-  /* ---- Shared shell (matches architecture / index) ---- */
-  .top-nav {
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    gap: 6px 14px;
-    margin-bottom: 18px;
-    padding: 12px 0 16px;
-    background: transparent;
-    border-bottom: 1px solid rgba(48,54,61,0.85);
-    transition: background-color 180ms ease, box-shadow 180ms ease;
-  }
-
-  .top-nav.scrolled {
-    background: linear-gradient(180deg, rgba(13,17,23,0.96) 0%, rgba(13,17,23,0.82) 72%, rgba(13,17,23,0) 100%);
-  }
-  .top-nav a {
-    color: var(--text-secondary);
-    text-decoration: none;
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    white-space: nowrap;
-    padding: 7px 0;
-    border-bottom: 1px solid transparent;
-  }
-  .top-nav a.nav-brand { color: var(--text-primary); font-weight: 700; }
-  .top-nav a:hover,
-  .top-nav a.active { color: var(--text-primary); border-bottom-color: rgba(88,166,255,0.75); }
-
-  .page-header { margin-bottom: 32px; padding-bottom: 20px; border-bottom: 1px solid var(--border); }
-  .page-header h1 { font-size: 30px; font-weight: 800; letter-spacing: -0.04em; margin-bottom: 8px; }
-  .page-header p { max-width: 840px; color: var(--text-secondary); font-size: 15px; }
-
-  .draft {
-    background: rgba(13,17,23,0.72);
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    overflow: hidden;
-    margin-bottom: 28px;
-    box-shadow: 0 20px 60px rgba(0,0,0,0.28);
-  }
-  .draft-meta {
-    display: flex;
-    justify-content: space-between;
-    gap: 16px;
-    align-items: center;
-    padding: 18px 24px;
-    border-bottom: 1px solid var(--border);
-    background: rgba(22,27,34,0.88);
-  }
-  .draft-meta h2 { font-size: 18px; font-weight: 700; }
-  .draft-meta p { color: var(--text-secondary); font-size: 13px; max-width: 760px; }
-  .badge {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--accent-blue);
-    background: rgba(88,166,255,0.10);
-    border: 1px solid rgba(88,166,255,0.28);
-    border-radius: 999px;
-    padding: 5px 10px;
-    white-space: nowrap;
-  }
-
-  .section-block { padding: 28px 32px; }
-  .section-divider { border-top: 1px solid rgba(48,54,61,0.78); }
-
-  .eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 14px;
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--accent-green);
-  }
-  .eyebrow::before { content: ""; width: 28px; height: 1px; background: rgba(63,185,80,0.75); }
-  .label {
-    font-family: var(--font-mono);
-    font-size: 10px;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    margin-bottom: 8px;
-    color: var(--accent-blue);
-  }
-
-  /* ---- Page-specific: orientation + index + reference list ---- */
-  .orientation { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(260px, 0.9fr); gap: 24px; align-items: start; }
-  .orientation h3 { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 12px; }
-  .orientation p { color: var(--text-secondary); font-size: 14px; line-height: 1.7; max-width: 68ch; }
-  .orientation p + p { margin-top: 10px; }
-
-  .index-card {
-    background: rgba(22,27,34,0.82);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 16px 18px;
-  }
-  .index-card .label { color: var(--accent-green); }
-  .index-card h4 { font-size: 14px; margin-bottom: 10px; }
-  .index-list { list-style: none; display: grid; gap: 6px; }
-  .index-list a {
-    color: var(--text-secondary);
-    text-decoration: none;
-    font-size: 13px;
-    display: flex;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 4px 0;
-    border-bottom: 1px dashed transparent;
-  }
-  .index-list a:hover { color: var(--text-primary); border-bottom-color: rgba(88,166,255,0.4); }
-  .index-list .count { font-family: var(--font-mono); font-size: 11px; color: var(--text-tertiary); }
-
-  .ref-section { padding: 28px 32px; }
-  .ref-section + .ref-section { border-top: 1px solid rgba(48,54,61,0.6); }
-  .ref-section header { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 16px; }
-  .ref-section h3 {
-    font-size: 17px;
-    font-weight: 700;
-    letter-spacing: -0.01em;
-    color: var(--text-primary);
-  }
-  .ref-section .group-meta {
-    font-family: var(--font-mono);
-    font-size: 10px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--text-tertiary);
-  }
-  .ref-section .group-note {
-    color: var(--text-secondary);
-    font-size: 13px;
-    line-height: 1.65;
-    max-width: 78ch;
-    margin-bottom: 16px;
-  }
-
-  ol.reflist {
-    list-style: none;
-    counter-reset: refcount var(--start, 0);
-    display: grid;
-    gap: 12px;
-    max-width: 82ch;
-  }
-  ol.reflist > li {
-    counter-increment: refcount;
-    position: relative;
-    padding: 4px 0 4px 44px;
-    color: var(--text-primary);
-    font-size: 14px;
-    line-height: 1.7;
-    scroll-margin-top: 80px;
-  }
-  ol.reflist > li::before {
-    content: "[" counter(refcount) "]";
-    position: absolute;
-    left: 0;
-    top: 4px;
-    width: 36px;
-    font-family: var(--font-mono);
-    font-size: 12px;
-    color: var(--text-tertiary);
-    text-align: right;
-    padding-right: 8px;
-  }
-  ol.reflist em { color: var(--text-primary); font-style: italic; }
-  ol.reflist .auth { color: var(--text-primary); }
-  ol.reflist .meta { color: var(--text-secondary); }
-  ol.reflist a { color: var(--accent-blue); text-decoration: none; border-bottom: 1px solid rgba(88,166,255,0.28); }
-  ol.reflist a:hover { border-bottom-color: var(--accent-blue); }
-  ol.reflist > li:target {
-    background: rgba(88,166,255,0.08);
-    border-radius: 8px;
-    box-shadow: inset 0 0 0 1px rgba(88,166,255,0.32);
-  }
-
-  .scope-note {
-    margin: 24px 32px 28px;
-    padding: 14px 18px;
-    background: rgba(13,17,23,0.5);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    color: var(--text-secondary);
-    font-size: 12.5px;
-    line-height: 1.65;
-  }
-  .scope-note .label { color: var(--accent-orange); margin-bottom: 6px; }
-
-  /* ---- Footer (matches architecture) ---- */
-  .site-footer { display: grid; gap: 18px; margin-top: 36px; padding-top: 20px; border-top: 1px solid rgba(48,54,61,0.85); }
-  .site-footer-grid { display: grid; grid-template-columns: minmax(140px, 0.65fr) minmax(360px, 1.5fr) minmax(250px, 1fr); gap: 18px 24px; align-items: start; }
-  .site-footer .label { color: #58a6ff; font-size: 10px; }
-  .site-footer p { color: #c9d1d9; font-size: 12px; line-height: 1.5; }
-  .site-footer p.muted, .site-footer a.muted { color: #8b949e; }
-  .site-footer .sitemap { display: grid; grid-template-columns: repeat(3, minmax(96px, 1fr)); gap: 5px 16px; }
-  .site-footer .sitemap a { color: #e6edf3; text-decoration: none; width: fit-content; }
-  .site-footer-bottom { padding-top: 12px; border-top: 1px solid rgba(48,54,61,0.72); color: #8b949e; font-size: 11px; text-align: right; }
-
-  @media (max-width: 1100px) {
-    .orientation, .site-footer-grid { grid-template-columns: 1fr; }
-  }
-  @media (max-width: 760px) {
-    body { padding: 24px 14px 40px; }
-    .draft-meta { display: block; }
-    .draft-meta .badge { display: inline-block; margin-top: 12px; }
-    .section-block, .ref-section { padding: 22px 18px; }
-    .scope-note { margin: 20px 18px 24px; }
-    .ref-section header { flex-direction: column; align-items: flex-start; gap: 4px; }
-    ol.reflist > li { padding-left: 38px; font-size: 13.5px; }
-  }
-</style>
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f5f6f2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1519" media="(prefers-color-scheme: dark)">
+<meta name="description" content="The SNPTX Generative AI statement and bibliography.">
+<title>SNPTX references</title>
+<link rel="icon" type="image/png" href="../assets/brand/favicon.png">
+<link rel="preload" href="../assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/snptx.css?v=3">
+<link rel="stylesheet" href="../assets/css/references.css?v=3">
 </head>
 <body>
-  <div class="page">
-    <nav class="top-nav" aria-label="SNPTX academic sections">
-      <a href="../index.html" class="nav-brand">SNPTX</a>
-      <a href="architecture.html">Architecture</a>
-      <a href="motivation.html">Motivation</a>
-      <a href="results.html">Results</a>
-      <a href="validation.html">Validation</a>
-      <a href="evidence.html">Evidence</a>
-      <a href="intelligence.html">Intelligence</a>
-      <a href="autonomous.html">Autonomous</a>
-      <a href="methodology.html">Methodology</a>
-      <a href="fusion.html">Fusion</a>
-      <a href="pilots.html">Pilots</a>
-      <a href="positioning.html">Positioning</a>
-      <a href="limitations.html">Limitations</a>
-      <a href="references.html" class="active">References</a>
-    </nav>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="draft-banner"><div class="wrap">This site is under development.</div></div>
 
-    <article class="draft">
-      <div class="draft-meta">
-        <div>
-          <h2>Bibliography</h2>
-          <p>Cited from the architecture, methodology, validation, evidence, fusion, and limitations pages. Entries within a group are alphabetical by first author.</p>
-        </div>
-        <div class="badge">25 entries</div>
+<nav class="site-nav" aria-label="Site">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="SNPTX home"><span class="brand-mark" aria-hidden="true"></span></a>
+    <ul>
+      <li><a href="research.html">Research</a></li>
+      <li><a href="system.html">System</a></li>
+      <li><a href="../index.html#preprints">Preprints</a></li>
+      <li><a href="capstone.html">Capstone</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="main">
+
+  <header class="hero dark refs" id="top">
+    <div class="wrap">
+      <div class="eyebrow">References</div>
+      <h1>Generative AI statement and bibliography</h1>
+    </div>
+  </header>
+
+  <section class="genai" id="generative-ai" aria-labelledby="generative-ai-h">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Disclosure</div>
+        <h2 id="generative-ai-h">Generative AI statement</h2>
+      </div>
+      <div class="prose">
+        <p>Generative AI tools, including GitHub Copilot and OpenAI Codex, assisted with code development, editorial revision, and checks of mathematical and computational consistency in the accompanying research materials.</p>
+        <p>The author retains responsibility for the manuscript, code, interpretations, citations, and disclosed limitations.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="bibliography" aria-labelledby="bibliography-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="bibliography-h">Bibliography</h2>
+        <ul class="jump" aria-label="Groups">
+          <li><a href="#g-manuscripts">SNPTX manuscripts</a></li>
+          <li><a href="#g-reproducibility">Reproducibility &amp; scientific method</a></li>
+          <li><a href="#g-design">Experimental design &amp; optimization</a></li>
+          <li><a href="#g-uncertainty">Uncertainty &amp; calibration</a></li>
+          <li><a href="#g-causal">Causal &amp; logical inference</a></li>
+          <li><a href="#g-graphs">Graph learning &amp; equivariance</a></li>
+          <li><a href="#g-fusion">Multimodal representation &amp; fusion</a></li>
+          <li><a href="#g-biomed">Biomedical foundation models &amp; network medicine</a></li>
+        </ul>
       </div>
 
-      <section class="section-block" id="orientation">
-        <div class="orientation">
-          <div>
-            <div class="eyebrow">How to read and cite this page</div>
-            <h3>Scope and citation convention</h3>
-            <p>The bibliography is the literature actually invoked elsewhere on the site. Each group corresponds to a recurring concern in the framework — reproducibility, design, uncertainty, causality, graphs, fusion, and biomedical grounding — in roughly the order those concerns appear across the pages.</p>
-            <p>Each entry has a stable anchor of the form <code style="font-family:var(--font-mono);font-size:12.5px;color:var(--text-primary);">#ref-author-year</code>. Other pages may link to a specific reference directly, e.g. <code style="font-family:var(--font-mono);font-size:12.5px;color:var(--text-primary);">references.html#ref-zitnik-2018</code>. Where a DOI or arXiv identifier is available it is linked inline.</p>
-          </div>
+      <div class="ref-group" id="g-manuscripts">
+        <header><h3 id="g-manuscripts-h">SNPTX manuscripts</h3><span class="count">2 entries</span></header>
+        <ol class="reflist" aria-labelledby="g-manuscripts-h">
+          <li id="ref-russell-2026a"><span class="auth">Russell, D. R.</span> (2026). Knowing what to measure and when to stop: an autonomous decision engine for molecular property discovery. <em>Public preprint, SNPTX</em>. <span class="ref-links"><a href="https://github.com/snptx1/snptx-repro-discovery/blob/main/preprint/MANUSCRIPT_calibrated_sequential_discovery.md">Manuscript</a><a href="../assets/preprints/sequential_discovery_preprint.pdf">PDF</a></span></li>
+          <li id="ref-russell-2026b"><span class="auth">Russell, D. R.</span> (2026). Molecular graph models for ADMET: multitask comparisons, ensemble probabilities, and retrospective sequential testing. <em>Public preprint, SNPTX</em>. <span class="ref-links"><a href="https://github.com/snptx1/snptx-repro-discovery/blob/main/preprint/dl_forward/MANUSCRIPT_learned_representations_admet.md">Manuscript</a><a href="../assets/preprints/learned_representations_preprint.pdf">PDF</a></span></li>
+        </ol>
+      </div>
 
-          <aside class="index-card" aria-label="Topic index">
-            <div class="label">Topic index</div>
-            <h4>Jump to a group</h4>
-            <ul class="index-list">
-              <li><a href="#generative-ai"><span>Generative AI statement</span><span class="count">Disclosure</span></a></li>
-              <li><a href="#g-reproducibility"><span>Reproducibility &amp; scientific method</span><span class="count">3</span></a></li>
-              <li><a href="#g-design"><span>Experimental design &amp; optimization</span><span class="count">5</span></a></li>
-              <li><a href="#g-uncertainty"><span>Uncertainty &amp; calibration</span><span class="count">3</span></a></li>
-              <li><a href="#g-causal"><span>Causal &amp; logical inference</span><span class="count">3</span></a></li>
-              <li><a href="#g-graphs"><span>Graph learning &amp; equivariance</span><span class="count">3</span></a></li>
-              <li><a href="#g-fusion"><span>Multimodal representation &amp; fusion</span><span class="count">3</span></a></li>
-              <li><a href="#g-biomed"><span>Biomedical foundation models &amp; network medicine</span><span class="count">5</span></a></li>
-            </ul>
-          </aside>
-        </div>
-      </section>
-
-      <section class="ref-section section-divider" id="generative-ai" aria-labelledby="generative-ai-h" style="scroll-margin-top:80px;">
-        <header>
-          <h3 id="generative-ai-h">Generative AI statement</h3>
-          <span class="group-meta">Disclosure</span>
-        </header>
-        <p class="group-note">Generative AI tools, including GitHub Copilot and OpenAI Codex, assisted with code development, editorial revision, and checks of mathematical and computational consistency in the accompanying research materials.</p>
-        <p class="group-note">The author retains responsibility for the manuscript, code, interpretations, citations, and disclosed limitations.</p>
-      </section>
-
-      <section class="ref-section section-divider" id="g-reproducibility" aria-labelledby="g-reproducibility-h">
-        <header>
-          <h3 id="g-reproducibility-h">Reproducibility &amp; scientific method</h3>
-          <span class="group-meta">3 entries</span>
-        </header>
-        <p class="group-note">Grounding for the framework's emphasis on declared interfaces, persisted artifacts, and explicit deployment scope.</p>
-        <ol class="reflist">
+      <div class="ref-group" id="g-reproducibility">
+        <header><h3 id="g-reproducibility-h">Reproducibility &amp; scientific method</h3><span class="count">3 entries</span></header>
+        <ol class="reflist" aria-labelledby="g-reproducibility-h">
           <li id="ref-baker-2016"><span class="auth">Baker, M.</span> (2016). 1,500 scientists lift the lid on reproducibility. <em>Nature</em>, <span class="meta">533, 452&ndash;454.</span> <a href="https://doi.org/10.1038/533452a">doi:10.1038/533452a</a></li>
           <li id="ref-hutson-2018"><span class="auth">Hutson, M.</span> (2018). Artificial intelligence faces reproducibility crisis. <em>Science</em>, <span class="meta">359(6377), 725&ndash;726.</span> <a href="https://doi.org/10.1126/science.359.6377.725">doi:10.1126/science.359.6377.725</a></li>
           <li id="ref-peirce-1903"><span class="auth">Peirce, C. S.</span> (1903). <em>Pragmatism as a Principle and Method of Right Thinking</em>. <span class="meta">SUNY Press (1997 ed.).</span></li>
         </ol>
-      </section>
+      </div>
 
-      <section class="ref-section" id="g-design" aria-labelledby="g-design-h">
-        <header>
-          <h3 id="g-design-h">Experimental design &amp; optimization</h3>
-          <span class="group-meta">5 entries</span>
-        </header>
-        <p class="group-note">Bayesian design, bandit theory, multi-objective search, and the algorithm-selection framing that motivate SNPTX's experimentation surface.</p>
-        <ol class="reflist">
+      <div class="ref-group" id="g-design">
+        <header><h3 id="g-design-h">Experimental design &amp; optimization</h3><span class="count">8 entries</span></header>
+        <ol class="reflist" aria-labelledby="g-design-h">
           <li id="ref-agrawal-goyal-2012"><span class="auth">Agrawal, S. &amp; Goyal, N.</span> (2012). Analysis of Thompson Sampling for the Multi-armed Bandit Problem. <em>COLT</em>. <a href="https://arxiv.org/abs/1111.1797">arXiv:1111.1797</a></li>
           <li id="ref-chaloner-verdinelli-1995"><span class="auth">Chaloner, K. &amp; Verdinelli, I.</span> (1995). Bayesian experimental design: A review. <em>Statistical Science</em>, <span class="meta">10(3), 273&ndash;304.</span> <a href="https://doi.org/10.1214/ss/1177009939">doi:10.1214/ss/1177009939</a></li>
           <li id="ref-deb-2002"><span class="auth">Deb, K., Pratap, A., Agarwal, S. &amp; Meyarivan, T.</span> (2002). A fast and elitist multiobjective genetic algorithm: NSGA-II. <em>IEEE Transactions on Evolutionary Computation</em>, <span class="meta">6(2), 182&ndash;197.</span> <a href="https://doi.org/10.1109/4235.996017">doi:10.1109/4235.996017</a></li>
+          <li id="ref-feurer-2015"><span class="auth">Feurer, M., Klein, A., Eggensperger, K., Springenberg, J., Blum, M. &amp; Hutter, F.</span> (2015). Efficient and Robust Automated Machine Learning. <em>NeurIPS</em>. <a href="https://papers.nips.cc/paper_files/paper/2015/hash/11d0e6287202fced83f79975ec59a3a6-Abstract.html">papers.nips.cc</a></li>
+          <li id="ref-feurer-2022"><span class="auth">Feurer, M., Eggensperger, K., Falkner, S., Lindauer, M. &amp; Hutter, F.</span> (2022). Auto-Sklearn 2.0: Hands-free AutoML via Meta-Learning. <em>Journal of Machine Learning Research</em>, <span class="meta">23(261), 1&ndash;61.</span> <a href="https://jmlr.org/papers/v23/21-0992.html">jmlr:v23/21-0992</a></li>
           <li id="ref-rice-1976"><span class="auth">Rice, J. R.</span> (1976). The algorithm selection problem. <em>Advances in Computers</em>, <span class="meta">15, 65&ndash;118.</span> <a href="https://doi.org/10.1016/S0065-2458(08)60520-3">doi:10.1016/S0065-2458(08)60520-3</a></li>
           <li id="ref-snoek-2012"><span class="auth">Snoek, J., Larochelle, H. &amp; Adams, R. P.</span> (2012). Practical Bayesian Optimization of Machine Learning Algorithms. <em>NeurIPS</em>. <a href="https://arxiv.org/abs/1206.2944">arXiv:1206.2944</a></li>
+          <li id="ref-thompson-1933"><span class="auth">Thompson, W. R.</span> (1933). On the likelihood that one unknown probability exceeds another in view of the evidence of two samples. <em>Biometrika</em>, <span class="meta">25(3&ndash;4), 285&ndash;294.</span> <a href="https://doi.org/10.1093/biomet/25.3-4.285">doi:10.1093/biomet/25.3-4.285</a></li>
         </ol>
-      </section>
+      </div>
 
-      <section class="ref-section" id="g-uncertainty" aria-labelledby="g-uncertainty-h">
-        <header>
-          <h3 id="g-uncertainty-h">Uncertainty &amp; calibration</h3>
-          <span class="group-meta">3 entries</span>
-        </header>
-        <p class="group-note">Sources used where the framework discusses calibrated outputs, evidential confidence, and information-theoretic bounds on representation.</p>
-        <ol class="reflist">
+      <div class="ref-group" id="g-uncertainty">
+        <header><h3 id="g-uncertainty-h">Uncertainty &amp; calibration</h3><span class="count">3 entries</span></header>
+        <ol class="reflist" aria-labelledby="g-uncertainty-h">
           <li id="ref-benavoli-2017"><span class="auth">Benavoli, A., Corani, G., Demšar, J. &amp; Zaffalon, M.</span> (2017). Time for a change: a tutorial for comparing multiple classifiers through Bayesian analysis. <em>Journal of Machine Learning Research</em>, <span class="meta">18(77), 1&ndash;36.</span> <a href="https://jmlr.org/papers/v18/16-305.html">jmlr:v18/16-305</a></li>
           <li id="ref-sensoy-2018"><span class="auth">Sensoy, M., Kaplan, L. &amp; Kandemir, M.</span> (2018). Evidential Deep Learning to Quantify Classification Uncertainty. <em>NeurIPS</em>. <a href="https://arxiv.org/abs/1806.01768">arXiv:1806.01768</a></li>
           <li id="ref-vovk-2005"><span class="auth">Vovk, V., Gammerman, A. &amp; Shafer, G.</span> (2005). <em>Algorithmic Learning in a Random World</em>. Springer. <a href="https://doi.org/10.1007/b106715">doi:10.1007/b106715</a></li>
         </ol>
-      </section>
+      </div>
 
-      <section class="ref-section" id="g-causal" aria-labelledby="g-causal-h">
-        <header>
-          <h3 id="g-causal-h">Causal &amp; logical inference</h3>
-          <span class="group-meta">3 entries</span>
-        </header>
-        <p class="group-note">Foundational references for causal reasoning, inductive logic programming, and the information-bottleneck view of representation learning.</p>
-        <ol class="reflist">
+      <div class="ref-group" id="g-causal">
+        <header><h3 id="g-causal-h">Causal &amp; logical inference</h3><span class="count">4 entries</span></header>
+        <ol class="reflist" aria-labelledby="g-causal-h">
           <li id="ref-cover-thomas-2006"><span class="auth">Cover, T. M. &amp; Thomas, J. A.</span> (2006). <em>Elements of Information Theory</em> (2nd ed.). Wiley. <a href="https://doi.org/10.1002/047174882X">doi:10.1002/047174882X</a></li>
           <li id="ref-muggleton-deraedt-1994"><span class="auth">Muggleton, S. &amp; De Raedt, L.</span> (1994). Inductive logic programming: Theory and methods. <em>Journal of Logic Programming</em>, <span class="meta">19&ndash;20, 629&ndash;679.</span> <a href="https://doi.org/10.1016/0743-1066(94)90035-3">doi:10.1016/0743-1066(94)90035-3</a></li>
           <li id="ref-pearl-2009"><span class="auth">Pearl, J.</span> (2009). <em>Causality: Models, Reasoning, and Inference</em> (2nd ed.). Cambridge University Press. <a href="https://doi.org/10.1017/CBO9780511803161">doi:10.1017/CBO9780511803161</a></li>
+          <li id="ref-schmidt-lipson-2009"><span class="auth">Schmidt, M. &amp; Lipson, H.</span> (2009). Distilling free-form natural laws from experimental data. <em>Science</em>, <span class="meta">324(5923), 81&ndash;85.</span> <a href="https://doi.org/10.1126/science.1165893">doi:10.1126/science.1165893</a></li>
         </ol>
-      </section>
+      </div>
 
-      <section class="ref-section" id="g-graphs" aria-labelledby="g-graphs-h">
-        <header>
-          <h3 id="g-graphs-h">Graph learning &amp; equivariance</h3>
-          <span class="group-meta">3 entries</span>
-        </header>
-        <p class="group-note">Methods relevant to the molecular and network-level representations used in the biomedical workloads.</p>
-        <ol class="reflist">
+      <div class="ref-group" id="g-graphs">
+        <header><h3 id="g-graphs-h">Graph learning &amp; equivariance</h3><span class="count">3 entries</span></header>
+        <ol class="reflist" aria-labelledby="g-graphs-h">
           <li id="ref-satorras-2021"><span class="auth">Satorras, V. G., Hoogeboom, E. &amp; Welling, M.</span> (2021). E(n) Equivariant Graph Neural Networks. <em>ICML</em>. <a href="https://arxiv.org/abs/2102.09844">arXiv:2102.09844</a></li>
           <li id="ref-thomas-2018"><span class="auth">Thomas, N., Smidt, T., Kearnes, S., Yang, L., Li, L., Kohlhoff, K. &amp; Riley, P.</span> (2018). Tensor field networks: Rotation- and translation-equivariant neural networks for 3D point clouds. <em>arXiv preprint</em>. <a href="https://arxiv.org/abs/1802.08219">arXiv:1802.08219</a></li>
           <li id="ref-tishby-2000"><span class="auth">Tishby, N., Pereira, F. C. &amp; Bialek, W.</span> (2000). The Information Bottleneck method. <em>arXiv preprint</em>. <a href="https://arxiv.org/abs/physics/0004057">arXiv:physics/0004057</a></li>
         </ol>
-      </section>
+      </div>
 
-      <section class="ref-section" id="g-fusion" aria-labelledby="g-fusion-h">
-        <header>
-          <h3 id="g-fusion-h">Multimodal representation &amp; fusion</h3>
-          <span class="group-meta">3 entries</span>
-        </header>
-        <p class="group-note">Background for the fusion page: tensor-based multimodal combination, masked self-supervision, and continual-learning constraints.</p>
-        <ol class="reflist">
+      <div class="ref-group" id="g-fusion">
+        <header><h3 id="g-fusion-h">Multimodal representation &amp; fusion</h3><span class="count">3 entries</span></header>
+        <ol class="reflist" aria-labelledby="g-fusion-h">
           <li id="ref-he-2022"><span class="auth">He, K., Chen, X., Xie, S., Li, Y., Dollár, P. &amp; Girshick, R.</span> (2022). Masked Autoencoders Are Scalable Vision Learners. <em>CVPR</em>. <a href="https://arxiv.org/abs/2111.06377">arXiv:2111.06377</a></li>
           <li id="ref-kirkpatrick-2017"><span class="auth">Kirkpatrick, J. et&nbsp;al.</span> (2017). Overcoming catastrophic forgetting in neural networks. <em>PNAS</em>, <span class="meta">114(13), 3521&ndash;3526.</span> <a href="https://doi.org/10.1073/pnas.1611835114">doi:10.1073/pnas.1611835114</a></li>
           <li id="ref-zadeh-2017"><span class="auth">Zadeh, A., Chen, M., Poria, S., Cambria, E. &amp; Morency, L.-P.</span> (2017). Tensor Fusion Network for Multimodal Sentiment Analysis. <em>EMNLP</em>. <a href="https://arxiv.org/abs/1707.07250">arXiv:1707.07250</a></li>
         </ol>
-      </section>
+      </div>
 
-      <section class="ref-section" id="g-biomed" aria-labelledby="g-biomed-h">
-        <header>
-          <h3 id="g-biomed-h">Biomedical foundation models &amp; network medicine</h3>
-          <span class="group-meta">5 entries</span>
-        </header>
-        <p class="group-note">Domain literature on pre-trained biomedical models, network-level disease representation, and zero-shot therapeutic prediction.</p>
-        <ol class="reflist">
+      <div class="ref-group" id="g-biomed">
+        <header><h3 id="g-biomed-h">Biomedical foundation models &amp; network medicine</h3><span class="count">5 entries</span></header>
+        <ol class="reflist" aria-labelledby="g-biomed-h">
           <li id="ref-barabasi-2011"><span class="auth">Barabási, A.-L., Gulbahce, N. &amp; Loscalzo, J.</span> (2011). Network medicine: a network-based approach to human disease. <em>Nature Reviews Genetics</em>, <span class="meta">12(1), 56&ndash;68.</span> <a href="https://doi.org/10.1038/nrg2918">doi:10.1038/nrg2918</a></li>
           <li id="ref-huang-2023"><span class="auth">Huang, K. et&nbsp;al.</span> (2023). A foundation model for clinician-centered drug repurposing (zero-shot prediction of therapeutic use with geometric deep learning). <em>Nature Medicine</em>. <a href="https://doi.org/10.1038/s41591-024-03233-x">doi:10.1038/s41591-024-03233-x</a></li>
           <li id="ref-lee-2020"><span class="auth">Lee, J., Yoon, W., Kim, S., Kim, D., Kim, S., So, C. H. &amp; Kang, J.</span> (2020). BioBERT: a pre-trained biomedical language representation model for biomedical text mining. <em>Bioinformatics</em>, <span class="meta">36(4), 1234&ndash;1240.</span> <a href="https://doi.org/10.1093/bioinformatics/btz682">doi:10.1093/bioinformatics/btz682</a></li>
           <li id="ref-zitnik-2017"><span class="auth">Zitnik, M. &amp; Leskovec, J.</span> (2017). Predicting multicellular function through multi-layer tissue networks. <em>Bioinformatics</em>, <span class="meta">33(14), i190&ndash;i198.</span> <a href="https://doi.org/10.1093/bioinformatics/btx252">doi:10.1093/bioinformatics/btx252</a></li>
           <li id="ref-zitnik-2018"><span class="auth">Zitnik, M., Agrawal, M. &amp; Leskovec, J.</span> (2018). Modeling polypharmacy side effects with graph convolutional networks. <em>Bioinformatics</em>, <span class="meta">34(13), i457&ndash;i466.</span> <a href="https://doi.org/10.1093/bioinformatics/bty294">doi:10.1093/bioinformatics/bty294</a></li>
         </ol>
-      </section>
-
-      <aside class="scope-note" aria-label="Scope note">
-        <div class="label">Scope</div>
-        The bibliography includes cited literature only. Framework status, deployment posture, and roadmap commitments are documented on the architecture and limitations pages and are not duplicated here. Where a citation could plausibly belong to two groups, it is placed once and is reachable through the topic index above.
-      </aside>
-    </article>
-
-    <footer class="site-footer" aria-label="Site footer">
-      <div class="site-footer-grid">
-        <section style="display:grid;gap:6px;align-content:start;">
-          <div class="label">SNPTX&trade;</div>
-          <p>Connecting Data to Discovery</p>
-        </section>
-        <section style="display:grid;gap:8px;">
-          <div class="label">Site Map</div>
-          <div class="sitemap">
-            <a href="../index.html">Home</a>
-            <a href="architecture.html">Architecture</a>
-            <a href="motivation.html">Motivation</a>
-            <a href="results.html">Results</a>
-            <a href="validation.html">Validation</a>
-            <a href="evidence.html">Evidence</a>
-            <a href="intelligence.html">Intelligence</a>
-            <a href="autonomous.html">Autonomous</a>
-            <a href="methodology.html">Methodology</a>
-            <a href="fusion.html">Fusion</a>
-            <a href="pilots.html">Pilots</a>
-            <a href="positioning.html">Positioning</a>
-            <a href="limitations.html">Limitations</a>
-            <a href="references.html">References</a>
-          </div>
-        </section>
-        <section style="display:grid;gap:6px;">
-          <div class="label">Contact</div>
-          <p>Research, collaboration, and review inquiries.</p>
-          <p class="muted">Daniel R. Russell</p>
-          <p class="muted">ALM in Data Science and Artificial Intelligence (HES '27), Harvard University</p>
-          <p class="muted">MITx MicroMasters in Statistics and Data Science, MIT Institute for Data, Systems, and Society (IDSS)</p>
-          <p class="muted" style="white-space:normal;"><a href="mailto:drr508@g.harvard.edu" class="muted" style="text-decoration:none;">drr508@g.harvard.edu</a> <span style="color:#8b949e;">|</span> <a href="mailto:dan@snptx.ai" class="muted" style="text-decoration:none;">dan@snptx.ai</a></p>
-        </section>
       </div>
-      <div class="site-footer-bottom">SNPTX&trade; Academic 2026</div>
-    </footer>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <h4><span class="brand-mark" aria-hidden="true"></span>SNPTX&trade;</h4>
+      <p>Connecting Data to Discovery</p>
+    </div>
+    <div>
+      <h4>Pages</h4>
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="research.html">Research</a></li>
+        <li><a href="system.html">System</a></li>
+        <li><a href="capstone.html">Capstone</a></li>
+        <li><a href="research.html#corrections">Corrections</a></li>
+        <li><a href="references.html" aria-current="page">References</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <p>Daniel R. Russell</p>
+      <p>ALM in Data Science and Artificial Intelligence,<br>HSCPS '27, Harvard University</p>
+      <p>MITx MicroMasters in Statistics and Data Science, MIT Institute for Data, Systems, and Society (IDSS)</p>
+      <p><a href="mailto:drr508@g.harvard.edu">drr508@g.harvard.edu</a> | <a href="mailto:dan@snptx.ai">dan@snptx.ai</a></p>
+    </div>
+    <div class="legal"><span>SNPTX&trade; Academic 2026 &middot; <a href="#generative-ai">Generative AI statement</a></span><a class="venture" href="https://innovationlabs.harvard.edu/">Member venture at the Harvard Innovation Labs</a></div>
   </div>
-  <script>
-    (function () {
-      var nav = document.querySelector('.top-nav');
-      if (!nav) return;
-      var threshold = 8;
-      function update() {
-        if (window.scrollY > threshold) nav.classList.add('scrolled');
-        else nav.classList.remove('scrolled');
-      }
-      update();
-      window.addEventListener('scroll', update, { passive: true });
-    })();
-  </script>
+</footer>
 </body>
 </html>

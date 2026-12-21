@@ -3,526 +3,68 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0d1117">
-<meta name="description" content="SNPTX research motivation: why reproducibility failure in multi-modal biomedical ML is structural, and how the framework responds at the workflow level.">
-<title>SNPTX - Motivation</title>
-<style>
-  :root {
-    color-scheme: dark;
-    --border: #30363d;
-    --text-primary: #e6edf3;
-    --text-secondary: #8b949e;
-    --accent-blue: #58a6ff;
-    --accent-green: #3fb950;
-    --accent-orange: #d29922;
-    --accent-purple: #bc8cff;
-    --accent-cyan: #39c5cf;
-    --accent-warm: #f2cc60;
-    --font-stack: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif;
-    --font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
-  }
-
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-  body {
-    background:
-      radial-gradient(circle at top left, rgba(88,166,255,0.08), transparent 28%),
-      radial-gradient(circle at top right, rgba(188,140,255,0.07), transparent 24%),
-      linear-gradient(180deg, #0d1117 0%, #0f1620 100%);
-    color: var(--text-primary);
-    font-family: var(--font-stack);
-    line-height: 1.6;
-    padding: 40px 24px 80px;
-  }
-
-  .page { max-width: 1280px; margin: 0 auto; }
-
-  .top-nav {
-    position: sticky; top: 0; z-index: 1000;
-    display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
-    gap: 6px 14px;
-    margin-bottom: 18px; padding: 12px 0 16px;
-    background: transparent;
-    border-bottom: 1px solid rgba(48,54,61,0.85);
-    transition: background-color 180ms ease, box-shadow 180ms ease;
-  }
-
-  .top-nav.scrolled {
-    background: linear-gradient(180deg, rgba(13,17,23,0.96) 0%, rgba(13,17,23,0.82) 72%, rgba(13,17,23,0) 100%);
-  }
-
-  .top-nav a {
-    color: var(--text-secondary); text-decoration: none;
-    font-family: var(--font-mono); font-size: 11px;
-    letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap;
-    padding: 7px 0; border-bottom: 1px solid transparent;
-  }
-
-  .top-nav a.nav-brand { color: var(--text-primary); font-weight: 700; }
-
-  .top-nav a:hover,
-  .top-nav a.active { color: var(--text-primary); border-bottom-color: rgba(88,166,255,0.75); }
-
-  .draft {
-    background: rgba(13,17,23,0.72);
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    overflow: hidden;
-    margin-bottom: 28px;
-    box-shadow: 0 20px 60px rgba(0,0,0,0.28);
-  }
-
-  .draft-meta {
-    display: flex; justify-content: space-between; gap: 16px; align-items: center;
-    padding: 18px 24px;
-    border-bottom: 1px solid var(--border);
-    background: rgba(22,27,34,0.88);
-  }
-
-  .draft-meta h2 { font-size: 18px; font-weight: 700; }
-
-  .draft-meta p {
-    color: var(--text-secondary); font-size: 13px; max-width: 760px;
-  }
-
-  .badge {
-    font-family: var(--font-mono); font-size: 11px;
-    letter-spacing: 0.08em; text-transform: uppercase;
-    color: var(--accent-blue);
-    background: rgba(88,166,255,0.10);
-    border: 1px solid rgba(88,166,255,0.28);
-    border-radius: 999px; padding: 5px 10px; white-space: nowrap;
-  }
-
-  .section-block { padding: 28px; }
-  .section-divider { border-top: 1px solid rgba(48,54,61,0.78); }
-
-  .eyebrow {
-    display: inline-flex; align-items: center; gap: 10px;
-    margin-bottom: 18px;
-    font-family: var(--font-mono); font-size: 11px;
-    letter-spacing: 0.08em; text-transform: uppercase;
-    color: var(--accent-green);
-  }
-
-  .eyebrow::before {
-    content: ""; width: 28px; height: 1px; background: rgba(63,185,80,0.75);
-  }
-
-  .motivation-hero {
-    position: relative;
-    padding: 36px 32px 40px;
-    background:
-      radial-gradient(circle at 10% 16%, rgba(88,166,255,0.18), transparent 30%),
-      radial-gradient(circle at 88% 12%, rgba(188,140,255,0.18), transparent 26%),
-      linear-gradient(135deg, rgba(13,17,23,1) 0%, rgba(15,22,32,1) 100%);
-    overflow: hidden;
-  }
-
-  .motivation-hero::before {
-    content: ""; position: absolute; inset: 0; pointer-events: none;
-    background: linear-gradient(90deg, transparent 0%, rgba(88,166,255,0.05) 100%);
-  }
-
-  .hero-grid {
-    position: relative; z-index: 1;
-    display: grid;
-    grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.65fr);
-    gap: 24px; align-items: start;
-  }
-
-  .hero-grid h3 {
-    font-size: 44px; line-height: 1.05; letter-spacing: -0.05em;
-    max-width: 760px; margin-bottom: 16px;
-  }
-
-  .lead {
-    max-width: 760px; color: var(--text-secondary);
-    font-size: 16px; line-height: 1.75;
-  }
-
-  .label {
-    font-family: var(--font-mono); font-size: 10px;
-    text-transform: uppercase; letter-spacing: 0.08em;
-    margin-bottom: 8px;
-  }
-
-  .summary-card,
-  .failure-card,
-  .frame-card,
-  .citation-card {
-    background: rgba(22,27,34,0.82);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 18px;
-  }
-
-  .summary-card .label { color: var(--accent-green); }
-  .summary-card h4 { font-size: 15px; margin-bottom: 10px; }
-
-  .summary-list { list-style: none; display: grid; gap: 10px; }
-
-  .summary-list li {
-    position: relative; padding-left: 14px;
-    color: var(--text-secondary); font-size: 13px; line-height: 1.65;
-  }
-
-  .summary-list li::before {
-    content: ""; position: absolute; left: 0; top: 8px;
-    width: 5px; height: 5px; border-radius: 50%;
-    background: var(--accent-green);
-  }
-
-  .section-head {
-    display: flex; align-items: baseline; justify-content: space-between;
-    gap: 18px; flex-wrap: wrap; margin-bottom: 18px;
-  }
-
-  .section-head h3 {
-    font-size: 15px; font-family: var(--font-mono);
-    text-transform: uppercase; letter-spacing: 0.08em;
-    color: var(--text-secondary); font-weight: 600;
-  }
-
-  .section-head p {
-    font-size: 12px; color: var(--text-secondary); max-width: 520px;
-  }
-
-  .failure-grid {
-    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px;
-  }
-
-  .failure-card:nth-child(1) .label { color: var(--accent-blue); }
-  .failure-card:nth-child(2) .label { color: var(--accent-orange); }
-  .failure-card:nth-child(3) .label { color: var(--accent-purple); }
-  .failure-card:nth-child(4) .label { color: var(--accent-cyan); }
-
-  .failure-card h4 { font-size: 15px; margin-bottom: 8px; }
-
-  .failure-card p,
-  .frame-card p,
-  .citation-card p {
-    color: var(--text-secondary); font-size: 13px; line-height: 1.65;
-  }
-
-  .response-table {
-    width: 100%; border-collapse: collapse; overflow: hidden;
-    border-radius: 12px; border: 1px solid rgba(48,54,61,0.85);
-  }
-
-  .response-table th,
-  .response-table td {
-    text-align: left; padding: 14px 16px; vertical-align: top;
-    font-size: 13px; line-height: 1.65;
-  }
-
-  .response-table th {
-    font-family: var(--font-mono); font-size: 11px;
-    letter-spacing: 0.08em; text-transform: uppercase;
-    color: var(--text-primary);
-    background: rgba(13,17,23,0.85);
-    border-bottom: 1px solid rgba(48,54,61,0.85);
-  }
-
-  .response-table td {
-    color: var(--text-secondary);
-    border-top: 1px solid rgba(48,54,61,0.55);
-  }
-
-  .response-table tbody tr:first-child td { border-top: none; }
-
-  .response-table td:first-child {
-    color: var(--text-primary); width: 32%; font-weight: 600;
-  }
-
-  .frame-grid {
-    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px;
-  }
-
-  .frame-card:nth-child(1) .label { color: var(--accent-blue); }
-  .frame-card:nth-child(2) .label { color: var(--accent-green); }
-  .frame-card:nth-child(3) .label { color: var(--accent-orange); }
-
-  .frame-card h4 { font-size: 15px; margin-bottom: 8px; }
-
-  .citation-card {
-    background: rgba(13,17,23,0.5);
-    border-color: rgba(88,166,255,0.18);
-  }
-
-  .citation-card .label { color: var(--accent-blue); }
-  .citation-card strong { color: var(--text-primary); }
-
-  .citation-card a {
-    color: var(--accent-blue); text-decoration: none;
-    border-bottom: 1px solid rgba(88,166,255,0.35);
-  }
-
-  .site-footer {
-    display: grid; gap: 18px; margin-top: 36px;
-    padding-top: 20px;
-    border-top: 1px solid rgba(48,54,61,0.85);
-  }
-
-  .site-footer-grid {
-    display: grid;
-    grid-template-columns: minmax(140px, 0.65fr) minmax(360px, 1.5fr) minmax(250px, 1fr);
-    gap: 18px 24px; align-items: start;
-  }
-
-  .site-footer .label { color: #58a6ff; font-size: 10px; }
-
-  .site-footer p { color: #c9d1d9; font-size: 12px; line-height: 1.5; }
-
-  .site-footer p.muted,
-  .site-footer a.muted { color: #8b949e; }
-
-  .site-footer .sitemap {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(96px, 1fr));
-    gap: 5px 16px;
-  }
-
-  .site-footer .sitemap a {
-    color: #e6edf3; text-decoration: none; width: fit-content;
-  }
-
-  .site-footer-bottom {
-    padding-top: 12px;
-    border-top: 1px solid rgba(48,54,61,0.72);
-    color: #8b949e; font-size: 11px; text-align: right;
-  }
-
-  @media (max-width: 1100px) {
-    .hero-grid,
-    .site-footer-grid { grid-template-columns: 1fr; }
-    .failure-grid,
-    .frame-grid { grid-template-columns: 1fr 1fr; }
-    .hero-grid h3 { font-size: 36px; }
-  }
-
-  @media (max-width: 760px) {
-    body { padding: 24px 14px 40px; }
-    .draft-meta { display: block; }
-    .draft-meta .badge { display: inline-block; margin-top: 12px; }
-    .section-block,
-    .motivation-hero { padding: 24px 20px 28px; }
-    .failure-grid,
-    .frame-grid { grid-template-columns: 1fr; }
-    .hero-grid h3 { font-size: 30px; }
-
-    .response-table,
-    .response-table thead,
-    .response-table tbody,
-    .response-table tr,
-    .response-table th,
-    .response-table td { display: block; width: 100%; }
-
-    .response-table thead { display: none; }
-
-    .response-table tr { border-top: 1px solid rgba(48,54,61,0.55); }
-    .response-table tbody tr:first-child { border-top: none; }
-    .response-table td { border-top: none; padding: 10px 12px; }
-    .response-table td:first-child { width: 100%; padding-bottom: 4px; }
-  }
-</style>
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f5f6f2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1519" media="(prefers-color-scheme: dark)">
+<meta name="description" content="The problem SNPTX addresses, and the three questions its results open, are set out on the Research page.">
+<title>SNPTX motivation</title>
+<link rel="icon" type="image/png" href="../assets/brand/favicon.png">
+<link rel="preload" href="../assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/snptx.css?v=2">
+<link rel="stylesheet" href="../assets/css/older.css?v=2">
 </head>
 <body>
-  <div class="page">
-    <nav class="top-nav" aria-label="SNPTX academic sections">
-      <a href="../index.html" class="nav-brand">SNPTX</a>
-      <a href="architecture.html">Architecture</a>
-      <a href="motivation.html" class="active">Motivation</a>
-      <a href="results.html">Results</a>
-      <a href="validation.html">Validation</a>
-      <a href="evidence.html">Evidence</a>
-      <a href="intelligence.html">Intelligence</a>
-      <a href="autonomous.html">Autonomous</a>
-      <a href="methodology.html">Methodology</a>
-      <a href="fusion.html">Fusion</a>
-      <a href="pilots.html">Pilots</a>
-      <a href="positioning.html">Positioning</a>
-      <a href="limitations.html">Limitations</a>
-      <a href="references.html">References</a>
-    </nav>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="draft-banner"><div class="wrap">This site is under development.</div></div>
 
-    <article class="draft">
-      <div class="draft-meta">
-        <div>
-          <h2>Research motivation</h2>
-          <p>Why reproducibility failure in multi-modal biomedical ML is a workflow-structural problem and what the framework controls in response.</p>
-        </div>
-        <div class="badge">Problem framing</div>
-      </div>
-
-      <section class="motivation-hero section-block" id="thesis">
-        <div class="hero-grid">
-          <div>
-            <div class="eyebrow">Problem framing</div>
-            <h3>Reproducibility breaks for structural reasons.</h3>
-            <p class="lead">Computational workflows in genomics, clinical prediction, and drug discovery routinely fail to reproduce across labs and time horizons. In multi-modal work the failure surface compounds: graph features, clinical tabular records, imaging pipelines, molecular structure, and downstream interpretation all move through the same analytical system without a consistent execution boundary. Workflow discipline alone has not closed this gap; the recurring failure modes are structural and admit a structural response.</p>
-          </div>
-
-          <aside class="summary-card">
-            <div class="label">On this page</div>
-            <h4>How the argument is laid out</h4>
-            <ul class="summary-list">
-              <li>Four recurring failure modes observed in multi-modal biomedical ML workflows.</li>
-              <li>The architectural response SNPTX assigns to each failure mode.</li>
-              <li>Why multi-modal work amplifies the problem and what is and is not being claimed.</li>
-              <li>The evidence anchor and external citations carried into the references page.</li>
-            </ul>
-          </aside>
-        </div>
-      </section>
-
-      <section class="section-block section-divider" id="failure-modes">
-        <div class="section-head">
-          <h3>Recurring failure modes</h3>
-          <p>Four classes of breakdown observed in multi-modal biomedical workflows. They are not failures of intent or rigor; they are properties of how execution state and analytical attachment are organized.</p>
-        </div>
-
-        <div class="failure-grid">
-          <div class="failure-card">
-            <div class="label">Failure mode</div>
-            <h4>Analytical drift</h4>
-            <p>Interpretation code, exploratory analyses, and follow-on modeling modify workflow state after the primary execution has already produced its outputs.</p>
-          </div>
-          <div class="failure-card">
-            <div class="label">Failure mode</div>
-            <h4>Implicit state</h4>
-            <p>Configuration choices, environment assumptions, and stage ordering remain distributed across scripts, notebooks, and operator memory rather than declared in one place.</p>
-          </div>
-          <div class="failure-card">
-            <div class="label">Failure mode</div>
-            <h4>Unstructured comparison</h4>
-            <p>Cross-modal evaluation is hard when graph, omics, imaging, clinical, and fusion outputs are not normalized into a stable set of comparison artifacts.</p>
-          </div>
-          <div class="failure-card">
-            <div class="label">Failure mode</div>
-            <h4>Missing provenance</h4>
-            <p>Useful runs may produce reportable outputs without persistent linkage to artifacts, commit context, and reporting surfaces, leaving results difficult to audit later.</p>
-          </div>
-        </div>
-      </section>
-
-      <section class="section-block section-divider" id="responses">
-        <div class="section-head">
-          <h3>Architectural response</h3>
-          <p>Each failure mode is paired with a structural control inside the framework rather than with operator discipline. Controls live at workflow boundaries, not in individual scripts or notebooks.</p>
-        </div>
-
-        <table class="response-table" aria-label="Failure modes mapped to architectural responses">
-          <thead>
-            <tr>
-              <th>Failure mode</th>
-              <th>Architectural response</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Analytical drift</td>
-              <td>Extensions are downstream-only and consume immutable artifacts. Interpretation and comparison code cannot mutate upstream workflow state.</td>
-            </tr>
-            <tr>
-              <td>Implicit state</td>
-              <td>Configuration is declared up front and DAG ordering is deterministic at the execution layer, reducing hidden transition points across modalities.</td>
-            </tr>
-            <tr>
-              <td>Unstructured comparison</td>
-              <td>Standardized evaluation artifacts give graph, tabular, imaging, text, and fusion models a shared surface for systematic comparison and reporting.</td>
-            </tr>
-            <tr>
-              <td>Missing provenance</td>
-              <td>Run logging, artifact hashing, and report-level commit embedding raise auditability today; full run-level commit linkage remains roadmap work and is stated as such.</td>
-            </tr>
-          </tbody>
-        </table>
-      </section>
-
-      <section class="section-block section-divider" id="framing">
-        <div class="section-head">
-          <h3>Scope and bounded claim</h3>
-          <p>What the motivation section is claiming, what it is not claiming, and why the argument matters specifically in multi-modal biomedical work.</p>
-        </div>
-
-        <div class="frame-grid">
-          <div class="frame-card">
-            <div class="label">Why multi-modal compounds it</div>
-            <h4>Surface grows faster than audit</h4>
-            <p>Each added modality introduces new adapters, representations, evaluation outputs, and follow-on analytical questions. Without explicit boundaries, the workflow surface expands faster than the ability to audit it.</p>
-          </div>
-          <div class="frame-card">
-            <div class="label">Bounded claim</div>
-            <h4>What is and is not being asserted</h4>
-            <p>The claim is not that infrastructure alone solves reproducibility. It is narrower: a defined set of recurring workflow failures can be removed by structural controls that operator discipline alone has not reliably delivered.</p>
-          </div>
-          <div class="frame-card">
-            <div class="label">Connection to pilot scope</div>
-            <h4>Why this argument leads into the pilot</h4>
-            <p>The pilot deploys this control structure to one defined biomedical workflow where comparison, provenance, and extension safety are immediate operational requirements rather than aspirational properties.</p>
-          </div>
-        </div>
-      </section>
-
-      <section class="section-block section-divider" id="evidence">
-        <div class="citation-card">
-          <div class="label">Evidence anchor</div>
-          <p><strong>External framing:</strong> Survey evidence indicates that a majority of researchers across disciplines have failed to reproduce another group's experiments, and that a substantial share have failed to reproduce their own &mdash; with computational analyses cited among the contributing factors (Baker, 2016). Subsequent reporting in computational research has reinforced this pattern (Hutson, 2018). SNPTX treats these findings as motivating context, not as a measured property of any specific pipeline; full citations and live-page integration appear on the <a href="references.html">references</a> page.</p>
-        </div>
-      </section>
-    </article>
-
-    <footer class="site-footer" aria-label="Site footer">
-      <div class="site-footer-grid">
-        <section style="display:grid;gap:6px;align-content:start;">
-          <div class="label">SNPTX&trade;</div>
-          <p>Connecting Data to Discovery</p>
-        </section>
-        <section style="display:grid;gap:8px;">
-          <div class="label">Site Map</div>
-          <div class="sitemap">
-            <a href="../index.html">Home</a>
-            <a href="architecture.html">Architecture</a>
-            <a href="motivation.html">Motivation</a>
-            <a href="results.html">Results</a>
-            <a href="validation.html">Validation</a>
-            <a href="evidence.html">Evidence</a>
-            <a href="intelligence.html">Intelligence</a>
-            <a href="autonomous.html">Autonomous</a>
-            <a href="methodology.html">Methodology</a>
-            <a href="fusion.html">Fusion</a>
-            <a href="pilots.html">Pilots</a>
-            <a href="positioning.html">Positioning</a>
-            <a href="limitations.html">Limitations</a>
-            <a href="references.html">References</a>
-          </div>
-        </section>
-        <section style="display:grid;gap:6px;">
-          <div class="label">Contact</div>
-          <p>Research, collaboration, and review inquiries.</p>
-          <p class="muted">Daniel R. Russell</p>
-          <p class="muted">ALM in Data Science and Artificial Intelligence (HES '27), Harvard University</p>
-          <p class="muted">MITx MicroMasters in Statistics and Data Science, MIT Institute for Data, Systems, and Society (IDSS)</p>
-          <p class="muted" style="white-space:normal;"><a href="mailto:drr508@g.harvard.edu" class="muted" style="text-decoration:none;">drr508@g.harvard.edu</a> <span style="color:#8b949e;">|</span> <a href="mailto:dan@snptx.ai" class="muted" style="text-decoration:none;">dan@snptx.ai</a></p>
-        </section>
-      </div>
-      <div class="site-footer-bottom">SNPTX&trade; Academic 2026</div>
-    </footer>
+<nav class="site-nav" aria-label="Site">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="SNPTX home"><span class="brand-mark" aria-hidden="true"></span></a>
+    <ul>
+      <li><a href="research.html">Research</a></li>
+      <li><a href="system.html">System</a></li>
+      <li><a href="../index.html#preprints">Preprints</a></li>
+      <li><a href="capstone.html">Capstone</a></li>
+    </ul>
   </div>
-  <script>
-    (function () {
-      var nav = document.querySelector('.top-nav');
-      if (!nav) return;
-      var threshold = 8;
-      function update() {
-        if (window.scrollY > threshold) nav.classList.add('scrolled');
-        else nav.classList.remove('scrolled');
-      }
-      update();
-      window.addEventListener('scroll', update, { passive: true });
-    })();
-  </script>
+</nav>
+
+<main id="main">
+  <header class="hero dark moved" id="top">
+    <div class="wrap">
+      <h1>Motivation</h1>
+      <p class="lede">The problem SNPTX addresses, and the three questions its results open, are set out on the Research page.</p>
+      <p class="go"><a class="btn primary" href="research.html">Research&nbsp;&rarr;</a></p>
+    </div>
+  </header>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <h4><span class="brand-mark" aria-hidden="true"></span>SNPTX&trade;</h4>
+      <p>Connecting Data to Discovery</p>
+    </div>
+    <div>
+      <h4>Pages</h4>
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="research.html">Research</a></li>
+        <li><a href="system.html">System</a></li>
+        <li><a href="capstone.html">Capstone</a></li>
+        <li><a href="research.html#corrections">Corrections</a></li>
+        <li><a href="references.html">References</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <p>Daniel R. Russell</p>
+      <p>ALM in Data Science and Artificial Intelligence,<br>HSCPS '27, Harvard University</p>
+      <p>MITx MicroMasters in Statistics and Data Science, MIT Institute for Data, Systems, and Society (IDSS)</p>
+      <p><a href="mailto:drr508@g.harvard.edu">drr508@g.harvard.edu</a> | <a href="mailto:dan@snptx.ai">dan@snptx.ai</a></p>
+    </div>
+    <div class="legal"><span>SNPTX&trade; Academic 2026 &middot; <a href="references.html#generative-ai">Generative AI statement</a></span><a class="venture" href="https://innovationlabs.harvard.edu/">Member venture at the Harvard Innovation Labs</a></div>
+  </div>
+</footer>
 </body>
 </html>
