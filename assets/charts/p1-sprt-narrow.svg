@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 142" width="340" height="142" role="img"><title>Measurements needed for a go/no-go call</title><desc>Fixed-sample test 98.9 measurements; sequential test 65.0.</desc><style>
+text{font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:13px;fill:#18222b}
+.m{fill:#53606b}.s{font-size:11.5px}.b{font-weight:600}.e{text-anchor:end}.c{text-anchor:middle}
+.grid{stroke:#d3d8d2;stroke-width:1}.axis{stroke:#53606b;stroke-width:1}
+.p1{fill:#24558f}.p1s{stroke:#24558f}.p1t{fill:#24558f}
+.p2{fill:#8a3f79}.p2s{stroke:#8a3f79}.p2t{fill:#8a3f79}
+.ink{fill:#18222b}.inks{stroke:#18222b}
+.ghost{fill:#d9dedb}.ghosts{stroke:#aab3b0}
+.warn{fill:#9a5700}.warns{stroke:#9a5700}.warnt{fill:#9a5700}.warnw{fill:#f7ecd9}
+.surf{fill:#ffffff}.nofill{fill:none}.inv{fill:#ffffff}
+@media (prefers-color-scheme: dark){
+text{fill:#e8edf0}.m{fill:#9ba8b2}.grid{stroke:#2b363f}.axis{stroke:#9ba8b2}
+.p1{fill:#8ab4ea}.p1s{stroke:#8ab4ea}.p1t{fill:#8ab4ea}
+.p2{fill:#dba0cf}.p2s{stroke:#dba0cf}.p2t{fill:#dba0cf}
+.ink{fill:#e8edf0}.inks{stroke:#e8edf0}
+.ghost{fill:#2b363f}.ghosts{stroke:#53606b}
+.warn{fill:#e2a84a}.warns{stroke:#e2a84a}.warnt{fill:#e2a84a}.warnw{fill:#33260f}
+.surf{fill:#161e24}.inv{fill:#0f1519}
+}
+</style><line x1="8.0" y1="8.0" x2="8.0" y2="108.0" class="grid" /><text x="8.0" y="124.0" class="m s c">0</text><line x1="79.5" y1="8.0" x2="79.5" y2="108.0" class="grid" /><text x="79.5" y="124.0" class="m s c">25</text><line x1="151.0" y1="8.0" x2="151.0" y2="108.0" class="grid" /><text x="151.0" y="124.0" class="m s c">50</text><line x1="222.5" y1="8.0" x2="222.5" y2="108.0" class="grid" /><text x="222.5" y="124.0" class="m s c">75</text><line x1="294.0" y1="8.0" x2="294.0" y2="108.0" class="grid" /><text x="294.0" y="124.0" class="m s c">100</text><text x="8.0" y="22.0" class="">Fixed-sample test</text><rect x="8.0" y="30.0" width="282.9" height="20.0" rx="2" class="ghost" /><text x="296.9" y="45.0" class="b">99</text><text x="8.0" y="72.0" class="b">Sequential test (SPRT)</text><rect x="8.0" y="80.0" width="185.9" height="20.0" rx="2" class="p1" /><text x="199.9" y="95.0" class="b">65</text><text x="8.0" y="140.0" class="m s">measurements (simulated, effect 0.25 sigma)</text></svg>

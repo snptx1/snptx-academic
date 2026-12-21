@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f5f6f2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1519" media="(prefers-color-scheme: dark)">
+<meta name="description" content="The parts of the SNPTX engine and how they connect: data, pipeline, models, decision core, evaluation harness, lineage and serving.">
+<title>SNPTX system: the parts of the engine and how they connect</title>
+<link rel="icon" type="image/png" href="../assets/brand/favicon.png">
+<link rel="preload" href="../assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/snptx.css?v=18">
+<link rel="stylesheet" href="../assets/css/system.css?v=18">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="draft-banner"><div class="wrap">This site is under development.</div></div>
+
+<nav class="site-nav" aria-label="Site">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="SNPTX home"><span class="brand-mark" aria-hidden="true"></span></a>
+    <ul>
+      <li><a href="research.html">Research</a></li>
+      <li><a href="system.html" aria-current="page">System</a></li>
+      <li><a href="../index.html#preprints">Preprints</a></li>
+      <li><a href="capstone.html">Capstone</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="main">
+
+  <header class="hero dark system" id="top">
+    <div class="wrap">
+      <div class="eyebrow">System</div>
+      <h1>The parts of the SNPTX engine and how they connect</h1>
+      <p class="lede">Today the engine spans 37 integrated datasets in eight modality families, with graph, sequence, and generative models feeding a decision core that chooses the next experiment and when to stop.</p>
+
+      <figure class="diagram">
+        <div class="key" aria-label="Color key"><span class="role-run">Runs the work</span><span class="role-decide">Decides what to run next</span><span class="role-check">Checks and records</span></div>
+        <picture>
+          <source media="(max-width: 560px)" srcset="../assets/charts/system-map-narrow.svg?v=18">
+          <img src="../assets/charts/system-map.svg?v=18" alt="Map of the SNPTX engine. Data feeds the pipeline, which trains the models. The evaluation harness scores the models and passes outcomes to the decision core, which selects the next run for the pipeline. Every decision is recorded in the lineage store. Trained models are served through an API. Numbers one to seven match the parts listed below the map.">
+        </picture>
+        <ol class="parts" aria-label="Parts of the engine">
+          <li class="role-run"><a href="#data"><span class="num">1</span><span>Data</span></a></li>
+          <li class="role-run"><a href="#pipeline"><span class="num">2</span><span>Pipeline</span></a></li>
+          <li class="role-run"><a href="#models"><span class="num">3</span><span>Models</span></a></li>
+          <li class="role-decide"><a href="#decision-core"><span class="num">4</span><span>Decision core</span></a></li>
+          <li class="role-check"><a href="#evaluation"><span class="num">5</span><span>Evaluation harness</span></a></li>
+          <li class="role-check"><a href="#lineage"><span class="num">6</span><span>Lineage</span></a></li>
+          <li class="role-run"><a href="#serving"><span class="num">7</span><span>Serving</span></a></li>
+        </ol>
+      </figure>
+    </div>
+  </header>
+
+  <section id="data" class="part" aria-labelledby="data-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow"><span class="pnum">1</span>Data</div>
+        <h2 id="data-title">37 integrated datasets in eight modality families</h2>
+        <p>Each dataset enters the engine through an adapter that turns its source files into a model-ready table. Every build is checked for a usable target, at least two classes and the expected features.</p>
+      </div>
+<!-- data:families:start -->
+<div class="families">
+  <article class="family"><header><h3>Tabular</h3><span class="count">10</span></header><ul class="ids"><li><code>synthea_readmission</code></li><li><code>mimic_iv</code></li><li><code>eicu_crd</code></li><li><code>cms_synpuf</code></li><li><code>faers</code></li><li><code>depmap</code></li><li><code>gwas_catalog</code></li><li><code>cptac</code></li><li><code>pride_sample</code></li><li><code>metabolights_mtbls1</code></li></ul></article>
+  <article class="family"><header><h3>Matrix omics</h3><span class="count">9</span></header><ul class="ids"><li><code>clinvar</code></li><li><code>thousand_genomes</code></li><li><code>gnomad</code></li><li><code>tcga_pancan</code></li><li><code>gtex_v8</code></li><li><code>cellxgene_pbmc</code></li><li><code>tenx_pbmc_3k</code></li><li><code>encode_sample</code></li><li><code>gtex_eqtl</code></li></ul></article>
+  <article class="family"><header><h3>Graph</h3><span class="count">7</span></header><ul class="ids"><li><code>chembl_subset</code></li><li><code>moleculenet_tox21</code></li><li><code>hetionet</code></li><li><code>alphafold_targets</code></li><li><code>gene_ontology</code></li><li><code>reactome_pathways</code></li><li><code>open_targets</code></li></ul></article>
+  <article class="family"><header><h3>Image</h3><span class="count">3</span></header><ul class="ids"><li><code>pathmnist</code></li><li><code>bloodmnist</code></li><li><code>breastmnist</code></li></ul></article>
+  <article class="family"><header><h3>Sequence and time series</h3><span class="count">2</span></header><ul class="ids"><li><code>mitbih</code></li><li><code>ecg5000</code></li></ul></article>
+  <article class="family"><header><h3>Text</h3><span class="count">2</span></header><ul class="ids"><li><code>mtsamples</code></li><li><code>pubmed_sample</code></li></ul></article>
+  <article class="family"><header><h3>Spatial</h3><span class="count">2</span></header><ul class="ids"><li><code>visium_brain</code></li><li><code>visium_breast</code></li></ul></article>
+  <article class="family"><header><h3>Standardized clinical</h3><span class="count">2</span></header><ul class="ids"><li><code>synthea_fhir</code></li><li><code>omop_synthea</code></li></ul></article>
+</div>
+<!-- data:families:end -->
+    </div>
+  </section>
+
+  <section id="pipeline" class="part" aria-labelledby="pipeline-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow"><span class="pnum">2</span>Pipeline</div>
+        <h2 id="pipeline-title">Ordered stages, with a persisted artifact at every handoff</h2>
+        <p>Snakemake runs the stages in a fixed order. Each stage writes its output to disk before the next stage reads it, so every intermediate result can be opened and checked.</p>
+      </div>
+
+      <figure class="diagram flow-fig">
+        <ol class="flow" aria-label="Pipeline stages">
+          <li class="role-run"><h3>Ingestion</h3><p>Adapters build the dataset table</p><span class="artifact">Table and metadata record</span></li>
+          <li class="role-run"><h3>Training</h3><p>A seeded split, then the models</p><span class="artifact">Trained model</span></li>
+          <li class="role-run"><h3>Evaluation</h3><p>Metrics on the held-out split</p><span class="artifact">Metrics for each model</span></li>
+          <li class="role-run"><h3>Reporting</h3><p>Comparison across runs</p><span class="artifact">Report bundle</span></li>
+        </ol>
+        <div class="runner role-run"><b>Extension runner</b><span>Downstream analyses attach to the stored artifacts through a runner that validates each extension&rsquo;s declared contract before it runs.</span></div>
+      </figure>
+
+      <div class="two meta-row">
+        <div class="codebox">
+          <div class="codebox-head"><span>Metadata record, synthea_readmission (excerpt)</span><button type="button" class="copy" data-copy>Copy</button></div>
+<!-- pipeline:meta:start -->
+<pre class="run">{
+  &quot;dataset_name&quot;: &quot;synthea_readmission&quot;,
+  &quot;endpoint&quot;: &quot;readmission&quot;,
+  &quot;n_rows&quot;: 6621,
+  &quot;n_features&quot;: 13,
+  &quot;target_column&quot;: &quot;readmitted&quot;,
+  &quot;class_distribution&quot;: {&quot;1&quot;: 3902, &quot;0&quot;: 2719},
+  &quot;features&quot;: [
+    &quot;age_at_encounter&quot;,
+    &quot;gender_M&quot;,
+    &quot;prior_encounter_count&quot;,
+    &quot;prior_inpatient_count&quot;,
+    &quot;prior_emergency_count&quot;,
+    &quot;days_since_last_encounter&quot;,
+    &quot;num_active_conditions&quot;,
+    &quot;num_active_medications&quot;,
+    &quot;num_procedures_to_date&quot;,
+    &quot;encounter_class_emergency&quot;,
+    &quot;encounter_class_inpatient&quot;,
+    &quot;encounter_class_urgentcare&quot;,
+    &quot;los_hours&quot;
+  ],
+  &quot;sha256&quot;: &quot;b671c64bbb58779974c9eabd797e1a9069eb22c493e6a2ff4cd1a296bde266db&quot;,
+  &quot;built_at&quot;: &quot;2026-03-28T22:46:10.403742+00:00&quot;,
+  &quot;adapter_class&quot;: &quot;SyntheaAdapter&quot;
+}</pre>
+<!-- pipeline:meta:end -->
+        </div>
+        <ul class="record-key">
+          <li><b>Every dataset build writes one</b>next to the table it describes.</li>
+          <li><b>Row count and class balance</b>show what a model will train on.</li>
+          <li><b>The feature list</b>names the columns a model trains on.</li>
+          <li><b>A SHA-256 hash of the table</b>identifies the exact table that was built.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="models" class="part" aria-labelledby="models-title">
+    <div class="wrap">
+      <div class="head-row">
+        <div class="section-head">
+          <div class="eyebrow"><span class="pnum">3</span>Models</div>
+          <h2 id="models-title">Graph, sequence, and generative models</h2>
+          <p>The model families are written in PyTorch, with classical models alongside them as baselines. The results for the models in the two preprints are on the Research page.</p>
+        </div>
+        <a class="btn primary" href="research.html">Research page &rarr;</a>
+      </div>
+
+      <div class="model-families">
+        <article class="mfam named"><h3>Graph</h3><p>Message passing over molecules and knowledge graphs</p>
+          <ul class="tags-plain"><li>GCN</li><li>GAT</li><li>GIN</li><li>R-GCN</li><li>Dual GCN with cross-drug attention</li></ul></article>
+        <article class="mfam named"><h3>Sequence</h3><p>Transformer encoders over clinical text and encounter histories</p>
+          <ul class="tags-plain"><li>ClinicalBERT</li><li>Clinical-Longformer</li><li>PubMedBERT</li><li>Encounter-sequence transformer</li></ul></article>
+        <article class="mfam named"><h3>Generative</h3><p>A learned latent space for omics matrices</p>
+          <ul class="tags-plain"><li>Variational autoencoder</li></ul></article>
+        <article class="mfam"><h3>Image</h3><p>Pretrained convolutional networks for image datasets</p>
+          <ul class="tags-plain"><li>DenseNet-121</li><li>ResNet-50</li></ul></article>
+        <article class="mfam"><h3>Classical baselines</h3><p>Run alongside the learned models</p>
+          <ul class="tags-plain"><li>Logistic regression</li><li>Random forest</li><li>XGBoost</li><li>LightGBM</li></ul></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="decision-core" class="part" aria-labelledby="decision-title">
+    <div class="wrap">
+      <div class="head-row">
+        <div class="section-head">
+          <div class="eyebrow"><span class="pnum">4</span>Decision core</div>
+          <h2 id="decision-title">Chooses the next experiment and when to stop</h2>
+          <p>Each decision is a go/no-go call. The engine chooses which candidates to measure, measures them one at a time, and stops as soon as the evidence crosses a boundary set by error rates fixed in advance.</p>
+        </div>
+        <a class="public-chip" href="https://github.com/snptx1/snptx-repro-discovery">Public &middot; rerunnable &rarr;</a>
+      </div>
+
+      <figure class="diagram">
+        <div class="key" aria-label="Color key"><span class="role-run">Runs the work</span><span class="role-decide">Decides what to run next</span><span class="role-check">Checks and records</span></div>
+        <picture>
+          <source media="(max-width: 560px)" srcset="../assets/charts/system-decision-narrow.svg?v=18">
+          <img src="../assets/charts/system-decision.svg?v=18" alt="One decision, step by step. Error rates and the smallest shift worth acting on are set in advance. A trained model scores held-out candidates and its top-ranked group is chosen for measurement. Candidates are measured one at a time, a sequential probability ratio test runs after each measurement, and measuring continues until the evidence crosses a boundary. The test then returns GO or NO-GO, and the verdict, the measurement count and the model diagnostics are written to the lineage store.">
+        </picture>
+<!-- decision:caption:start -->
+<figcaption>In the published campaign, six decisions took <b>140 measurements</b>, against 357 for fixed-sample tests.</figcaption>
+        <div class="src">Data: <a href="https://github.com/snptx1/snptx-repro-discovery/blob/main/preprint/e8_campaign_results.json">e8_campaign_results.json</a> &middot; settings in <a href="https://github.com/snptx1/snptx-repro-discovery/blob/main/preprint/e8_campaign.py">e8_campaign.py</a></div>
+<!-- decision:caption:end -->
+      </figure>
+    </div>
+  </section>
+
+  <section id="evaluation" class="part" aria-labelledby="evaluation-title">
+    <div class="wrap">
+      <div class="head-row">
+        <div class="section-head">
+          <div class="eyebrow"><span class="pnum">5</span>Evaluation harness</div>
+          <h2 id="evaluation-title">Leakage-controlled splits, conformal coverage, and selective abstention</h2>
+          <p>Every model is scored on records it could not have learned from, says how sure it is with a coverage target set in advance, and may decline to answer where it is least sure.</p>
+        </div>
+        <a class="public-chip" href="https://github.com/snptx1/snptx-repro-discovery">Public &middot; rerunnable &rarr;</a>
+      </div>
+
+      <figure class="diagram">
+        <div class="key" aria-label="Color key"><span class="role-run">Runs the work</span><span class="role-check">Checks and records</span></div>
+        <picture>
+          <source media="(max-width: 560px)" srcset="../assets/charts/system-evaluation-narrow.svg?v=18">
+          <img src="../assets/charts/system-evaluation.svg?v=18" alt="The evaluation harness, step by step. A leakage-controlled split groups records by molecular scaffold, so test scaffolds never appear in training, and divides them into training, calibration and test sets. The model is fit on the training set. A conformal threshold is set on the calibration set for 90% coverage. Each test prediction comes as a set of labels, and the model answers its most confident 70% and abstains on the rest. Coverage, calibration error and accuracy on the answered cases are measured on the test set.">
+        </picture>
+<!-- evaluation:caption:start -->
+<figcaption>On held-out scaffolds of the BBB benchmark, accuracy on the most confident 70% of cases was <b>0.939</b>.</figcaption>
+        <div class="src">Data: <a href="https://github.com/snptx1/snptx-repro-discovery/blob/main/preprint/feasibility_summary.json">feasibility_summary.json</a> &middot; coverage target in <a href="https://github.com/snptx1/snptx-repro-discovery/blob/main/preprint/e8_campaign.py">e8_campaign.py</a></div>
+<!-- evaluation:caption:end -->
+      </figure>
+    </div>
+  </section>
+
+  <section id="lineage" class="part" aria-labelledby="lineage-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow"><span class="pnum">6</span>Lineage</div>
+        <h2 id="lineage-title">Every decision traced to its data, model and configuration</h2>
+        <p>Each decision is written to a DuckDB lineage store under its own experiment ID. The same ID joins the decision record to the dataset, model and configuration that produced it.</p>
+      </div>
+<!-- lineage:records:start -->
+<div class="two lineage-pair">
+<div class="codebox"><div class="codebox-head"><span>Decision record</span><button type="button" class="copy" data-copy>Copy</button></div>
+<pre class="run">{
+  &quot;endpoint&quot;: &quot;bbb&quot;,
+  &quot;kind&quot;: &quot;classification&quot;,
+  &quot;experiment_id&quot;: <mark class="eid">"b0acfa8d-7f09-440f-97d6-ad6d0e3d6f38"</mark>,
+  &quot;oracle&quot;: {
+    &quot;coverage&quot;: 0.871,
+    &quot;ece&quot;: 0.0115,
+    &quot;base_acc&quot;: 0.849,
+    &quot;retained_acc_at_70pct&quot;: 0.922
+  },
+  &quot;sprt&quot;: {
+    &quot;decision&quot;: &quot;reject_h0&quot;,
+    &quot;verdict&quot;: &quot;GO (meaningful shift)&quot;,
+    &quot;effect_observed&quot;: 0.427,
+    &quot;n_measurements&quot;: 38,
+    &quot;fixed_sample_n&quot;: 68.7,
+    &quot;measurements_saved&quot;: 30.7
+  },
+  &quot;rule&quot;: {
+    &quot;tree_feature&quot;: &quot;TPSA&quot;,
+    &quot;tree_rule&quot;: &quot;if TPSA &lt;= 0.6210 then 0.8626 else 0.2778&quot;,
+    &quot;meta_r2&quot;: 0.296,
+    &quot;n_surprises&quot;: 0
+  }
+}</pre></div>
+<div class="codebox"><div class="codebox-head"><span>Lineage row, same experiment ID (excerpt)</span><button type="button" class="copy" data-copy>Copy</button></div>
+<pre class="run">{
+  &quot;experiment_id&quot;: <mark class="eid">"b0acfa8d-7f09-440f-97d6-ad6d0e3d6f38"</mark>,
+  &quot;timestamp&quot;: &quot;2026-09-09T19:34:35.830844+00:00&quot;,
+  &quot;dataset&quot;: &quot;admet_bbb&quot;,
+  &quot;endpoint&quot;: &quot;bbb&quot;,
+  &quot;model_type&quot;: &quot;classification&quot;,
+  &quot;config_hash&quot;: &quot;e8_bbb_20260905&quot;,
+  &quot;hyperparams&quot;: {
+    &quot;meaningful_effect&quot;: 0.3,
+    &quot;conformal_alpha&quot;: 0.1,
+    &quot;top_frac&quot;: 0.3
+  }
+}</pre></div>
+</div>
+<div class="src">Data: <a href="https://github.com/snptx1/snptx-repro-discovery/blob/main/preprint/e8_campaign_results.json">e8_campaign_results.json</a> &middot; lineage row from <code>e8_campaign_lineage.duckdb</code>, which <code>make repro-campaign</code> writes</div>
+<!-- lineage:records:end -->
+      <p class="aside"><b>Embedding store.</b> Embeddings exported from trained models are kept in a content-addressed store, keyed by a SHA-256 hash of their values.</p>
+    </div>
+  </section>
+
+  <section id="serving" class="part" aria-labelledby="serving-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow"><span class="pnum">7</span>Serving</div>
+        <h2 id="serving-title">An API and batch scoring for trained models</h2>
+        <p>A FastAPI service loads trained models, records a checksum for each model file, and returns predictions for one record or many. Every answer reports its confidence, and an answer below a set confidence threshold is marked as refused.</p>
+      </div>
+      <div class="two meta-row">
+        <div class="codebox">
+          <div class="codebox-head"><span>Routes (excerpt)</span><button type="button" class="copy" data-copy>Copy</button></div>
+<!-- serving:routes:start -->
+<pre class="run">GET /health
+    Service status and the number of loaded models
+
+POST /predict/tabular
+    One prediction for one feature record
+
+POST /predict/batch
+    Predictions for many records, with a count of refusals</pre>
+<!-- serving:routes:end -->
+        </div>
+        <ul class="record-key">
+          <li><b>Every prediction returns</b>the predicted class and its probabilities.</li>
+          <li><b>Confidence, and on request uncertainty,</b>as the maximum probability and the entropy.</li>
+          <li><b>A refusal flag with its reason</b>when confidence falls below the threshold.</li>
+          <li><b>The ID of the model</b>that answered.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="scale" class="part" aria-labelledby="scale-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Scale</div>
+<!-- scale:head:start -->
+<h2 id="scale-title">38,390 lines of Python across 20 packages</h2>
+        <p>Each bar is one package of the engine, measured in lines of code without blank lines or comments, and colored by the work it does. The tests add a further 12,109 lines.</p>
+<!-- scale:head:end -->
+      </div>
+      <figure class="diagram">
+        <div class="key" aria-label="Color key"><span class="role-run">Runs the work</span><span class="role-decide">Decides</span><span class="role-check">Checks and records</span><span class="role-neutral">Serves and deploys</span></div>
+        <!-- scale:figure:start -->
+<picture>
+          <source media="(max-width: 560px)" srcset="../assets/charts/system-code-narrow.svg?v=18">
+          <img src="../assets/charts/system-code.svg?v=18" alt="Bar chart of lines of Python in each package of the engine, grouped by area. Pipeline and workflows 15,568: workflow scripts 11,788, utility scripts 2,495, snakefile 775, pipeline 510. Decision and analysis 6,946: intelligence 6,047, autonomy 899. Serving, deployment and dashboard 5,250: dashboard 2,068, deployment 1,978, serving 858, package 346. Data adapters and validation 5,061: adapters 4,425, validation 462, preprocessing 174. Models and fusion 4,327: multimodal 1,851, models 1,400, sketches 644, embeddings 289, mining 143. Evaluation and safety 1,238: safety 758, monitoring 480.">
+        </picture>
+<!-- scale:figure:end -->
+      </figure>
+    </div>
+  </section>
+
+  <section id="ahead" class="part" aria-labelledby="ahead-title">
+    <div class="wrap">
+      <div class="head-row">
+        <div class="section-head">
+          <div class="eyebrow">Ahead</div>
+          <h2 id="ahead-title">Whole-slide imaging</h2>
+          <p>Multiple-instance learning with attention pooling over tile embeddings, with domain foundation models attached through the extension runner. The research questions ahead for each layer of the engine are on the Research page.</p>
+        </div>
+        <a class="btn primary" href="research.html">Research page &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <h4><span class="brand-mark" aria-hidden="true"></span>SNPTX&trade;</h4>
+      <p>Connecting Data to Discovery</p>
+    </div>
+    <div>
+      <h4>Pages</h4>
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="research.html">Research</a></li>
+        <li><a href="system.html">System</a></li>
+        <li><a href="capstone.html">Capstone</a></li>
+        <li><a href="research.html#corrections">Corrections</a></li>
+        <li><a href="references.html">References</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <p>Daniel R. Russell</p>
+      <p>ALM in Data Science and Artificial Intelligence,<br>HSCPS '27, Harvard University</p>
+      <p>MITx MicroMasters in Statistics and Data Science, MIT Institute for Data, Systems, and Society (IDSS)</p>
+      <p><a href="mailto:drr508@g.harvard.edu">drr508@g.harvard.edu</a> | <a href="mailto:dan@snptx.ai">dan@snptx.ai</a></p>
+    </div>
+    <div class="legal"><span>SNPTX&trade; Academic 2026 &middot; <a href="references.html#generative-ai">Generative AI statement</a></span><a class="venture" href="https://innovationlabs.harvard.edu/">Member venture at the Harvard Innovation Labs</a></div>
+  </div>
+</footer>
+<script>
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('[data-copy]');
+  if (!b) return;
+  var pre = b.closest('.codebox').querySelector('pre');
+  navigator.clipboard.writeText(pre.innerText.trim()).then(function () {
+    var t = b.textContent; b.textContent = 'Copied';
+    setTimeout(function () { b.textContent = t; }, 1500);
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+/* System page (pages/drafts/system.html). Linked after snptx.css.
+   Role colors come from the roles block in snptx.css, written by tools/build_diagram.py. */
+
+/* ---------- Hero with the full system map ---------- */
+
+.hero.system { padding-bottom: 40px; }
+.hero.system h1 { max-width: 24ch; font-size: clamp(2rem, 3.9vw, 3.3rem); }
+.hero.system .lede { max-width: 60ch; }
+.hero.system .diagram { margin: 36px 0 0; padding: 0; background: transparent; }
+
+/* the shared stylesheet hides .diagram img on phones (homepage); this page has a narrow map */
+@media (max-width: 560px) { .hero.system .diagram img { display: block; } }
+
+/* numbered part links under the map */
+.parts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; }
+.parts li { background: #16222b; }
+.parts a { display: flex; align-items: center; gap: 10px; padding: 12px 14px; color: var(--ink); text-decoration: none; font-weight: 600; font-size: 0.95rem; line-height: 1.25; height: 100%; }
+.parts a:hover { background: #1c2b36; }
+.parts a:hover span { text-decoration: underline; }
+.parts .num { flex: none; width: calc(1.75em * var(--grow, 1)); height: calc(1.75em * var(--grow, 1)); border-radius: var(--radius, 50%); clip-path: var(--shape, none); display: grid; place-items: center; background: var(--c); color: var(--ct); font-weight: 800; font-size: 0.86rem; line-height: 1; }
+@media (max-width: 1180px) { .parts { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .parts { grid-template-columns: repeat(2, minmax(0, 1fr)); } .parts li:last-child { grid-column: 1 / -1; } }
+
+/* ---------- Part sections ---------- */
+
+.part { padding: 56px 0; border-bottom: 1px solid var(--rule); }
+.part .section-head p { max-width: var(--measure); }
+.pnum { display: inline-grid; place-items: center; width: 1.7em; height: 1.7em; margin-right: 9px; border: 1.5px solid currentColor; border-radius: 50%; font-size: 0.95em; letter-spacing: 0; vertical-align: 1px; }
+
+/* 1 Data: family cards */
+.families { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.family { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 16px 18px 18px; display: grid; gap: 12px; align-content: start; }
+.family header { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; border-bottom: 1px solid var(--rule); padding-bottom: 10px; }
+.family h3 { font-size: 1.12rem; }
+.family .count { font-family: var(--display); font-weight: 600; font-size: 1.6rem; line-height: 1; font-variant-numeric: lining-nums; }
+.ids { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.ids code { display: inline-block; font-family: var(--mono); font-size: 0.8rem; background: var(--sunken); border: 1px solid var(--rule); border-radius: 6px; padding: 2px 8px; }
+@media (max-width: 1180px) { .families { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .families { grid-template-columns: minmax(0, 1fr); } }
+
+/* 2 Pipeline: stage flow (reflows; arrows drawn between stages) */
+.flow-fig { padding: 24px 22px 22px; }
+.flow { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 44px; }
+.flow li { position: relative; border: 2px solid var(--c); border-radius: 12px; background: #16222b; padding: 16px 16px 18px; display: grid; gap: 8px; align-content: start; text-align: center; }
+.flow li + li::before { content: ""; position: absolute; left: -38px; top: 42px; width: 26px; height: 2px; background: #8b949e; }
+.flow li + li::after { content: ""; position: absolute; left: -16px; top: 37px; border: 6px solid transparent; border-left: 9px solid #8b949e; }
+.flow h3 { font-family: var(--body); font-size: 1.1rem; font-weight: 700; }
+.flow p { color: var(--ink-2); font-size: 0.92rem; }
+.artifact { justify-self: center; margin-top: 6px; border: 1.3px solid #8b949e; border-radius: 999px; padding: 4px 14px; font-size: 0.86rem; font-weight: 600; }
+.runner { border: 2px solid var(--c); border-radius: 999px; padding: 12px 24px; display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline; justify-content: center; text-align: center; font-size: 0.95rem; }
+.runner b { font-weight: 700; }
+.runner span { color: var(--ink-2); }
+
+.meta-row { margin-top: 28px; align-items: start; }
+.record-key { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.record-key li { border-top: 2px solid var(--ink); padding-top: 10px; color: var(--ink-2); }
+.record-key b { display: block; color: var(--ink); font-weight: 600; }
+
+@media (max-width: 1180px) { .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); } .flow li:nth-child(3)::before, .flow li:nth-child(3)::after { display: none; } }
+@media (max-width: 860px) { .meta-row { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) { .meta-row pre.run { font-size: 0.74rem; } }
+@media (max-width: 560px) {
+  .flow { grid-template-columns: minmax(0, 1fr); gap: 34px; }
+  .flow li + li::before { left: 50%; top: -28px; width: 2px; height: 18px; }
+  .flow li + li::after { left: calc(50% - 5px); top: -12px; border: 6px solid transparent; border-top: 9px solid #8b949e; border-left-width: 5px; border-right-width: 5px; }
+  .flow li:nth-child(3)::before, .flow li:nth-child(3)::after { display: block; }
+  .runner { border-radius: 12px; }
+}
+
+/* 3 Models: family cards */
+.model-families { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+.mfam { background: var(--surface); border: 1px solid var(--rule); border-top: 3px solid var(--ink-2); border-radius: 10px; padding: 16px 18px 18px; display: grid; gap: 8px; align-content: start; }
+.mfam.named { border-top-color: var(--ink); }
+.mfam h3 { font-size: 1.2rem; }
+.mfam p { color: var(--ink-2); font-size: 0.92rem; min-height: 2.8em; }
+.tags-plain { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.tags-plain li { font-size: 0.84rem; font-weight: 600; border: 1px solid var(--rule); background: var(--sunken); border-radius: 999px; padding: 3px 11px; }
+@media (max-width: 1180px) { .model-families { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 860px) { .model-families { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .model-families { grid-template-columns: minmax(0, 1fr); } .mfam p { min-height: 0; } }
+@media (max-width: 860px) { .part .head-row .btn { margin-top: 0; margin-bottom: 24px; } }
+
+/* "Public · rerunnable" label: a link, so it takes the link color */
+.public-chip { display: inline-flex; align-items: center; gap: 6px; margin-top: 30px; padding: 7px 16px; border: 1.5px solid var(--link); border-radius: 999px; color: var(--link); font-weight: 700; font-size: 0.92rem; text-decoration: none; white-space: nowrap; }
+.public-chip:hover { background: var(--link); color: var(--paper); }
+@media (max-width: 860px) { .part .head-row .public-chip { margin-top: 0; margin-bottom: 24px; } }
+
+/* 4 Decision core */
+.part .diagram { margin-bottom: 0; }
+.part .diagram .src { border-top-color: var(--rule); }
+@media (max-width: 560px) { .part .diagram img { display: block; } }
+
+/* 6 Lineage: two records joined by one experiment ID */
+.lineage-pair { align-items: start; }
+mark.eid { background: transparent; color: inherit; font-weight: 700; outline: 1.5px solid var(--ink); outline-offset: 1px; border-radius: 3px; }
+#lineage .src { margin-top: 12px; }
+.aside { margin-top: 24px; max-width: var(--measure); color: var(--ink-2); }
+.aside b { color: var(--ink); }
+@media (max-width: 860px) { .lineage-pair { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) { .lineage-pair pre.run { font-size: 0.74rem; } }

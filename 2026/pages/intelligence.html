@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0d1117">
+<meta name="description" content="SNPTX intelligence layer: a shared experiment catalog, rule-invoked hypothesis templates and campaign-selection components, a unit-tested Phase B and B.6 analytical library, and open integration work, each labeled by integration status.">
+<title>SNPTX - Intelligence</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --border: #30363d;
+    --text-primary: #e6edf3;
+    --text-secondary: #8b949e;
+    --accent-blue: #58a6ff;
+    --accent-green: #3fb950;
+    --accent-orange: #d29922;
+    --accent-purple: #bc8cff;
+    --accent-cyan: #39c5cf;
+    --font-stack: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif;
+    --font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background:
+      radial-gradient(circle at top left, rgba(88,166,255,0.08), transparent 28%),
+      radial-gradient(circle at top right, rgba(188,140,255,0.07), transparent 24%),
+      linear-gradient(180deg, #0d1117 0%, #0f1620 100%);
+    color: var(--text-primary);
+    font-family: var(--font-stack);
+    line-height: 1.6;
+    padding: 40px 24px 80px;
+  }
+
+  .page {
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+
+  .top-nav {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 6px 14px;
+    margin-bottom: 18px;
+    padding: 12px 0 16px;
+    background: transparent;
+    border-bottom: 1px solid rgba(48,54,61,0.85);
+    transition: background-color 180ms ease, box-shadow 180ms ease;
+  }
+
+  .top-nav.scrolled {
+    background: linear-gradient(180deg, rgba(13,17,23,0.96) 0%, rgba(13,17,23,0.82) 72%, rgba(13,17,23,0) 100%);
+  }
+
+  .top-nav a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    padding: 7px 0;
+    border-bottom: 1px solid transparent;
+  }
+
+  .top-nav a.nav-brand {
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  .top-nav a:hover,
+  .top-nav a.active {
+    color: var(--text-primary);
+    border-bottom-color: rgba(88,166,255,0.75);
+  }
+
+  .draft {
+    background: rgba(13,17,23,0.72);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    overflow: hidden;
+    margin-bottom: 28px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.28);
+  }
+
+  .draft-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    align-items: center;
+    padding: 18px 24px;
+    border-bottom: 1px solid var(--border);
+    background: rgba(22,27,34,0.88);
+  }
+
+  .draft-meta h2 {
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  .draft-meta p {
+    color: var(--text-secondary);
+    font-size: 13px;
+    max-width: 760px;
+  }
+
+  .badge {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent-blue);
+    background: rgba(88,166,255,0.10);
+    border: 1px solid rgba(88,166,255,0.28);
+    border-radius: 999px;
+    padding: 5px 10px;
+    white-space: nowrap;
+  }
+
+  .section-block {
+    padding: 28px;
+  }
+
+  .section-divider {
+    border-top: 1px solid rgba(48,54,61,0.78);
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent-green);
+  }
+
+  .eyebrow::before {
+    content: "";
+    width: 28px;
+    height: 1px;
+    background: rgba(63,185,80,0.75);
+  }
+
+  .label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 8px;
+  }
+
+  .summary-card,
+  .signal-card,
+  .visual-card,
+  .callout-card,
+  .boundary-card,
+  .section-note,
+  .table-card,
+  .legend-card {
+    background: rgba(22,27,34,0.82);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: none;
+  }
+
+  .summary-card,
+  .signal-card,
+  .callout-card,
+  .boundary-card,
+  .section-note,
+  .legend-card,
+  .table-card {
+    padding: 18px;
+  }
+
+  .intelligence-hero {
+    position: relative;
+    padding: 36px 32px 40px;
+    background:
+      radial-gradient(circle at 10% 16%, rgba(88,166,255,0.18), transparent 30%),
+      radial-gradient(circle at 88% 12%, rgba(188,140,255,0.18), transparent 26%),
+      linear-gradient(135deg, rgba(13,17,23,1) 0%, rgba(15,22,32,1) 100%);
+    overflow: hidden;
+  }
+
+  .intelligence-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(90deg, transparent 0%, rgba(88,166,255,0.05) 100%);
+  }
+
+  .hero-grid,
+  .status-grid,
+  .visual-caption,
+  .boundary-grid,
+  .roadmap-summary-grid,
+  .site-footer-grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: 16px;
+  }
+
+  .hero-grid {
+    grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.65fr);
+    align-items: start;
+    margin-bottom: 24px;
+  }
+
+  .hero-grid h3 {
+    font-size: 44px;
+    line-height: 1.05;
+    letter-spacing: -0.05em;
+    max-width: 860px;
+    margin-bottom: 16px;
+  }
+
+  .lead {
+    max-width: 850px;
+    color: var(--text-secondary);
+    font-size: 16px;
+    line-height: 1.75;
+  }
+
+  .summary-card .label,
+  .section-note .label,
+  .boundary-card .label {
+    color: var(--accent-green);
+  }
+
+  .summary-card h4,
+  .signal-card h4,
+  .visual-card h4,
+  .callout-card h4,
+  .boundary-card h4,
+  .table-card h4,
+  .legend-card h4 {
+    font-size: 15px;
+    margin-bottom: 10px;
+  }
+
+  .summary-list,
+  .boundary-list,
+  .legend-list {
+    list-style: none;
+    display: grid;
+    gap: 10px;
+  }
+
+  .summary-list li,
+  .boundary-list li,
+  .legend-list li,
+  .signal-card p,
+  .callout-card p,
+  .boundary-card p,
+  .section-note p,
+  .table-head p,
+  .visual-head p,
+  .visual-caption p,
+  .legend-card p {
+    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 1.65;
+  }
+
+  .summary-list li,
+  .boundary-list li,
+  .legend-list li {
+    position: relative;
+    padding-left: 16px;
+  }
+
+  .summary-list li::before,
+  .boundary-list li::before,
+  .legend-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 7px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--dot-color, var(--accent-blue));
+  }
+
+  .status-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-bottom: 24px;
+  }
+
+  .signal-card:nth-child(1) .label {
+    color: var(--accent-green);
+  }
+
+  .signal-card:nth-child(2) .label {
+    color: var(--accent-blue);
+  }
+
+  .signal-card:nth-child(3) .label {
+    color: var(--accent-orange);
+  }
+
+  .signal-card .label {
+    margin-bottom: 6px;
+  }
+
+  .visual-card {
+    padding: 18px;
+    background: rgba(13,17,23,0.58);
+    overflow: hidden;
+  }
+
+  .visual-head,
+  .table-head {
+    display: grid;
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+
+  .visual-head .label,
+  .table-head .label,
+  .legend-card .label,
+  .callout-card .label {
+    color: var(--accent-blue);
+  }
+
+  .visual-head h4 {
+    font-size: 18px;
+    margin: 0;
+  }
+
+  .visual-card svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    background: #0d1117;
+    border-radius: 14px;
+    forced-color-adjust: none;
+  }
+
+  .diagram-scroll {
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-bottom: 6px;
+  }
+
+  .diagram-scroll svg {
+    min-width: 980px;
+    vertical-align: top;
+  }
+
+  .visual-caption {
+    grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.9fr);
+    margin-top: 14px;
+  }
+
+  .roadmap-summary-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-bottom: 18px;
+  }
+
+  .boundary-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .table-card {
+    margin-top: 18px;
+  }
+
+  .table-card:first-of-type {
+    margin-top: 0;
+  }
+
+  .intelligence-table {
+    width: 100%;
+    border-collapse: collapse;
+    overflow: hidden;
+    border-radius: 12px;
+    border: 1px solid rgba(48,54,61,0.85);
+    background: rgba(13,17,23,0.56);
+  }
+
+  .intelligence-table th,
+  .intelligence-table td {
+    text-align: left;
+    padding: 13px 14px;
+    vertical-align: top;
+    font-size: 13px;
+    line-height: 1.55;
+  }
+
+  .intelligence-table th {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-primary);
+    background: rgba(13,17,23,0.9);
+    border-bottom: 1px solid rgba(48,54,61,0.85);
+  }
+
+  .intelligence-table td {
+    color: var(--text-secondary);
+    border-top: 1px solid rgba(48,54,61,0.55);
+  }
+
+  .intelligence-table tbody tr:first-child td {
+    border-top: none;
+  }
+
+  .draft code {
+    font-family: var(--font-mono);
+    font-size: 0.88em;
+    color: var(--text-primary);
+    background: rgba(110,118,129,0.16);
+    border-radius: 5px;
+    padding: 1px 5px;
+  }
+
+  .section-note {
+    margin-top: 18px;
+    background: rgba(13,17,23,0.5);
+  }
+
+  .site-footer {
+    display: grid;
+    gap: 18px;
+    margin-top: 36px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(48,54,61,0.85);
+  }
+
+  .site-footer-grid {
+    grid-template-columns: minmax(140px, 0.65fr) minmax(360px, 1.5fr) minmax(250px, 1fr);
+    align-items: start;
+    gap: 18px 24px;
+  }
+
+  .site-footer .label {
+    color: var(--accent-blue);
+    font-size: 10px;
+  }
+
+  .site-footer p {
+    color: #c9d1d9;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .site-footer p.muted,
+  .site-footer a.muted {
+    color: var(--text-secondary);
+  }
+
+  .site-footer .sitemap {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(96px, 1fr));
+    gap: 5px 16px;
+  }
+
+  .site-footer .sitemap a {
+    color: var(--text-primary);
+    text-decoration: none;
+    width: fit-content;
+  }
+
+  .site-footer-bottom {
+    padding-top: 12px;
+    border-top: 1px solid rgba(48,54,61,0.72);
+    color: var(--text-secondary);
+    font-size: 11px;
+    text-align: right;
+  }
+
+  @media (max-width: 1100px) {
+    .hero-grid,
+    .status-grid,
+    .visual-caption,
+    .roadmap-summary-grid,
+    .boundary-grid,
+    .site-footer-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .hero-grid > :first-child,
+    .visual-caption > :first-child {
+      grid-column: 1 / -1;
+    }
+
+    .hero-grid h3 {
+      font-size: 36px;
+    }
+  }
+
+  @media (max-width: 760px) {
+    body {
+      padding: 24px 14px 40px;
+    }
+
+    .draft-meta {
+      display: block;
+    }
+
+    .draft-meta .badge {
+      display: inline-block;
+      margin-top: 12px;
+    }
+
+    .section-block,
+    .intelligence-hero {
+      padding: 24px 20px 28px;
+    }
+
+    .hero-grid,
+    .status-grid,
+    .visual-caption,
+    .roadmap-summary-grid,
+    .boundary-grid,
+    .site-footer-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .hero-grid h3 {
+      font-size: 30px;
+    }
+
+    .intelligence-table,
+    .intelligence-table thead,
+    .intelligence-table tbody,
+    .intelligence-table tr,
+    .intelligence-table th,
+    .intelligence-table td {
+      display: block;
+      width: 100%;
+    }
+
+    .intelligence-table thead {
+      display: none;
+    }
+
+    .intelligence-table tr {
+      border-top: 1px solid rgba(48,54,61,0.55);
+    }
+
+    .intelligence-table tbody tr:first-child {
+      border-top: none;
+    }
+
+    .intelligence-table td {
+      border-top: none;
+      padding: 10px 12px;
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="page">
+    <nav class="top-nav" aria-label="SNPTX academic sections">
+      <a href="../index.html" class="nav-brand">SNPTX</a>
+      <a href="architecture.html">Architecture</a>
+      <a href="motivation.html">Motivation</a>
+      <a href="results.html">Results</a>
+      <a href="validation.html">Validation</a>
+      <a href="evidence.html">Evidence</a>
+      <a href="intelligence.html" class="active">Intelligence</a>
+      <a href="autonomous.html">Autonomous</a>
+      <a href="methodology.html">Methodology</a>
+      <a href="fusion.html">Fusion</a>
+      <a href="pilots.html">Pilots</a>
+      <a href="positioning.html">Positioning</a>
+      <a href="limitations.html">Limitations</a>
+      <a href="references.html">References</a>
+    </nav>
+
+    <article class="draft">
+      <div class="draft-meta">
+        <div>
+          <h2>Adaptive experimentation layer</h2>
+          <p>SNPTX maintains a cumulative experiment catalog and a set of modules that rank, select, and propose from it. This page sorts those modules by integration status: in the runtime path, implemented as a tested library, or still open.</p>
+        </div>
+        <div class="badge">Intelligence view</div>
+      </div>
+
+      <section class="intelligence-hero section-block" id="overview">
+        <div class="hero-grid">
+          <div>
+            <div class="eyebrow">Experiment memory, selection, and hypothesis scaffolding</div>
+            <h3>A shared experiment catalog, two rule-driven paths that use it, and a tested analytical library around them.</h3>
+            <p class="lead">In the current SNPTX core build, the intelligence layer is a DuckDB experiment catalog plus the modules that read from and write to it. Two Snakemake paths use it today. The pipeline feedback rules import runs, evaluate declarative hypothesis templates, and record proposal decisions. The <code>autonomous_run</code> rule drives a campaign controller whose selection step uses Bayesian-optimization, value-of-information, and novelty-search components from the B.6 set. The remaining Phase B and B.6 modules are implemented and unit-tested, but no rule schedules them yet.</p>
+          </div>
+
+          <aside class="summary-card">
+            <div class="label">Page structure</div>
+            <h4>How to read this page</h4>
+            <ul class="summary-list">
+              <li style="--dot-color: var(--accent-green);">Green marks components invoked by Snakemake rules in the current build.</li>
+              <li style="--dot-color: var(--accent-blue);">Blue marks implemented, unit-tested modules that are called on demand.</li>
+              <li style="--dot-color: var(--accent-orange);">Orange marks integration work that remains open.</li>
+              <li style="--dot-color: var(--accent-purple);">Run-level campaign evidence is reported on the <a href="autonomous.html" style="color:var(--accent-blue);">Autonomous</a> page rather than repeated here.</li>
+            </ul>
+          </aside>
+        </div>
+
+        <div class="status-grid" aria-label="Intelligence status summary">
+          <div class="signal-card">
+            <div class="label">In the runtime path</div>
+            <h4>Catalog, templates, and three B.6 components</h4>
+            <p>The experiment catalog is written by three rules. Hypothesis templates run inside feedback generation. GP-surrogate selection, value-of-information prioritization, and the novelty archive run inside autonomous campaigns.</p>
+          </div>
+          <div class="signal-card">
+            <div class="label">Implemented library</div>
+            <h4>Phase B and B.6 modules called on demand</h4>
+            <p>Meta-analysis, Feedback Loop v2, adaptive defaults, and the B.6 analytical methods (causal, Bayesian testing, rule mining, multi-objective, continual learning, information theory) are tested code paths that query the catalog when called.</p>
+          </div>
+          <div class="signal-card">
+            <div class="label">Open</div>
+            <h4>Three integration gaps</h4>
+            <p>Outcome linkage and Thompson re-ranking are not yet scheduled after re-runs. The extension feedback schema is not yet a stable public contract. Surrogate updates are not bytewise reproducible across hardware.</p>
+          </div>
+        </div>
+
+        <div class="visual-card" id="layer-map">
+          <div class="visual-head">
+            <div class="label">Intelligence architecture</div>
+            <h4>Runtime paths, the shared experiment catalog, and the on-demand library</h4>
+            <p>Both rule-driven paths converge on one catalog. Library modules sit beneath it as analytical consumers, and the open items mark where library behavior has not yet been promoted into scheduled execution.</p>
+          </div>
+
+          <div class="diagram-scroll">
+          <svg viewBox="0 0 1180 762" xmlns="http://www.w3.org/2000/svg" aria-label="SNPTX intelligence layer map by integration status">
+            <defs>
+              <linearGradient id="intelFrame" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#0f1620"/>
+                <stop offset="100%" stop-color="#111b25"/>
+              </linearGradient>
+              <linearGradient id="intelBlue" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#58a6ff" stop-opacity="0.18"/>
+                <stop offset="100%" stop-color="#58a6ff" stop-opacity="0.06"/>
+              </linearGradient>
+              <linearGradient id="intelGreen" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#3fb950" stop-opacity="0.18"/>
+                <stop offset="100%" stop-color="#3fb950" stop-opacity="0.06"/>
+              </linearGradient>
+              <linearGradient id="intelOrange" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#d29922" stop-opacity="0.18"/>
+                <stop offset="100%" stop-color="#d29922" stop-opacity="0.06"/>
+              </linearGradient>
+              <style>
+                .frame-shell{fill:url(#intelFrame);stroke:#30363d;stroke-width:1.2}
+                .lane{fill:#111821;stroke:#30363d;stroke-width:1}
+                .card-blue{fill:url(#intelBlue);stroke:#58a6ff;stroke-width:1.1}
+                .card-green{fill:url(#intelGreen);stroke:#3fb950;stroke-width:1.1}
+                .card-hub{fill:url(#intelGreen);stroke:#3fb950;stroke-width:1.8}
+                .card-orange{fill:url(#intelOrange);stroke:#d29922;stroke-width:1.1}
+                .title{fill:#e6edf3;font-family:'SFMono-Regular',Consolas,monospace;font-size:14px;font-weight:700}
+                .copy-small{fill:#8b949e;font-family:'SFMono-Regular',Consolas,monospace;font-size:10px}
+                .note{fill:#8b949e;font-family:'SFMono-Regular',Consolas,monospace;font-size:10px;letter-spacing:1.2px}
+                .chip{fill:#e6edf3;font-family:'SFMono-Regular',Consolas,monospace;font-size:10px;font-weight:700;text-anchor:middle}
+                .link{stroke:#3fb950;stroke-width:2;fill:none;marker-end:url(#intelArrowGreen)}
+                .refit{stroke:#3fb950;stroke-width:1.8;fill:none;stroke-dasharray:7 5;marker-end:url(#intelArrowGreen)}
+                .query{stroke:#58a6ff;stroke-width:1.8;fill:none;stroke-dasharray:6 4;marker-end:url(#intelArrowBlue)}
+              </style>
+              <marker id="intelArrowBlue" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+                <path d="M0,0 L8,3 L0,6" fill="#58a6ff"/>
+              </marker>
+              <marker id="intelArrowGreen" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+                <path d="M0,0 L8,3 L0,6" fill="#3fb950"/>
+              </marker>
+            </defs>
+
+            <rect class="frame-shell" x="16" y="16" width="1148" height="730" rx="18"/>
+
+            <!-- Lane 1: runtime path -->
+            <text class="note" x="56" y="54">RUNTIME PATH &#183; INVOKED BY SNAKEMAKE RULES</text>
+            <rect x="936" y="38" width="180" height="24" rx="12" fill="rgba(63,185,80,0.12)" stroke="#3fb950"/>
+            <text class="chip" x="1026" y="54">IN RUNTIME PATH</text>
+            <rect class="lane" x="54" y="74" width="1072" height="266" rx="16"/>
+
+            <text class="note" x="84" y="96">PIPELINE FEEDBACK RULES</text>
+            <text class="note" x="796" y="96">RULE autonomous_run</text>
+
+            <rect class="card-green" x="84" y="104" width="300" height="62" rx="14"/>
+            <text class="title" x="104" y="128">Registry Import</text>
+            <text class="copy-small" x="104" y="146">rule build_registry appends runs</text>
+            <text class="copy-small" x="104" y="159">to the experiment catalog</text>
+
+            <rect class="card-green" x="84" y="182" width="300" height="62" rx="14"/>
+            <text class="title" x="104" y="206">Hypothesis Templates</text>
+            <text class="copy-small" x="104" y="224">7 declarative templates (B.5) run</text>
+            <text class="copy-small" x="104" y="237">inside rule generate_feedback</text>
+
+            <rect class="card-green" x="84" y="260" width="300" height="62" rx="14"/>
+            <text class="title" x="104" y="284">Feedback Decisions</text>
+            <text class="copy-small" x="104" y="302">rule apply_feedback gates proposals</text>
+            <text class="copy-small" x="104" y="315">and records each decision</text>
+
+            <rect class="card-hub" x="470" y="162" width="240" height="118" rx="14"/>
+            <text class="title" x="490" y="190">Experiment Catalog</text>
+            <text class="copy-small" x="490" y="210">DuckDB store (B.1)</text>
+            <text class="copy-small" x="490" y="228">experiments &#183; 18 columns</text>
+            <text class="copy-small" x="490" y="244">feedback_history</text>
+            <text class="copy-small" x="490" y="260">meta_features</text>
+
+            <rect class="card-green" x="796" y="104" width="300" height="62" rx="14"/>
+            <text class="title" x="816" y="128">Campaign Scheduler</text>
+            <text class="copy-small" x="816" y="146">VoI dataset priority (B.6.4) and</text>
+            <text class="copy-small" x="816" y="159">novelty-archive exploration (B.6.10)</text>
+
+            <rect class="card-green" x="796" y="182" width="300" height="62" rx="14"/>
+            <text class="title" x="816" y="206">GP Surrogate</text>
+            <text class="copy-small" x="816" y="224">expected-improvement selection over</text>
+            <text class="copy-small" x="816" y="237">sampled configurations (B.6.2)</text>
+
+            <rect class="card-green" x="796" y="260" width="300" height="62" rx="14"/>
+            <text class="title" x="816" y="284">Execute and Record</text>
+            <text class="copy-small" x="816" y="302">pipeline run, patience-based dataset</text>
+            <text class="copy-small" x="816" y="315">stopping, periodic surrogate refit</text>
+
+            <path class="link" d="M384 135 H427 V190 H468"/>
+            <path class="link" d="M234 244 V258"/>
+            <path class="link" d="M384 291 H427 V252 H468"/>
+            <path class="link" d="M946 166 V180"/>
+            <path class="link" d="M946 244 V258"/>
+            <path class="link" d="M796 291 H753 V252 H712"/>
+            <path class="refit" d="M1096 291 H1112 V135 H1098"/>
+
+            <!-- Lane 2: library -->
+            <text class="note" x="56" y="378">LIBRARY &#183; IMPLEMENTED AND UNIT-TESTED, CALLED ON DEMAND</text>
+            <rect x="936" y="362" width="180" height="24" rx="12" fill="rgba(88,166,255,0.12)" stroke="#58a6ff"/>
+            <text class="chip" x="1026" y="378">TESTED LIBRARY</text>
+            <rect class="lane" x="54" y="394" width="1072" height="176" rx="16"/>
+
+            <path class="query" d="M590 418 V284"/>
+            <text class="copy-small" x="600" y="360">queries the catalog when called</text>
+
+            <rect class="card-blue" x="84" y="418" width="330" height="62" rx="14"/>
+            <text class="title" x="104" y="442">Meta-Analysis Engine</text>
+            <text class="copy-small" x="104" y="460">B.2 &#183; best-config ranking, warm-start,</text>
+            <text class="copy-small" x="104" y="473">cross-dataset patterns</text>
+
+            <rect class="card-blue" x="425" y="418" width="330" height="62" rx="14"/>
+            <text class="title" x="445" y="442">Feedback Loop v2</text>
+            <text class="copy-small" x="445" y="460">B.3 &#183; outcome linkage, Beta-Binomial</text>
+            <text class="copy-small" x="445" y="473">confidence, Thompson re-ranking</text>
+
+            <rect class="card-blue" x="766" y="418" width="330" height="62" rx="14"/>
+            <text class="title" x="786" y="442">Adaptive Defaults</text>
+            <text class="copy-small" x="786" y="460">B.4 &#183; dataset-aware starting configs</text>
+            <text class="copy-small" x="786" y="473">with sigmoid evidence confidence</text>
+
+            <rect class="card-blue" x="84" y="494" width="330" height="62" rx="14"/>
+            <text class="title" x="104" y="518">Inference and Testing</text>
+            <text class="copy-small" x="104" y="536">causal feedback (B.6.3), Bayesian</text>
+            <text class="copy-small" x="104" y="549">testing (B.6.8), info theory (B.6.9)</text>
+
+            <rect class="card-blue" x="425" y="494" width="330" height="62" rx="14"/>
+            <text class="title" x="445" y="518">Design and Optimization</text>
+            <text class="copy-small" x="445" y="536">meta-features (B.6.1), BO extensions,</text>
+            <text class="copy-small" x="445" y="549">active learning, SPRT, multi-objective</text>
+
+            <rect class="card-blue" x="766" y="494" width="330" height="62" rx="14"/>
+            <text class="title" x="786" y="518">Knowledge and Adaptation</text>
+            <text class="copy-small" x="786" y="536">rule mining (B.6.5), continual learning</text>
+            <text class="copy-small" x="786" y="549">(B.6.7), symbolic discovery (B.6.10)</text>
+
+            <!-- Lane 3: open integration work -->
+            <text class="note" x="56" y="606">OPEN INTEGRATION WORK</text>
+            <rect x="936" y="590" width="180" height="24" rx="12" fill="rgba(210,153,34,0.12)" stroke="#d29922"/>
+            <text class="chip" x="1026" y="606">NOT YET IN PLACE</text>
+            <rect class="lane" x="54" y="622" width="1072" height="104" rx="16"/>
+
+            <rect class="card-orange" x="84" y="642" width="330" height="66" rx="14"/>
+            <text class="title" x="104" y="667">Scheduled Outcome Linkage</text>
+            <text class="copy-small" x="104" y="686">close_loop and Thompson re-ranking</text>
+            <text class="copy-small" x="104" y="699">are not yet invoked by a rule</text>
+
+            <rect class="card-orange" x="425" y="642" width="330" height="66" rx="14"/>
+            <text class="title" x="445" y="667">Generalized Feedback Contract</text>
+            <text class="copy-small" x="445" y="686">extension-emitted feedback schema is</text>
+            <text class="copy-small" x="445" y="699">not yet a stable public interface</text>
+
+            <rect class="card-orange" x="766" y="642" width="330" height="66" rx="14"/>
+            <text class="title" x="786" y="667">Cross-Hardware Determinism</text>
+            <text class="copy-small" x="786" y="686">surrogate updates are seeded and logged</text>
+            <text class="copy-small" x="786" y="699">but not bytewise reproducible</text>
+          </svg>
+          </div>
+
+          <div class="visual-caption">
+            <div class="callout-card">
+              <div class="label">Interpretation</div>
+              <h4>What the layer does today</h4>
+              <p>Two paths write to one catalog. The pipeline feedback rules import completed runs, generate hypotheses from declarative templates, and record which proposals were approved and executed. The <code>autonomous_run</code> rule prioritizes datasets by value of information, selects configurations by expected improvement under a GP surrogate, reserves a share of selections for novelty-driven exploration, and writes each result back before the next round. The broader analytical library reads the same catalog but runs only when called.</p>
+            </div>
+
+            <aside class="legend-card">
+              <div class="label">Legend</div>
+              <ul class="legend-list">
+                <li style="--dot-color: var(--accent-green);">Green cards are invoked by Snakemake rules in the current core build.</li>
+                <li style="--dot-color: var(--accent-green);">Solid arrows show writes into the catalog and step order within each path.</li>
+                <li style="--dot-color: var(--accent-green);">The dashed green return marks the per-campaign surrogate refit inside <code>autonomous_run</code>.</li>
+                <li style="--dot-color: var(--accent-blue);">Blue cards are implemented and unit-tested; the dashed blue line marks on-demand catalog queries.</li>
+                <li style="--dot-color: var(--accent-orange);">Orange cards are integration gaps, not implemented behavior.</li>
+              </ul>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-block section-divider" id="runtime-path">
+        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:14px;">
+          <h3 style="font-size:15px;font-family:var(--font-mono);text-transform:uppercase;letter-spacing:0.08em;color:var(--text-secondary);font-weight:600;">Components in the runtime path</h3>
+          <p style="font-size:12px;color:var(--text-secondary);max-width:560px;">Each row is imported by a script that a Snakemake rule invokes. The rule column names the entry point.</p>
+        </div>
+
+        <div class="table-card">
+          <div class="table-head">
+            <div class="label">Runtime path</div>
+            <h4>Rule-invoked intelligence components</h4>
+            <p>The catalog and hypothesis templates come from the original Phase B set. The selection components come from B.6 and run inside the autonomous campaign controller.</p>
+          </div>
+
+          <table class="intelligence-table" aria-label="Rule-invoked intelligence components">
+            <thead>
+              <tr>
+                <th>Component</th>
+                <th>Phase</th>
+                <th>Invoked by</th>
+                <th>Function</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Experiment Catalog</td><td>B.1</td><td><code>build_registry</code>, <code>apply_feedback</code>, <code>autonomous_run</code></td><td>DuckDB store with an 18-column experiments table (including surrogate prediction and uncertainty), a feedback history table, and a meta-features table</td></tr>
+              <tr><td>Hypothesis Templates</td><td>B.5</td><td><code>generate_feedback</code></td><td>Seven declarative templates with trigger conditions, evaluated against pipeline observations and merged into the proposed hypotheses; YAML-loadable</td></tr>
+              <tr><td>Feedback decision record</td><td>B.3 (record only)</td><td><code>apply_feedback</code></td><td>Proposals pass an approval gate (per-proposal flag or impact threshold); approval and execution status are written to the catalog</td></tr>
+              <tr><td>GP surrogate with expected improvement</td><td>B.6.2</td><td><code>autonomous_run</code></td><td>Scores sampled configurations by expected improvement, skips repeatedly failing regions, and refits on accumulated observations</td></tr>
+              <tr><td>Value of information</td><td>B.6.4</td><td><code>autonomous_run</code></td><td>Per-dataset value-of-information scores prioritize under-explored or uncertain datasets</td></tr>
+              <tr><td>Novelty archive</td><td>B.6.10</td><td><code>autonomous_run</code></td><td>Bounded archive (500 entries, k = 15) supplies the exploration share of selections and flags novel configurations</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="section-note">
+          <div class="label">Stopping rule</div>
+          <p>Campaign datasets are retired by a no-improvement patience rule. The formal sequential probability ratio test in the experiment-design module is implemented and tested but is not the stopping rule used in campaigns.</p>
+        </div>
+      </section>
+
+      <section class="section-block section-divider" id="library-modules">
+        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:14px;">
+          <h3 style="font-size:15px;font-family:var(--font-mono);text-transform:uppercase;letter-spacing:0.08em;color:var(--text-secondary);font-weight:600;">Implemented library modules</h3>
+          <p style="font-size:12px;color:var(--text-secondary);max-width:560px;">These modules are implemented and covered by unit tests. They query the catalog when called but no Snakemake rule schedules them.</p>
+        </div>
+
+        <div class="roadmap-summary-grid">
+          <div class="callout-card">
+            <div class="label">Selection and design</div>
+            <h4>Choosing what to run next</h4>
+            <p>Meta-features, the extended acquisition set, active learning, and multi-objective search broaden the selection logic that the campaign controller already uses in narrower form.</p>
+          </div>
+          <div class="callout-card">
+            <div class="label">Inference and evaluation</div>
+            <h4>Interpreting what a run means</h4>
+            <p>Causal feedback, Bayesian testing, rule mining, and information-theoretic analysis make attribution, uncertainty, and evidence quality explicit when invoked over catalog contents.</p>
+          </div>
+          <div class="callout-card">
+            <div class="label">Adaptation over time</div>
+            <h4>Responding to drift and novelty</h4>
+            <p>Continual-learning and discovery modules cover drift detection, replay, and interpretable meta-rules. Only the novelty archive from this group currently runs in campaigns.</p>
+          </div>
+        </div>
+
+        <div class="table-card">
+          <div class="table-head">
+            <div class="label">Tested library</div>
+            <h4>Phase B and B.6 modules called on demand</h4>
+            <p>Where a module has a component in the runtime path, this table lists the remaining functionality that is library-only.</p>
+          </div>
+
+          <table class="intelligence-table" aria-label="Implemented library intelligence modules">
+            <thead>
+              <tr>
+                <th>Module</th>
+                <th>Phase</th>
+                <th>Implemented functionality</th>
+                <th>Basis</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Meta-Analysis Engine</td><td>B.2</td><td>Best-config ranking, hyperparameter ranges, cross-dataset patterns, hypothesis effectiveness, warm-start, learning-curve extrapolation, performance-matrix completion</td><td>Feurer et al., 2015</td></tr>
+              <tr><td>Feedback Loop v2</td><td>B.3</td><td>Outcome linkage after re-runs, Beta-Binomial confidence updates, Thompson-sampling hypothesis re-ranking, causal validation hook</td><td>Thompson, 1933; Agrawal &amp; Goyal, 2012</td></tr>
+              <tr><td>Adaptive Defaults</td><td>B.4</td><td>Dataset-aware model and hyperparameter suggestions with sigmoid evidence-scaled confidence</td><td>Rice, 1976; Feurer et al., 2022</td></tr>
+              <tr><td>Meta-Features</td><td>B.6.1</td><td>Extraction of 50+ dataset features across five categories and similarity for warm-starting</td><td>Rice, 1976</td></tr>
+              <tr><td>Surrogates (extended)</td><td>B.6.2</td><td>UCB, knowledge-gradient, and Thompson acquisitions; multi-task surrogate; contextual bandit</td><td>Snoek et al., 2012</td></tr>
+              <tr><td>Causal Feedback</td><td>B.6.3</td><td>ATE, IPW, interrupted time series, counterfactual prediction, Benjamini-Hochberg correction</td><td>Pearl, 2009</td></tr>
+              <tr><td>Experiment Design (extended)</td><td>B.6.4</td><td>Information gain, uncertainty sampling, query-by-committee, expected model change, SPRT stopping</td><td>Chaloner &amp; Verdinelli, 1995</td></tr>
+              <tr><td>Rule Mining</td><td>B.6.5</td><td>Rule induction with calibrated confidence, pipeline Bayesian network, ontology-based transfer</td><td>Muggleton &amp; de Raedt, 1994</td></tr>
+              <tr><td>Multi-Objective</td><td>B.6.6</td><td>Non-dominated sorting, Pareto tracking, expected hypervolume improvement, fairness gaps, scalarization</td><td>Deb et al., 2002</td></tr>
+              <tr><td>Continual Learning</td><td>B.6.7</td><td>Page-Hinkley and ADWIN drift detection, prioritized replay, EWC, curriculum ordering</td><td>Kirkpatrick et al., 2017</td></tr>
+              <tr><td>Bayesian Testing</td><td>B.6.8</td><td>Bayesian signed-rank and correlated t-test, Friedman with Nemenyi, effect sizes, bootstrap intervals, multi-seed validation</td><td>Benavoli et al., 2017</td></tr>
+              <tr><td>Information Theory</td><td>B.6.9</td><td>Entropy, mutual information, MDL, KL- and JS-divergence, gain ratio, compression distance, posterior-entropy stopping</td><td>Cover &amp; Thomas, 2006</td></tr>
+              <tr><td>Scientific Discovery (extended)</td><td>B.6.10</td><td>Surprise detection, abductive hypotheses, knowledge distillation, symbolic-regression meta-rules</td><td>Schmidt &amp; Lipson, 2009</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="section-note">
+          <div class="label">Verification basis</div>
+          <p>Status assignments reflect which modules are imported by rule-invoked scripts in the SNPTX core repository as of October 2026. The 17 intelligence and autonomy test files (613 tests) pass in that build. Campaign-level measures for <code>autonomous_run</code> are reported on the <a href="autonomous.html" style="color:var(--accent-blue);">Autonomous</a> page.</p>
+        </div>
+      </section>
+
+      <section class="section-block section-divider" id="claims">
+        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:14px;">
+          <h3 style="font-size:15px;font-family:var(--font-mono);text-transform:uppercase;letter-spacing:0.08em;color:var(--text-secondary);font-weight:600;">Claims by integration status</h3>
+          <p style="font-size:12px;color:var(--text-secondary);max-width:560px;">Each claim is tied to the strongest status its supporting module has reached.</p>
+        </div>
+
+        <div class="boundary-grid">
+          <div class="boundary-card">
+            <div class="label">Demonstrated in runtime</div>
+            <h4>Cumulative memory and guided campaign selection</h4>
+            <ul class="boundary-list">
+              <li style="--dot-color: var(--accent-green);">A persistent catalog written by three rules.</li>
+              <li style="--dot-color: var(--accent-green);">Template-driven hypotheses with recorded approval decisions.</li>
+              <li style="--dot-color: var(--accent-green);">Surrogate, value-of-information, and novelty-guided campaign selection.</li>
+            </ul>
+          </div>
+          <div class="boundary-card">
+            <div class="label" style="color:var(--accent-blue);">Implemented, not yet scheduled</div>
+            <h4>Tested behavior awaiting rule-level integration</h4>
+            <p>Claims about meta-analysis, Feedback Loop v2, adaptive defaults, and the extended B.6 methods concern behavior verified under unit test, not effects observed in scheduled pipeline runs.</p>
+          </div>
+          <div class="boundary-card">
+            <div class="label" style="color:var(--accent-orange);">Not claimed</div>
+            <h4>No independent research direction</h4>
+            <p>Hypotheses come from declared templates and pass an approval gate, and campaigns search declared spaces. The layer does not set research questions or interpret results beyond those structures.</p>
+          </div>
+        </div>
+      </section>
+    </article>
+
+    <footer class="site-footer" aria-label="Site footer">
+      <div class="site-footer-grid">
+        <section style="display:grid;gap:6px;align-content:start;">
+          <div class="label">SNPTX&trade;</div>
+          <p>Connecting Data to Discovery</p>
+        </section>
+        <section style="display:grid;gap:8px;">
+          <div class="label">Site Map</div>
+          <div class="sitemap">
+            <a href="../index.html">Home</a>
+            <a href="architecture.html">Architecture</a>
+            <a href="motivation.html">Motivation</a>
+            <a href="results.html">Results</a>
+            <a href="validation.html">Validation</a>
+            <a href="evidence.html">Evidence</a>
+            <a href="intelligence.html">Intelligence</a>
+            <a href="autonomous.html">Autonomous</a>
+            <a href="methodology.html">Methodology</a>
+            <a href="fusion.html">Fusion</a>
+            <a href="pilots.html">Pilots</a>
+            <a href="positioning.html">Positioning</a>
+            <a href="limitations.html">Limitations</a>
+            <a href="references.html">References</a>
+          </div>
+        </section>
+        <section style="display:grid;gap:6px;">
+          <div class="label">Contact</div>
+          <p>Research, collaboration, and review inquiries.</p>
+          <p class="muted">Daniel R. Russell</p>
+          <p class="muted">ALM in Data Science and Artificial Intelligence (HES '27), Harvard University</p>
+          <p class="muted">MITx MicroMasters in Statistics and Data Science, MIT Institute for Data, Systems, and Society (IDSS)</p>
+          <p class="muted" style="white-space:normal;"><a href="mailto:drr508@g.harvard.edu" class="muted" style="text-decoration:none;">drr508@g.harvard.edu</a> <span style="color:#8b949e;">|</span> <a href="mailto:dan@snptx.ai" class="muted" style="text-decoration:none;">dan@snptx.ai</a></p>
+        </section>
+      </div>
+      <div class="site-footer-bottom">SNPTX&trade; Academic 2026</div>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var nav = document.querySelector('.top-nav');
+      if (!nav) return;
+      var threshold = 8;
+      function update() {
+        if (window.scrollY > threshold) nav.classList.add('scrolled');
+        else nav.classList.remove('scrolled');
+      }
+      update();
+      window.addEventListener('scroll', update, { passive: true });
+    })();
+  </script>
+</body>
+</html>

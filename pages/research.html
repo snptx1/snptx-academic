@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f5f6f2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1519" media="(prefers-color-scheme: dark)">
+<meta name="description" content="The research questions behind SNPTX: what coverage survives when a system chooses its own data, what a decision should cost, and when a learned representation earns its place in the loop. Evidence, stated limits and next steps for each.">
+<title>SNPTX research: three open questions, the evidence and the limits</title>
+<link rel="icon" type="image/png" href="../assets/brand/favicon.png">
+<link rel="preload" href="../assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/snptx.css?v=10">
+<link rel="stylesheet" href="../assets/css/research.css?v=10">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="draft-banner"><div class="wrap">This site is under development.</div></div>
+
+<nav class="site-nav" aria-label="Site">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="SNPTX home"><span class="brand-mark" aria-hidden="true"></span></a>
+    <ul>
+      <li><a href="research.html" aria-current="page">Research</a></li>
+      <li><a href="system.html">System</a></li>
+      <li><a href="../index.html#preprints">Preprints</a></li>
+      <li><a href="capstone.html">Capstone</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="main">
+
+  <header class="hero dark research" id="top">
+    <div class="wrap">
+      <div class="eyebrow">Research</div>
+      <div class="hero-grid">
+        <div>
+          <h1>A system that chooses its own experiments also chooses the evidence its conclusions rest on.</h1>
+        </div>
+        <div>
+          <p class="lede">SNPTX is a first version of that loop, and the limits of its results open three questions.</p>
+          <p class="lede">Answer them together, and computational evidence can earn the right to guide the next experiment and, one day, a clinical decision.</p>
+        </div>
+      </div>
+      <div class="shown wide qs">
+        <div class="shown-head"><span>Three open questions</span></div>
+        <div class="stats">
+          <div class="stat role-check">
+            <span class="k layer-tag">Evaluation harness</span>
+            <h3><a href="#coverage">What coverage survives when the system chooses its own data?</a></h3>
+            <div class="n">2 <small>of</small> 3</div>
+            <!-- chart:q-coverage --><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 50" width="220" height="50" role="img" aria-label="Coverage under scaffold shift against a target of 0.90: BBB 0.884, hERG 0.869, AMES 0.899." font-size="11" fill="#c5d0d9"><line x1="12" y1="16" x2="208" y2="16" stroke="#5b6b78" stroke-width="1"/><line x1="186.2" y1="3" x2="186.2" y2="29" stroke="#c5d0d9" stroke-width="1.5" stroke-dasharray="3 3"/><text x="186.2" y="46.0" text-anchor="end">Target 0.90</text><circle cx="116.5" cy="16" r="4" fill="#ffffff"/><circle cx="51.2" cy="16" r="4" fill="#ffffff"/><circle cx="181.9" cy="16" r="4" fill="#ffffff"/><text x="51.2" y="46.0" text-anchor="middle" font-weight="700" fill="#ffffff">0.869</text></svg><!-- /chart:q-coverage -->
+            <p><b>Endpoints below the 0.90 coverage target</b> under scaffold shift.</p>
+          </div>
+          <div class="stat role-decide">
+            <span class="k layer-tag">Decision core</span>
+            <h3><a href="#decision-cost">What should a decision cost?</a></h3>
+            <div class="n">10 <small>to</small> 38</div>
+            <!-- chart:q-cost --><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 56" width="220" height="56" role="img" aria-label="Measurements to a decision: 10 at the largest effect, 38 at the smallest, against 68.7 for a fixed-sample test." font-size="11" fill="#c5d0d9"><text x="84.0" y="13.0" text-anchor="end">Fixed-sample</text><rect x="92" y="3" width="94.0" height="12" rx="2" fill="#5b6b78"/><text x="192.0" y="13.0" text-anchor="start">68.7</text><text x="84.0" y="31.0" text-anchor="end" font-weight="700" fill="#ffffff">Modest effect</text><rect x="92" y="21" width="52.0" height="12" rx="2" fill="#ffffff"/><text x="150.0" y="31.0" text-anchor="start" font-weight="700" fill="#ffffff">38</text><text x="84.0" y="49.0" text-anchor="end" font-weight="700" fill="#ffffff">Large effect</text><rect x="92" y="39" width="13.7" height="12" rx="2" fill="#ffffff"/><text x="111.7" y="49.0" text-anchor="start" font-weight="700" fill="#ffffff">10</text></svg><!-- /chart:q-cost -->
+            <p><b>Measurements per decision.</b> The sequential test adapts to the size of the effect.</p>
+          </div>
+          <div class="stat role-run">
+            <span class="k layer-tag">Models</span>
+            <h3><a href="#representation">When does a learned representation earn its place in the loop?</a></h3>
+            <div class="n">10&ndash;23%</div>
+            <!-- chart:q-exposure --><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 50" width="220" height="50" role="img" aria-label="Share of each endpoint's test molecules already seen in training: 1 to 4 percent with 10% of data, 10 to 23 percent with all data." font-size="11" fill="#c5d0d9"><line x1="78" y1="2" x2="78" y2="44" stroke="#5b6b78" stroke-width="1"/><text x="70.0" y="16.0" text-anchor="end">10% of data</text><rect x="80.8" y="6" width="10.7" height="12" rx="2" fill="#8b98a4"/><text x="97.5" y="16.0" text-anchor="start">1–4%</text><text x="70.0" y="38.0" text-anchor="end" font-weight="700" fill="#ffffff">All data</text><rect x="111.8" y="28" width="46.2" height="12" rx="2" fill="#ffffff"/><text x="164.0" y="38.0" text-anchor="start" font-weight="700" fill="#ffffff">10–23%</text></svg><!-- /chart:q-exposure -->
+            <p><b>Of each endpoint's test molecules</b> had already been seen by the shared model in training.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="coverage" aria-labelledby="coverage-title">
+    <div class="wrap">
+      <div class="q-head">
+        <div class="eyebrow">Question 1 &middot; Evaluation harness</div>
+        <h2 id="coverage-title">What coverage survives when the system chooses its own data?</h2>
+      </div>
+      <div class="q-grid">
+        <div class="q-parts">
+          <div class="q-part built">
+            <div class="eyebrow">Built</div>
+            <p>The engine answers to a harness whose job is to doubt it using leakage-controlled splits, distribution-free coverage, and selective abstention. Conformal prediction sets are evaluated under scaffold shift, where calibration and test sets share no Murcko scaffold.</p>
+          </div>
+          <div class="q-part limit">
+            <div class="limit-body">
+              <div class="eyebrow">Limit</div>
+              <p>Scaffold shift breaks exchangeability, so these are measured values. A campaign that tests the subgroup its own oracle ranked first also runs an implicit selection process. The campaign chose its test direction from the data, so its Type I error is bounded only by twice the nominal level.</p>
+            </div>
+          </div>
+          <div class="q-part next">
+            <div class="eyebrow">Next</div>
+            <p>The shift and the selection are the controller's own doing, so their form is known. Formalize the campaign as inference after selection, extend conformal and selective-inference guarantees to the sequential case with every assumption stated, and test them on fresh scaffolds as well as retrospective splits.</p>
+          </div>
+        </div>
+        <figure class="fig found">
+          <div class="eyebrow">Found</div>
+          <h4>Measured coverage against the 0.90 target</h4>
+          <picture><source media="(max-width: 560px)" srcset="../assets/charts/r-coverage-narrow.svg?v=10"><img src="../assets/charts/r-coverage.svg?v=10" alt="Dot plot of measured prediction-set coverage against a 0.90 target. Preprint 1, random-forest oracle under scaffold splits: BBB 0.884, hERG 0.869, AMES 0.899. Preprint 2, one scaffold split: graph ensemble BBB 0.906, AMES 0.883, hERG 0.830, HIA 0.887; random forest BBB 0.904, AMES 0.922, hERG 0.922, HIA 0.925."></picture>
+          <figcaption>Under scaffold splits, Preprint 1's coverage fell short of its target on <b>two of the three endpoints</b> (BBB 0.884, hERG 0.869, AMES 0.899). In Preprint 2 the graph ensemble covers <b>0.830 to 0.906</b> on one fixed split, and the descriptor random forest covers at or above target on all four endpoints.</figcaption>
+          <div class="src">Data: <a href="https://github.com/snptx1/snptx-repro-discovery/blob/main/preprint/feasibility_summary.json">feasibility_summary.json</a> &middot; <a href="https://github.com/snptx1/snptx-repro-discovery/blob/main/preprint/dl_forward/artifacts/ensemble_uncertainty.json">ensemble_uncertainty.json</a></div>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="decision-cost" aria-labelledby="cost-title">
+    <div class="wrap">
+      <div class="q-head">
+        <div class="eyebrow">Question 2 &middot; Decision core</div>
+        <h2 id="cost-title">What should a decision cost?</h2>
+      </div>
+      <div class="q-grid">
+        <div class="q-parts">
+          <div class="q-part built">
+            <div class="eyebrow">Built</div>
+            <p>Preprint 1 treats ADMET property discovery as three coupled decisions on when to stop measuring, how far to trust a prediction, and when to abstain. A sequential probability ratio test reaches go/no-go calls with fewer measurements than a fixed-sample design, 23 percent fewer on average across simulated effect sizes and 34 percent at the empirical operating point.</p>
+          </div>
+          <div class="q-part limit">
+            <div class="limit-body">
+              <div class="eyebrow">Limit</div>
+              <p>The engine stops one hypothesis at a time, and its acquisition rules are fixed heuristics. Uncertainty-driven acquisition helped only in some regimes. Both campaigns are retrospective simulations over public data, and the replay's prospective stopping error rates have not been validated.</p>
+            </div>
+          </div>
+          <div class="q-part next">
+            <div class="eyebrow">Next</div>
+            <p>Treat acquisition and stopping as one interactive decision problem across many candidate subgroups, seek instance-dependent sample complexity with explicit error control, and compare the result with the heuristics on matched budgets.</p>
+          </div>
+        </div>
+        <figure class="fig found">
+          <div class="eyebrow">Found</div>
+          <h4>Measurements to a decision against the observed shift</h4>
+          <picture><source media="(max-width: 560px)" srcset="../assets/charts/r-cost-narrow.svg?v=10"><img src="../assets/charts/r-cost.svg?v=10" alt="Scatter plot of measurements used against the observed shift of the tested subgroup, with a fixed-sample requirement of 68.7 and a design effect of 0.30 sigma. Preprint 1 campaign: Solubility 10 at 0.79, Caco2 17 at 0.70, AMES 24 at 0.63, hERG 18 at 0.58, BBB 38 at 0.43, HIA 33 at 0.43. Preprint 2 replay: AMES 20 at 0.64, hERG 14 at 0.59, HIA 31 at 0.28 and undecided, BBB 85 at 0.25."></picture>
+          <figcaption>The sequential test adapts to the instance, deciding Solubility in <b>10 measurements</b> at a large effect and needing <b>38 for BBB</b> at a modest one. In the Preprint 2 replay, BBB's shift lay below the design effect of 0.30 and it needed <b>85 measurements</b>, 16 more than the fixed design. The requirement for hERG and HIA is capped at the size of the available subgroup, and HIA could not reach either boundary in the replay.</figcaption>
+          <div class="src">Data: <a href="https://github.com/snptx1/snptx-repro-discovery/blob/main/preprint/e8_campaign_results.json">e8_campaign_results.json</a> &middot; <a href="https://github.com/snptx1/snptx-repro-discovery/blob/main/preprint/dl_forward/artifacts/campaign_learned.json">campaign_learned.json</a></div>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="representation" aria-labelledby="representation-title">
+    <div class="wrap">
+      <div class="q-head">
+        <div class="eyebrow">Question 3 &middot; Models</div>
+        <h2 id="representation-title">When does a learned representation earn its place in the loop?</h2>
+      </div>
+      <div class="q-grid">
+        <div class="q-parts">
+          <div class="q-part built">
+            <div class="eyebrow">Built</div>
+            <p>Preprint 2 asks what learned graph models add when they replace the engine's random-forest oracle. A multitask Graph Isomorphism Network helps on some endpoints and loses ground on others, and the random-forest oracle still leads on accuracy and on most uncertainty metrics.</p>
+            <p class="small"><a href="../index.html#preprint-2">The model comparison is charted under Preprint 2.</a></p>
+          </div>
+          <div class="q-part limit">
+            <div class="limit-body">
+              <div class="eyebrow">Limit</div>
+              <p>The multitask gains could not be separated from unequal training exposure. Smaller task loaders repeat in multitask training, so the target endpoint also receives more passes over its own labels.</p>
+            </div>
+          </div>
+          <div class="q-part next">
+            <div class="eyebrow">Next</div>
+            <p>Build comparisons that hold exposure, compute, and held-out chemistry fixed, and score each representation by the decisions it improves and the coverage it keeps under shift.</p>
+          </div>
+        </div>
+        <figure class="fig found">
+          <div class="eyebrow">Found</div>
+          <h4>Share of each endpoint's test set the shared trunk has already seen</h4>
+          <picture><source media="(max-width: 560px)" srcset="../assets/charts/r-exposure-narrow.svg?v=10"><img src="../assets/charts/r-exposure.svg?v=10" alt="Dot plot of the share of each endpoint's test molecules that appear in another endpoint's training set, by training fraction, one mark per endpoint. Identical molecules: 1 to 4 percent at a training fraction of 10 percent, 3 to 7 at 25, 6 to 14 at 50, and 10 to 23 at 100. Shared scaffolds: 4 to 14, 11 to 32, 25 to 56, and 38 to 65 percent."></picture>
+          <figcaption>Splits are drawn per endpoint, so the multitask trunk trains on other endpoints' molecules. At full data, <b>10 to 23%</b> of each endpoint's test molecules appear in another endpoint's training set, and 38 to 65% share a scaffold with one. The trunk never sees the target endpoint's labels for those molecules, but it does learn their structures.</figcaption>
+          <div class="src">Data: <a href="https://github.com/snptx1/snptx-repro-discovery/blob/main/preprint/dl_forward/artifacts/scaffold_overlap.json">scaffold_overlap.json</a></div>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="corrections" aria-labelledby="corrections-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Corrections</div>
+        <h2 id="corrections-title">Corrections on the record</h2>
+        <p>Two earlier results were corrected after audit. Both remain on the public record here and in the repositories.</p>
+      </div>
+      <div class="corrections">
+        <article id="leak">
+          <figure class="fig">
+            <h4>Benchmark accuracy before and after the correction</h4>
+            <picture><source media="(max-width: 560px)" srcset="../assets/charts/leak-restatement-narrow.svg?v=10"><img src="../assets/charts/leak-restatement.svg?v=10" alt="Bar chart. First reported accuracy 0.985 in April 2026. Corrected accuracy 0.676 in September 2026, below the majority-class baseline of 0.725."></picture>
+            <figcaption>ChEMBL bioactivity classifier, 937 held-out records.</figcaption>
+            <div class="src">Data: <a href="https://github.com/snptx1/snptx-repro-chembl">snptx-repro-chembl</a>, commits 0e5a9cd (2026-04-26) and cf1f678 (2026-09-03)</div>
+          </figure>
+          <div class="prose">
+            <h3>A label leak in an early benchmark</h3>
+            <p>An early headline accuracy of 98.5 percent rested on two features that were transforms of the label. Corrected, it fell to 67.6 percent, below a 72.5 percent majority baseline. Nothing in the engine had been designed to notice.</p>
+            <p>The episode named the research problem. A system that runs and reports its own experiments needs evaluation machinery built to catch this type of result.</p>
+            <p>The public repository now reports the corrected figure and describes the run as a determinism check. <a href="https://github.com/snptx1/snptx-repro-chembl">snptx-repro-chembl</a></p>
+          </div>
+        </article>
+        <article id="attribution">
+          <figure class="fig">
+            <h4>Every atom received the same attention score</h4>
+            <picture><source media="(max-width: 560px)" srcset="../assets/charts/r-attention-narrow.svg?v=10"><img src="../assets/charts/r-attention.svg?v=10" alt="Saved attention scores for every eligible atom. All 3,709 hERG atoms and all 8,454 BBB atoms have a score equal to one, with a standard deviation near 3.5 times ten to the minus eight."></picture>
+            <figcaption>The saved scores for 3,709 hERG atoms and 8,454 BBB atoms are a normalization identity showing through floating-point arithmetic.</figcaption>
+            <div class="src">Data: <a href="https://github.com/snptx1/snptx-repro-discovery/blob/main/preprint/dl_forward/artifacts/attention_nodes.npz">attention_nodes.npz</a></div>
+          </figure>
+          <div class="prose">
+            <h3>A withdrawn attribution</h3>
+            <p>An audit of a graph-attention attribution probe in Preprint 2 found its atom score equal to one by softmax normalization. The salience interpretation was withdrawn, and the manuscript records the withdrawal.</p>
+            <p>The separately trained GAT remains predictive on the complete test sets (AUROC 0.770 on hERG and 0.756 on BBB), and that result stands.</p>
+            <p><a href="../index.html#preprint-2">Preprint 2</a> &middot; <a href="https://github.com/snptx1/snptx-repro-discovery/blob/main/preprint/dl_forward/MANUSCRIPT_learned_representations_admet.md">Manuscript, section 4.6</a></p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="read-more" aria-labelledby="more-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Sources</div>
+        <h2 id="more-title">Where to read more</h2>
+      </div>
+      <div class="more">
+        <article class="paper">
+          <header>
+            <div class="eyebrow p1">Preprint 1 &middot; Decision engine</div>
+            <h3>Knowing what to measure and when to stop: an autonomous decision engine for molecular property discovery</h3>
+          </header>
+          <div class="links">
+            <a class="btn primary" href="https://github.com/snptx1/snptx-repro-discovery/blob/main/preprint/MANUSCRIPT_calibrated_sequential_discovery.md">Manuscript</a>
+            <a class="btn" href="../assets/preprints/sequential_discovery_preprint.pdf">PDF</a>
+            <a class="btn" href="notebooks/walkthrough_calibrated_sequential_discovery.html">Notebook (html)</a>
+            <a class="btn" href="https://github.com/snptx1/snptx-repro-discovery/blob/main/notebooks/walkthrough_calibrated_sequential_discovery.ipynb">Notebook (ipynb)</a>
+            <a class="btn" href="https://github.com/snptx1/snptx-repro-discovery">Repository</a>
+          </div>
+        </article>
+        <article class="paper p2">
+          <header>
+            <div class="eyebrow p2">Preprint 2 &middot; Learned representations</div>
+            <h3>Molecular graph models for ADMET: multitask comparisons, ensemble probabilities, and retrospective sequential testing</h3>
+          </header>
+          <div class="links">
+            <a class="btn primary" href="https://github.com/snptx1/snptx-repro-discovery/blob/main/preprint/dl_forward/MANUSCRIPT_learned_representations_admet.md">Manuscript</a>
+            <a class="btn" href="../assets/preprints/learned_representations_preprint.pdf">PDF</a>
+            <a class="btn" href="notebooks/walkthrough_learned_representations_admet.html">Notebook (html)</a>
+            <a class="btn" href="https://github.com/snptx1/snptx-repro-discovery/blob/main/preprint/dl_forward/walkthrough_learned_representations_admet.ipynb">Notebook (ipynb)</a>
+            <a class="btn" href="https://github.com/snptx1/snptx-repro-discovery/tree/main/preprint/dl_forward">Repository</a>
+          </div>
+        </article>
+      </div>
+      <div class="more-also">
+        <a class="btn" href="../assets/research_record/Daniel_R_Russell_Publications_and_Abstracts.pdf">Full research record (PDF)</a>
+        <a class="btn" href="../index.html#preprints">Preprint results and abstracts</a>
+        <a class="btn" href="../index.html#run">Run a campaign yourself</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <h4><span class="brand-mark" aria-hidden="true"></span>SNPTX&trade;</h4>
+      <p>Connecting Data to Discovery</p>
+    </div>
+    <div>
+      <h4>Pages</h4>
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="research.html">Research</a></li>
+        <li><a href="system.html">System</a></li>
+        <li><a href="capstone.html">Capstone</a></li>
+        <li><a href="#corrections">Corrections</a></li>
+        <li><a href="references.html">References</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <p>Daniel R. Russell</p>
+      <p>ALM in Data Science and Artificial Intelligence,<br>HSCPS '27, Harvard University</p>
+      <p>MITx MicroMasters in Statistics and Data Science, MIT Institute for Data, Systems, and Society (IDSS)</p>
+      <p><a href="mailto:drr508@g.harvard.edu">drr508@g.harvard.edu</a> | <a href="mailto:dan@snptx.ai">dan@snptx.ai</a></p>
+    </div>
+    <div class="legal"><span>SNPTX&trade; Academic 2026 &middot; <a href="references.html#generative-ai">Generative AI statement</a></span><a class="venture" href="https://innovationlabs.harvard.edu/">Member venture at the Harvard Innovation Labs</a></div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 236" width="520" height="236" role="img"><title>Campaign measurements per endpoint</title><desc>BBB 38 of 68.7; AMES 24 of 68.7; hERG 18 of 49; Solubility 10 of 68.7; Caco2 17 of 68.7; HIA 33 of 33</desc><style>
+text{font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:13px;fill:#18222b}
+.m{fill:#53606b}.s{font-size:11.5px}.b{font-weight:600}.e{text-anchor:end}.c{text-anchor:middle}
+.grid{stroke:#d3d8d2;stroke-width:1}.axis{stroke:#53606b;stroke-width:1}
+.p1{fill:#24558f}.p1s{stroke:#24558f}.p1t{fill:#24558f}
+.p2{fill:#8a3f79}.p2s{stroke:#8a3f79}.p2t{fill:#8a3f79}
+.ink{fill:#18222b}.inks{stroke:#18222b}
+.ghost{fill:#d9dedb}.ghosts{stroke:#aab3b0}
+.warn{fill:#9a5700}.warns{stroke:#9a5700}.warnt{fill:#9a5700}.warnw{fill:#f7ecd9}
+.surf{fill:#ffffff}.nofill{fill:none}.inv{fill:#ffffff}
+@media (prefers-color-scheme: dark){
+text{fill:#e8edf0}.m{fill:#9ba8b2}.grid{stroke:#2b363f}.axis{stroke:#9ba8b2}
+.p1{fill:#8ab4ea}.p1s{stroke:#8ab4ea}.p1t{fill:#8ab4ea}
+.p2{fill:#dba0cf}.p2s{stroke:#dba0cf}.p2t{fill:#dba0cf}
+.ink{fill:#e8edf0}.inks{stroke:#e8edf0}
+.ghost{fill:#2b363f}.ghosts{stroke:#53606b}
+.warn{fill:#e2a84a}.warns{stroke:#e2a84a}.warnt{fill:#e2a84a}.warnw{fill:#33260f}
+.surf{fill:#161e24}.inv{fill:#0f1519}
+}
+</style><rect x="96.0" y="4.0" width="12.0" height="10.0" rx="2" class="p1" /><text x="113.0" y="13.0" class="s">used</text><rect x="154.0" y="4.0" width="12.0" height="10.0" rx="2" class="ghost" /><text x="171.0" y="13.0" class="s">fixed-sample requirement</text><line x1="96.0" y1="26.0" x2="96.0" y2="206.0" class="grid" /><text x="96.0" y="222.0" class="m s c">0</text><line x1="189.7" y1="26.0" x2="189.7" y2="206.0" class="grid" /><text x="189.7" y="222.0" class="m s c">20</text><line x1="283.4" y1="26.0" x2="283.4" y2="206.0" class="grid" /><text x="283.4" y="222.0" class="m s c">40</text><line x1="377.1" y1="26.0" x2="377.1" y2="206.0" class="grid" /><text x="377.1" y="222.0" class="m s c">60</text><text x="86.0" y="45.0" class="e">BBB</text><rect x="96.0" y="32.0" width="321.9" height="18.0" rx="2" class="ghost" /><rect x="96.0" y="35.0" width="178.1" height="12.0" rx="2" class="p1" /><text x="432.0" y="45.0" class="b">38 of 68.7</text><text x="86.0" y="75.0" class="e">AMES</text><rect x="96.0" y="62.0" width="321.9" height="18.0" rx="2" class="ghost" /><rect x="96.0" y="65.0" width="112.5" height="12.0" rx="2" class="p1" /><text x="432.0" y="75.0" class="b">24 of 68.7</text><text x="86.0" y="105.0" class="e">hERG</text><rect x="96.0" y="92.0" width="229.6" height="18.0" rx="2" class="ghost" /><rect x="96.0" y="95.0" width="84.3" height="12.0" rx="2" class="p1" /><text x="432.0" y="105.0" class="b">18 of 49</text><text x="86.0" y="135.0" class="e">Solubility</text><rect x="96.0" y="122.0" width="321.9" height="18.0" rx="2" class="ghost" /><rect x="96.0" y="125.0" width="46.9" height="12.0" rx="2" class="p1" /><text x="432.0" y="135.0" class="b">10 of 68.7</text><text x="86.0" y="165.0" class="e">Caco2</text><rect x="96.0" y="152.0" width="321.9" height="18.0" rx="2" class="ghost" /><rect x="96.0" y="155.0" width="79.7" height="12.0" rx="2" class="p1" /><text x="432.0" y="165.0" class="b">17 of 68.7</text><text x="86.0" y="195.0" class="e">HIA</text><rect x="96.0" y="182.0" width="154.6" height="18.0" rx="2" class="ghost" /><rect x="96.0" y="185.0" width="154.6" height="12.0" rx="2" class="p1" /><text x="432.0" y="195.0" class="m">33 of 33</text></svg>

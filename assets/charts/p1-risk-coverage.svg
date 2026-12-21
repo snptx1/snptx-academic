@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 294" width="520" height="294" role="img"><title>Retained accuracy as low-confidence predictions are withheld</title><desc>Random split: 0.864 at full coverage, 0.944 at 70 percent. Scaffold split: 0.884 at full coverage, 0.939 at 70 percent.</desc><style>
+text{font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:13px;fill:#18222b}
+.m{fill:#53606b}.s{font-size:11.5px}.b{font-weight:600}.e{text-anchor:end}.c{text-anchor:middle}
+.grid{stroke:#d3d8d2;stroke-width:1}.axis{stroke:#53606b;stroke-width:1}
+.p1{fill:#24558f}.p1s{stroke:#24558f}.p1t{fill:#24558f}
+.p2{fill:#8a3f79}.p2s{stroke:#8a3f79}.p2t{fill:#8a3f79}
+.ink{fill:#18222b}.inks{stroke:#18222b}
+.ghost{fill:#d9dedb}.ghosts{stroke:#aab3b0}
+.warn{fill:#9a5700}.warns{stroke:#9a5700}.warnt{fill:#9a5700}.warnw{fill:#f7ecd9}
+.surf{fill:#ffffff}.nofill{fill:none}.inv{fill:#ffffff}
+@media (prefers-color-scheme: dark){
+text{fill:#e8edf0}.m{fill:#9ba8b2}.grid{stroke:#2b363f}.axis{stroke:#9ba8b2}
+.p1{fill:#8ab4ea}.p1s{stroke:#8ab4ea}.p1t{fill:#8ab4ea}
+.p2{fill:#dba0cf}.p2s{stroke:#dba0cf}.p2t{fill:#dba0cf}
+.ink{fill:#e8edf0}.inks{stroke:#e8edf0}
+.ghost{fill:#2b363f}.ghosts{stroke:#53606b}
+.warn{fill:#e2a84a}.warns{stroke:#e2a84a}.warnt{fill:#e2a84a}.warnw{fill:#33260f}
+.surf{fill:#161e24}.inv{fill:#0f1519}
+}
+</style><line x1="46.0" y1="240.2" x2="468.0" y2="240.2" class="grid" /><text x="38.0" y="244.2" class="m s e">0.85</text><line x1="46.0" y1="171.5" x2="468.0" y2="171.5" class="grid" /><text x="38.0" y="175.5" class="m s e">0.90</text><line x1="46.0" y1="102.8" x2="468.0" y2="102.8" class="grid" /><text x="38.0" y="106.8" class="m s e">0.95</text><line x1="46.0" y1="34.0" x2="468.0" y2="34.0" class="grid" /><text x="38.0" y="38.0" class="m s e">1.00</text><text x="46.0" y="270.0" class="m s c">10%</text><text x="186.7" y="270.0" class="m s c">40%</text><text x="327.3" y="270.0" class="m s c">70%</text><text x="468.0" y="270.0" class="m s c">100%</text><line x1="46.0" y1="254.0" x2="468.0" y2="254.0" class="axis" /><text x="46.0" y="290.0" class="m s">share of predictions kept (coverage)</text><line x1="327.3" y1="30.0" x2="327.3" y2="254.0" class="warns" stroke-width="1.5" stroke-dasharray="4 4"/><polyline points="46.0,34.0 69.4,71.7 92.9,76.1 116.3,101.6 139.8,90.1 163.2,98.3 186.7,90.1 210.1,90.2 233.6,101.3 257.0,110.4 280.4,113.5 303.9,120.2 327.3,118.2 350.8,112.5 374.2,125.2 397.7,123.0 421.1,140.0 444.6,166.8 468.0,193.6" class="nofill p1s" stroke-width="2" stroke-dasharray="6 4" stroke-linejoin="round"/><polyline points="46.0,89.0 69.4,88.3 92.9,74.8 116.3,88.1 139.8,88.3 163.2,88.4 186.7,101.7 210.1,94.3 233.6,99.0 257.0,103.0 280.4,106.4 303.9,109.0 327.3,111.5 350.8,117.0 374.2,128.8 397.7,148.8 421.1,154.4 444.6,179.5 468.0,220.8" class="nofill p1s" stroke-width="2.5" stroke-linejoin="round"/><circle cx="468.0" cy="220.8" r="5" class="p1" /><text x="477.0" y="224.8" class="b">0.864</text><circle cx="327.3" cy="111.5" r="5" class="p1" /><text x="318.3" y="102.5" class="b e">0.944</text><circle cx="468.0" cy="193.6" r="4" class="surf p1s" stroke-width="2"/><text x="477.0" y="197.6" class="m s">0.884</text><line x1="46.0" y1="12.0" x2="72.0" y2="12.0" class="p1s" stroke-width="2.5"/><text x="78.0" y="16.0" class="s">random split</text><line x1="168.0" y1="12.0" x2="194.0" y2="12.0" class="p1s" stroke-width="2" stroke-dasharray="6 4"/><text x="200.0" y="16.0" class="s">scaffold split</text></svg>

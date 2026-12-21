@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0d1117">
+<meta name="description" content="SNPTX evidence map: demonstrated capabilities, partial integrations, planned work, and explicit non-claims across the academic site.">
+<title>SNPTX - Evidence</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --border: #30363d;
+    --text-primary: #e6edf3;
+    --text-secondary: #8b949e;
+    --accent-blue: #58a6ff;
+    --accent-green: #3fb950;
+    --accent-orange: #d29922;
+    --accent-purple: #bc8cff;
+    --accent-warm: #f2cc60;
+    --font-stack: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif;
+    --font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background:
+      radial-gradient(circle at top left, rgba(88,166,255,0.08), transparent 28%),
+      radial-gradient(circle at top right, rgba(188,140,255,0.07), transparent 24%),
+      linear-gradient(180deg, #0d1117 0%, #0f1620 100%);
+    color: var(--text-primary);
+    font-family: var(--font-stack);
+    line-height: 1.6;
+    padding: 40px 24px 80px;
+  }
+
+  .page {
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+
+  .top-nav {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 6px 14px;
+    margin-bottom: 18px;
+    padding: 12px 0 16px;
+    background: transparent;
+    border-bottom: 1px solid rgba(48,54,61,0.85);
+    transition: background-color 180ms ease, box-shadow 180ms ease;
+  }
+
+  .top-nav.scrolled {
+    background: linear-gradient(180deg, rgba(13,17,23,0.96) 0%, rgba(13,17,23,0.82) 72%, rgba(13,17,23,0) 100%);
+  }
+
+  .top-nav a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    padding: 7px 0;
+    border-bottom: 1px solid transparent;
+  }
+
+  .top-nav a.nav-brand {
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  .top-nav a:hover,
+  .top-nav a.active {
+    color: var(--text-primary);
+    border-bottom-color: rgba(88,166,255,0.75);
+  }
+
+  .draft {
+    background: rgba(13,17,23,0.72);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    overflow: hidden;
+    margin-bottom: 28px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.28);
+  }
+
+  .draft-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    align-items: center;
+    padding: 18px 24px;
+    border-bottom: 1px solid var(--border);
+    background: rgba(22,27,34,0.88);
+  }
+
+  .draft-meta h2 {
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  .draft-meta p {
+    color: var(--text-secondary);
+    font-size: 13px;
+    max-width: 760px;
+  }
+
+  .badge {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent-blue);
+    background: rgba(88,166,255,0.10);
+    border: 1px solid rgba(88,166,255,0.28);
+    border-radius: 999px;
+    padding: 5px 10px;
+    white-space: nowrap;
+  }
+
+  .section-block {
+    padding: 28px;
+  }
+
+  .section-divider {
+    border-top: 1px solid rgba(48,54,61,0.78);
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent-green);
+  }
+
+  .eyebrow::before {
+    content: "";
+    width: 28px;
+    height: 1px;
+    background: rgba(63,185,80,0.75);
+  }
+
+  .label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 8px;
+  }
+
+  .summary-card,
+  .visual-card,
+  .proof-card,
+  .section-note,
+  .table-card,
+  .callout-card {
+    background: rgba(22,27,34,0.82);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: none;
+  }
+
+  .summary-card,
+  .proof-card,
+  .section-note,
+  .table-card,
+  .callout-card {
+    padding: 18px;
+  }
+
+  .evidence-hero {
+    position: relative;
+    padding: 36px 32px 40px;
+    background:
+      radial-gradient(circle at 10% 16%, rgba(88,166,255,0.18), transparent 30%),
+      radial-gradient(circle at 88% 12%, rgba(188,140,255,0.18), transparent 26%),
+      linear-gradient(135deg, rgba(13,17,23,1) 0%, rgba(15,22,32,1) 100%);
+    overflow: hidden;
+  }
+
+  .evidence-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(90deg, transparent 0%, rgba(88,166,255,0.05) 100%);
+  }
+
+  .hero-grid,
+  .visual-caption,
+  .proof-grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: 16px;
+  }
+
+  .hero-grid {
+    grid-template-columns: minmax(0, 1.3fr) minmax(300px, 0.7fr);
+    align-items: start;
+    margin-bottom: 24px;
+  }
+
+  .hero-grid h1 {
+    font-size: 44px;
+    line-height: 1.05;
+    letter-spacing: -0.05em;
+    max-width: 860px;
+    margin-bottom: 16px;
+  }
+
+  .lead {
+    max-width: 840px;
+    color: var(--text-secondary);
+    font-size: 16px;
+    line-height: 1.75;
+  }
+
+  .summary-card .label,
+  .section-note .label {
+    color: var(--accent-green);
+  }
+
+  .summary-card h3,
+  .visual-head h3,
+  .table-head h3,
+  .proof-card h3,
+  .callout-card h3 {
+    font-size: 15px;
+    margin-bottom: 10px;
+  }
+
+  .summary-list {
+    list-style: none;
+    display: grid;
+    gap: 10px;
+  }
+
+  .summary-list li,
+  .visual-head p,
+  .table-head p,
+  .proof-card p,
+  .section-note p,
+  .callout-card p {
+    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 1.65;
+  }
+
+  .summary-list li {
+    position: relative;
+    padding-left: 14px;
+  }
+
+  .summary-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 8px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--accent-green);
+  }
+
+  .visual-card {
+    padding: 0;
+    background: transparent;
+    border: none;
+  }
+
+  .visual-head {
+    display: grid;
+    gap: 6px;
+    margin-bottom: 14px;
+    padding: 0 0 2px;
+  }
+
+  .visual-head .label,
+  .table-head .label {
+    color: var(--accent-blue);
+  }
+
+  .color-key {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    margin-top: 2px;
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .color-key span {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .color-key span::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--key-color);
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--key-color) 60%, transparent);
+  }
+
+  .key-green { --key-color: var(--accent-green); }
+  .key-orange { --key-color: var(--accent-orange); }
+  .key-purple { --key-color: var(--accent-purple); }
+  .key-blue { --key-color: var(--accent-blue); }
+  .key-warm { --key-color: var(--accent-warm); }
+
+  .table-head p {
+    margin-bottom: 12px;
+  }
+
+  .visual-card svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    background: transparent;
+  }
+
+  .visual-card svg * {
+    forced-color-adjust: none;
+  }
+
+  .visual-caption {
+    grid-template-columns: minmax(0, 1.1fr) minmax(260px, 0.9fr);
+    margin-top: 14px;
+  }
+
+  .visual-canvas {
+    padding: 8px 0 0;
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+  }
+
+  .evidence-table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1px solid rgba(48,54,61,0.85);
+    border-radius: 12px;
+    overflow: hidden;
+    background: rgba(13,17,23,0.56);
+  }
+
+  .evidence-table th,
+  .evidence-table td {
+    text-align: left;
+    padding: 13px 14px;
+    vertical-align: top;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .evidence-table th {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-primary);
+    background: rgba(13,17,23,0.9);
+    border-bottom: 1px solid rgba(48,54,61,0.85);
+  }
+
+  .evidence-table td {
+    color: var(--text-secondary);
+    border-top: 1px solid rgba(48,54,61,0.55);
+  }
+
+  .evidence-table tbody tr:first-child td {
+    border-top: none;
+  }
+
+  .evidence-table strong {
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+
+  .evidence-table a,
+  .proof-card a,
+  .section-note a {
+    color: var(--text-primary);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(88,166,255,0.3);
+  }
+
+  .evidence-table a:hover,
+  .proof-card a:hover,
+  .section-note a:hover {
+    border-bottom-color: rgba(88,166,255,0.75);
+  }
+
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .status-pill.green {
+    color: var(--accent-green);
+    background: rgba(63,185,80,0.12);
+    border: 1px solid rgba(63,185,80,0.35);
+  }
+
+  .status-pill.orange {
+    color: var(--accent-orange);
+    background: rgba(210,153,34,0.12);
+    border: 1px solid rgba(210,153,34,0.35);
+  }
+
+  .status-pill.purple {
+    color: var(--accent-purple);
+    background: rgba(188,140,255,0.12);
+    border: 1px solid rgba(188,140,255,0.35);
+  }
+
+  .status-pill.warm {
+    color: var(--accent-warm);
+    background: rgba(242,204,96,0.12);
+    border: 1px solid rgba(242,204,96,0.35);
+  }
+
+  .status-pill.blue {
+    color: var(--accent-blue);
+    background: rgba(88,166,255,0.12);
+    border: 1px solid rgba(88,166,255,0.35);
+  }
+
+  .proof-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .proof-card:nth-child(1) .label,
+  .proof-card:nth-child(4) .label {
+    color: var(--accent-blue);
+  }
+
+  .proof-card:nth-child(2) .label,
+  .proof-card:nth-child(5) .label {
+    color: var(--accent-green);
+  }
+
+  .proof-card:nth-child(3) .label,
+  .proof-card:nth-child(6) .label {
+    color: var(--accent-orange);
+  }
+
+  .matrix-head,
+  .proof-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+
+  .matrix-head h2,
+  .proof-head h2 {
+    font-size: 15px;
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-secondary);
+    font-weight: 600;
+  }
+
+  .matrix-head p,
+  .proof-head p {
+    font-size: 12px;
+    color: var(--text-secondary);
+    max-width: 620px;
+  }
+
+  .site-footer {
+    display: grid;
+    gap: 18px;
+    margin-top: 36px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(48,54,61,0.85);
+  }
+
+  .site-footer-grid {
+    display: grid;
+    grid-template-columns: minmax(140px, 0.65fr) minmax(360px, 1.5fr) minmax(250px, 1fr);
+    gap: 18px 24px;
+    align-items: start;
+  }
+
+  .site-footer .label {
+    color: var(--accent-blue);
+    font-size: 10px;
+  }
+
+  .site-footer p {
+    color: #c9d1d9;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .site-footer p.muted,
+  .site-footer a.muted {
+    color: var(--text-secondary);
+  }
+
+  .site-footer .sitemap {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(96px, 1fr));
+    gap: 5px 16px;
+  }
+
+  .site-footer .sitemap a {
+    color: var(--text-primary);
+    text-decoration: none;
+    width: fit-content;
+  }
+
+  .site-footer-bottom {
+    padding-top: 12px;
+    border-top: 1px solid rgba(48,54,61,0.72);
+    color: var(--text-secondary);
+    font-size: 11px;
+    text-align: right;
+  }
+
+  @media (max-width: 1100px) {
+    .hero-grid,
+    .visual-caption,
+    .proof-grid,
+    .site-footer-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .hero-grid > :first-child,
+    .visual-caption > :first-child {
+      grid-column: 1 / -1;
+    }
+
+    .hero-grid h1 {
+      font-size: 36px;
+    }
+  }
+
+  @media (max-width: 760px) {
+    body {
+      padding: 24px 14px 40px;
+    }
+
+    .draft-meta {
+      display: block;
+    }
+
+    .draft-meta .badge {
+      display: inline-block;
+      margin-top: 12px;
+    }
+
+    .section-block,
+    .evidence-hero {
+      padding: 24px 20px 28px;
+    }
+
+    .hero-grid,
+    .visual-caption,
+    .proof-grid,
+    .site-footer-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .hero-grid h1 {
+      font-size: 30px;
+    }
+
+    .evidence-table,
+    .evidence-table thead,
+    .evidence-table tbody,
+    .evidence-table tr,
+    .evidence-table th,
+    .evidence-table td {
+      display: block;
+      width: 100%;
+    }
+
+    .evidence-table thead {
+      display: none;
+    }
+
+    .evidence-table tr {
+      padding: 10px 0;
+      border-top: 1px solid rgba(48,54,61,0.55);
+    }
+
+    .evidence-table tbody tr:first-child {
+      border-top: none;
+    }
+
+    .evidence-table td {
+      border-top: none;
+      padding: 8px 12px;
+    }
+
+    .evidence-table td::before {
+      content: attr(data-label);
+      display: block;
+      margin-bottom: 4px;
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="page">
+    <nav class="top-nav" aria-label="SNPTX academic sections">
+      <a href="../index.html" class="nav-brand">SNPTX</a>
+      <a href="architecture.html">Architecture</a>
+      <a href="motivation.html">Motivation</a>
+      <a href="results.html">Results</a>
+      <a href="validation.html">Validation</a>
+      <a href="evidence.html" class="active">Evidence</a>
+      <a href="intelligence.html">Intelligence</a>
+      <a href="autonomous.html">Autonomous</a>
+      <a href="methodology.html">Methodology</a>
+      <a href="fusion.html">Fusion</a>
+      <a href="pilots.html">Pilots</a>
+      <a href="positioning.html">Positioning</a>
+      <a href="limitations.html">Limitations</a>
+      <a href="references.html">References</a>
+    </nav>
+
+    <article class="draft">
+      <div class="draft-meta">
+        <div>
+          <h2>Evidence and claim boundary</h2>
+          <p>This page states which platform claims are supported by material elsewhere on the site, which remain partial, and which are outside the scope of the current academic record.</p>
+        </div>
+        <div class="badge">Evidence map</div>
+      </div>
+
+      <section class="evidence-hero section-block" id="overview">
+        <div class="hero-grid">
+          <div>
+            <div class="eyebrow">Bounded interpretation for a research-facing platform</div>
+            <h1>Claims are bounded by the evidence shown on specific pages, not by the site in aggregate.</h1>
+            <p class="lead">SNPTX presents evidence about a research platform: execution structure, benchmark outputs, validation logic, and scoped autonomous experimentation. This page specifies where those claims are supported, where coverage is still partial, and where interpretation must stop.</p>
+          </div>
+
+          <aside class="summary-card">
+            <div class="label">Reading rule</div>
+            <h3>How to use this page</h3>
+            <ul class="summary-list">
+              <li>Read each status as a statement about one capability, not as a maturity label for the whole platform.</li>
+              <li>Use the matrix to find the page where supporting material can actually be inspected.</li>
+              <li>Treat partial and planned items as limits on the current record, not as implied operational coverage.</li>
+              <li>Do not extend research infrastructure evidence into clinical, diagnostic, or production-readiness claims.</li>
+            </ul>
+          </aside>
+        </div>
+
+        <div class="visual-card">
+          <div class="visual-head">
+            <div class="label">Claim routing</div>
+            <h3>How claim classes map to inspection surfaces</h3>
+            <p>The diagram distinguishes demonstrated capability, partial coverage, planned work, and explicit non-claims, then routes each class to the page where a reader should inspect supporting material.</p>
+            <div class="color-key" aria-label="Status color key">
+              <span class="key-green">Demonstrated</span>
+              <span class="key-orange">Partial</span>
+              <span class="key-purple">Planned</span>
+              <span class="key-blue">Boundary or non-claim</span>
+              <span class="key-warm">Constraint</span>
+            </div>
+          </div>
+
+          <div class="visual-canvas">
+          <svg viewBox="0 0 1180 420" xmlns="http://www.w3.org/2000/svg" aria-label="Evidence routing diagram">
+            <defs>
+              <style>
+                .heading{fill:#8b949e;font-family:'SFMono-Regular',Consolas,monospace;font-size:11px;letter-spacing:1.3px}
+                .row-green{fill:rgba(63,185,80,0.12);stroke:#3fb950;stroke-width:1.1}
+                .row-orange{fill:rgba(210,153,34,0.12);stroke:#d29922;stroke-width:1.1}
+                .row-purple{fill:rgba(188,140,255,0.12);stroke:#bc8cff;stroke-width:1.1}
+                .row-blue{fill:rgba(88,166,255,0.12);stroke:#58a6ff;stroke-width:1.1}
+                .title{fill:#e6edf3;font-family:'SFMono-Regular',Consolas,monospace;font-size:13px;font-weight:700}
+                .copy{fill:#8b949e;font-family:'SFMono-Regular',Consolas,monospace;font-size:11px}
+                .arrow{stroke:#6e7681;stroke-width:1.4;fill:none;marker-end:url(#arrowhead)}
+              </style>
+              <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+                <path d="M0,0 L8,3 L0,6" fill="#6e7681"/>
+              </marker>
+            </defs>
+
+            <text class="heading" x="36" y="28">CLAIM CLASS</text>
+            <text class="heading" x="398" y="28">PRIMARY INSPECTION SURFACE</text>
+            <text class="heading" x="808" y="28">INTERPRETATION LIMIT</text>
+
+            <rect class="row-green" x="20" y="52" width="300" height="68" rx="12"/>
+            <text class="title" x="42" y="80">Demonstrated capability</text>
+            <text class="copy" x="42" y="101">implemented in the current academic build</text>
+            <path class="arrow" d="M336 86 H378"/>
+            <rect class="row-green" x="388" y="52" width="356" height="68" rx="12"/>
+            <text class="title" x="410" y="80">Architecture, Results, Validation</text>
+            <text class="copy" x="410" y="101">run records, benchmark outputs, evaluation controls</text>
+            <path class="arrow" d="M760 86 H802"/>
+            <rect class="row-blue" x="812" y="52" width="348" height="68" rx="12"/>
+            <text class="title" x="834" y="80">Evidence does not travel beyond its surface</text>
+            <text class="copy" x="834" y="101">reported support is bounded to the inspected page</text>
+
+            <rect class="row-orange" x="20" y="150" width="300" height="68" rx="12"/>
+            <text class="title" x="42" y="178">Partial coverage</text>
+            <text class="copy" x="42" y="199">present, but not yet a platform-wide contract</text>
+            <path class="arrow" d="M336 184 H378"/>
+            <rect class="row-orange" x="388" y="150" width="356" height="68" rx="12"/>
+            <text class="title" x="410" y="178">Architecture, Methodology</text>
+            <text class="copy" x="410" y="199">interface notes, lineage, execution semantics</text>
+            <path class="arrow" d="M760 184 H802"/>
+            <rect class="row-blue" x="812" y="150" width="348" height="68" rx="12"/>
+            <text class="title" x="834" y="178">Partial status blocks stronger inference</text>
+            <text class="copy" x="834" y="199">coverage is limited to the described component</text>
+
+            <rect class="row-purple" x="20" y="248" width="300" height="68" rx="12"/>
+            <text class="title" x="42" y="276">Planned work</text>
+            <text class="copy" x="42" y="297">future pilot or reproducibility work</text>
+            <path class="arrow" d="M336 282 H378"/>
+            <rect class="row-purple" x="388" y="248" width="356" height="68" rx="12"/>
+            <text class="title" x="410" y="276">Pilots, Positioning</text>
+            <text class="copy" x="410" y="297">declared scope, proposed studies, future interfaces</text>
+            <path class="arrow" d="M760 282 H802"/>
+            <rect class="row-blue" x="812" y="248" width="348" height="68" rx="12"/>
+            <text class="title" x="834" y="276">Planned work does not upgrade current claims</text>
+            <text class="copy" x="834" y="297">roadmap items are not current evidence</text>
+
+            <rect class="row-blue" x="20" y="346" width="300" height="52" rx="12"/>
+            <text class="title" x="42" y="378">Out of scope or not claimed</text>
+            <path class="arrow" d="M336 372 H378"/>
+            <rect class="row-blue" x="388" y="346" width="356" height="52" rx="12"/>
+            <text class="title" x="410" y="378">Limitations, Validation, Positioning</text>
+            <path class="arrow" d="M760 372 H802"/>
+            <rect class="row-blue" x="812" y="346" width="348" height="52" rx="12"/>
+            <text class="title" x="834" y="378">Clinical and production claims are excluded</text>
+          </svg>
+          </div>
+
+          <div class="visual-caption">
+            <div class="callout-card">
+              <div class="label" style="color: var(--accent-purple);">Interpretation</div>
+              <h3>Evidence remains with the underlying material</h3>
+              <p>The underlying evidence still lives in the benchmark tables, architecture diagrams, and validation pages. This page tells readers where to inspect that material and how narrowly each claim should be read.</p>
+            </div>
+            <div class="callout-card">
+              <div class="label" style="color: var(--accent-orange);">Scope control</div>
+              <h3>Non-claims are part of the record</h3>
+              <p>Negative statements matter here because the academic site should distinguish supported technical claims from clinical, commercial, or deployment interpretations that are not established.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-block section-divider" id="matrix">
+        <div class="matrix-head">
+          <h2>Capability matrix</h2>
+          <p>The matrix pairs each capability with a status, a primary inspection surface, and a limit on interpretation. It should be read row by row, not as a single maturity label for the platform.</p>
+        </div>
+
+        <div class="table-card">
+          <div class="table-head">
+            <div class="label">Current evidence map</div>
+            <h3>Capability, inspection surface, and limit</h3>
+            <p>The key distinction is between currently demonstrated capability and items that remain partial, planned, or explicitly excluded from the present evidence record.</p>
+          </div>
+
+          <div class="table-wrap">
+            <table class="evidence-table" aria-label="SNPTX evidence matrix">
+              <thead>
+                <tr>
+                  <th>Capability</th>
+                  <th>Status</th>
+                  <th>Inspect Here</th>
+                  <th>Current Boundary</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="Capability"><strong>Execution orchestration and run records</strong></td>
+                  <td data-label="Status"><span class="status-pill green">Operational</span></td>
+                  <td data-label="Inspect Here"><a href="architecture.html">Architecture</a> and <a href="methodology.html">Methodology</a></td>
+                  <td data-label="Current Boundary">The Snakemake-centered execution spine, persisted artifacts, and tracked runs are part of the current research build.</td>
+                </tr>
+                <tr>
+                  <td data-label="Capability"><strong>Benchmark reporting across supported modality families</strong></td>
+                  <td data-label="Status"><span class="status-pill green">Operational</span></td>
+                  <td data-label="Inspect Here"><a href="results.html">Results</a> and <a href="validation.html">Validation</a></td>
+                  <td data-label="Current Boundary">Benchmark outputs are evidence for the reported evaluation surfaces, not for universal performance across settings or use cases.</td>
+                </tr>
+                <tr>
+                  <td data-label="Capability"><strong>Autonomous experiment selection loop</strong></td>
+                  <td data-label="Status"><span class="status-pill green">Operational</span></td>
+                  <td data-label="Inspect Here"><a href="autonomous.html">Autonomous</a> and <a href="methodology.html">Methodology</a></td>
+                  <td data-label="Current Boundary">Automated next-run selection is demonstrated for research experimentation under declared stopping and control logic.</td>
+                </tr>
+                <tr>
+                  <td data-label="Capability"><strong>DVC-backed dataset lineage in the primary execution path</strong></td>
+                  <td data-label="Status"><span class="status-pill orange">Partial</span></td>
+                  <td data-label="Inspect Here"><a href="architecture.html">Architecture</a> and <a href="methodology.html">Methodology</a></td>
+                  <td data-label="Current Boundary">DVC infrastructure is present, but the primary operational path remains the Snakemake-centered execution spine.</td>
+                </tr>
+                <tr>
+                  <td data-label="Capability"><strong>Feedback as a framework-wide contract</strong></td>
+                  <td data-label="Status"><span class="status-pill orange">Partial</span></td>
+                  <td data-label="Inspect Here"><a href="autonomous.html">Autonomous</a> and <a href="architecture.html">Architecture</a></td>
+                  <td data-label="Current Boundary">Feedback is implemented for autonomous experimentation, not yet generalized across every module or interface.</td>
+                </tr>
+                <tr>
+                  <td data-label="Capability"><strong>Deterministic replay across all environments</strong></td>
+                  <td data-label="Status"><span class="status-pill warm">Design constraint</span></td>
+                  <td data-label="Inspect Here"><a href="methodology.html">Methodology</a> and <a href="limitations.html">Limitations</a></td>
+                  <td data-label="Current Boundary">Controls are configured to improve repeatability, but universal byte-identical replay across environments is not claimed here.</td>
+                </tr>
+                <tr>
+                  <td data-label="Capability"><strong>Cross-institution reproducibility pilot</strong></td>
+                  <td data-label="Status"><span class="status-pill purple">Planned</span></td>
+                  <td data-label="Inspect Here"><a href="pilots.html">Pilots</a> and <a href="validation.html">Validation</a></td>
+                  <td data-label="Current Boundary">External reproducibility work is part of the proposed program, not part of the currently demonstrated evidence on this site.</td>
+                </tr>
+                <tr>
+                  <td data-label="Capability"><strong>Clinical utility or medical-device performance</strong></td>
+                  <td data-label="Status"><span class="status-pill blue">Out of scope</span></td>
+                  <td data-label="Inspect Here"><a href="limitations.html">Limitations</a> and <a href="validation.html">Validation</a></td>
+                  <td data-label="Current Boundary">The academic site reports research infrastructure and benchmark evidence, not diagnostic, therapeutic, or clinical deployment claims.</td>
+                </tr>
+                <tr>
+                  <td data-label="Capability"><strong>Commercial deployment readiness</strong></td>
+                  <td data-label="Status"><span class="status-pill blue">Not claimed</span></td>
+                  <td data-label="Inspect Here"><a href="positioning.html">Positioning</a> and <a href="pilots.html">Pilots</a></td>
+                  <td data-label="Current Boundary">The site describes a research framework and pilot-facing surface rather than a production rollout or market-readiness claim.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-block section-divider" id="proof-paths">
+        <div class="proof-head">
+          <h2>Where to inspect support</h2>
+          <p>These are the main places where readers should inspect supporting material elsewhere on the academic site.</p>
+        </div>
+
+        <div class="proof-grid">
+          <div class="proof-card">
+            <div class="label">Preprints</div>
+            <h3>Primary write-ups and runnable notebooks</h3>
+            <p>See <a href="../index.html#preprints">Preprints</a> for two manuscripts (calibrated sequential decision engine; <cite>Molecular graph models for ADMET: multitask comparisons, ensemble probabilities, and retrospective sequential testing</cite>), each with public code in a reproducibility repository and an executable walkthrough. Single-author manuscripts; DOIs pending; in-silico, no clinical claim.</p>
+          </div>
+          <div class="proof-card">
+            <div class="label">Architecture</div>
+            <h3>Execution boundaries and interfaces</h3>
+            <p>Use <a href="architecture.html">Architecture</a> to inspect the execution spine, extension boundary, workload surfaces, and declared deployment-facing interfaces.</p>
+          </div>
+          <div class="proof-card">
+            <div class="label">Results</div>
+            <h3>Benchmark outputs and comparative surfaces</h3>
+            <p>Use <a href="results.html">Results</a> to inspect reported outputs, modality comparisons, and benchmark summaries.</p>
+          </div>
+          <div class="proof-card">
+            <div class="label">Validation</div>
+            <h3>Controls, verification, and evaluation logic</h3>
+            <p>Use <a href="validation.html">Validation</a> to inspect evaluation controls, verification logic, and the limits placed on reported performance claims.</p>
+          </div>
+          <div class="proof-card">
+            <div class="label">Methodology</div>
+            <h3>Reproducibility posture and run semantics</h3>
+            <p>Use <a href="methodology.html">Methodology</a> to inspect data flow, execution semantics, and the practical limits of repeatability claims.</p>
+          </div>
+          <div class="proof-card">
+            <div class="label">Autonomous</div>
+            <h3>Experiment-selection scope</h3>
+            <p>Use <a href="autonomous.html">Autonomous</a> to inspect the current experiment-selection loop and the boundaries placed on autonomous operation.</p>
+          </div>
+          <div class="proof-card">
+            <div class="label">Limits and future scope</div>
+            <h3>Non-claims, pilot surfaces, and planned work</h3>
+            <p>Use <a href="limitations.html">Limitations</a>, <a href="pilots.html">Pilots</a>, and <a href="positioning.html">Positioning</a> to inspect excluded claims, pre-deployment scope, and work that remains proposed rather than demonstrated.</p>
+          </div>
+        </div>
+
+        <div class="section-note" style="margin-top: 18px; background: rgba(13,17,23,0.5);">
+          <div class="label">Interpretation boundary</div>
+          <p>The current evidence record supports claims about research infrastructure, benchmark reporting, and scoped experimentation surfaces. It does not establish clinical efficacy, clinical safety, universal reproducibility across environments, or production deployment readiness.</p>
+        </div>
+      </section>
+    </article>
+
+    <footer class="site-footer" aria-label="Site footer">
+      <div class="site-footer-grid">
+        <section style="display:grid;gap:6px;align-content:start;">
+          <div class="label">SNPTX&trade;</div>
+          <p>Connecting Data to Discovery</p>
+        </section>
+        <section style="display:grid;gap:8px;">
+          <div class="label">Site Map</div>
+          <div class="sitemap">
+            <a href="../index.html">Home</a>
+            <a href="architecture.html">Architecture</a>
+            <a href="motivation.html">Motivation</a>
+            <a href="results.html">Results</a>
+            <a href="validation.html">Validation</a>
+            <a href="evidence.html">Evidence</a>
+            <a href="intelligence.html">Intelligence</a>
+            <a href="autonomous.html">Autonomous</a>
+            <a href="methodology.html">Methodology</a>
+            <a href="fusion.html">Fusion</a>
+            <a href="pilots.html">Pilots</a>
+            <a href="positioning.html">Positioning</a>
+            <a href="limitations.html">Limitations</a>
+            <a href="references.html">References</a>
+          </div>
+        </section>
+        <section style="display:grid;gap:6px;">
+          <div class="label">Contact</div>
+          <p>Research, collaboration, and review inquiries.</p>
+          <p class="muted">Daniel R. Russell</p>
+          <p class="muted">ALM in Data Science and Artificial Intelligence (HES '27), Harvard University</p>
+          <p class="muted">MITx MicroMasters in Statistics and Data Science, MIT Institute for Data, Systems, and Society (IDSS)</p>
+          <p class="muted" style="white-space:normal;"><a href="mailto:drr508@g.harvard.edu" class="muted" style="text-decoration:none;">drr508@g.harvard.edu</a> <span style="color:#8b949e;">|</span> <a href="mailto:dan@snptx.ai" class="muted" style="text-decoration:none;">dan@snptx.ai</a></p>
+        </section>
+      </div>
+      <div class="site-footer-bottom">SNPTX&trade; Academic 2026</div>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var nav = document.querySelector('.top-nav');
+      if (!nav) return;
+      var threshold = 8;
+      function update() {
+        if (window.scrollY > threshold) nav.classList.add('scrolled');
+        else nav.classList.remove('scrolled');
+      }
+      update();
+      window.addEventListener('scroll', update, { passive: true });
+    })();
+  </script>
+</body>
+</html>

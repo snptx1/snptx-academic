@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f5f6f2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1519" media="(prefers-color-scheme: dark)">
+<meta name="description" content="A student-initiated Harvard ALM capstone for Spring 2027, open source throughout, starting from a public, MIT-licensed baseline that runs in a browser.">
+<title>SNPTX capstone: a student-initiated Harvard ALM project, Spring 2027</title>
+<link rel="icon" type="image/png" href="../assets/brand/favicon.png">
+<link rel="preload" href="../assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/snptx.css?v=2">
+<link rel="stylesheet" href="../assets/css/capstone.css?v=2">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="draft-banner"><div class="wrap">This site is under development.</div></div>
+
+<nav class="site-nav" aria-label="Site">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="SNPTX home"><span class="brand-mark" aria-hidden="true"></span></a>
+    <ul>
+      <li><a href="research.html">Research</a></li>
+      <li><a href="system.html">System</a></li>
+      <li><a href="../index.html#preprints">Preprints</a></li>
+      <li><a href="capstone.html" aria-current="page">Capstone</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="main">
+
+  <header class="hero dark capstone" id="top">
+    <div class="wrap">
+      <div class="eyebrow">Harvard ALM in Data Science &middot; Capstone, Spring 2027</div>
+      <h1>A student-initiated capstone, open source throughout.</h1>
+      <p class="lede">Everything shared with teammates, and everything the team builds, is open source. The starting code is a public, MIT-licensed baseline.</p>
+      <div class="stats" aria-label="At a glance">
+        <div class="stat">
+          <div class="n">Spring <small>2027</small></div>
+          <p><b>Student-initiated</b> Harvard ALM capstone.</p>
+        </div>
+        <div class="stat">
+          <div class="n">MIT <small>license</small></div>
+          <p><b>The public baseline</b> the project starts from.</p>
+        </div>
+        <div class="stat">
+          <div class="n">Browser</div>
+          <p><b>Runs in GitHub Codespaces</b> with nothing to install.</p>
+        </div>
+      </div>
+      <div class="links hero-actions">
+        <a class="btn primary" href="#run">Run the baseline &darr;</a>
+        <!-- slot: "Express interest" button, added once the interest form exists -->
+      </div>
+    </div>
+  </header>
+
+  <!-- slot: the project (pitch copy, heading up to 8 words and up to 120 words) -->
+  <!-- slot: express interest (form link, one line each for January 5 and 6) -->
+
+  <section id="run" aria-labelledby="run-title">
+    <div class="wrap">
+      <div class="head-row">
+        <div class="section-head">
+          <div class="eyebrow">Baseline</div>
+          <h2 id="run-title">Run the baseline</h2>
+          <p>The Preprint 1 repository runs end to end on CPU with a fixed seed and pinned library versions. The code is MIT-licensed.</p>
+        </div>
+        <a class="btn primary" href="https://github.com/snptx1/snptx-repro-discovery">Repository &rarr;</a>
+      </div>
+      <div class="two run-grid">
+        <div>
+          <div class="browser-path first">
+            <h4>In a browser, with nothing installed</h4>
+            <ol>
+              <li>Sign in to GitHub and open the <a href="https://github.com/snptx1/snptx-repro-discovery">snptx-repro-discovery repository</a>.</li>
+              <li>Click the green <b>Code</b> button, choose the <b>Codespaces</b> tab, then <b>Create codespace on main</b>.</li>
+              <li>Wait while the codespace sets itself up. It installs everything it needs, which takes several minutes.</li>
+              <li>When the terminal at the bottom of the window shows a prompt, type <code>make test</code> and press Enter.</li>
+              <li>Then type <code>make repro-campaign</code> and press Enter. The campaign takes five to nine minutes.</li>
+            </ol>
+          </div>
+          <div class="own-machine">
+            <h4>Or on your own machine</h4>
+            <div class="codebox">
+              <div class="codebox-head"><span>Shell</span><button type="button" class="copy" data-copy>Copy</button></div>
+<pre class="run">git clone https://github.com/snptx1/snptx-repro-discovery.git
+cd snptx-repro-discovery
+make install
+make test
+make repro-campaign</pre>
+            </div>
+            <p class="small muted" style="margin-top:12px">Needs Python 3.11, make and git. The first run downloads the public datasets. The install takes a few minutes, the tests about fifteen seconds and the campaign five to nine minutes, depending on the machine.</p>
+          </div>
+        </div>
+        <figure class="fig">
+          <h4>What you should see</h4>
+          <picture><source media="(max-width: 560px)" srcset="../assets/charts/p1-campaign-narrow.svg?v=2"><img src="../assets/charts/p1-campaign.svg?v=2" alt="Bar chart of measurements used against the fixed-sample requirement for six endpoints. BBB 38 of 68.7, AMES 24 of 68.7, hERG 18 of 49, Solubility 10 of 68.7, Caco2 17 of 68.7, HIA 33 of 33."></picture>
+          <figcaption>Six GO decisions from <b>140 measurements</b>, where fixed-sample tests would need 357. The run ends with these two lines:</figcaption>
+<pre class="run expect">totals: used 140 vs fixed 357 measurements -&gt; saved 61%
+decisions: 6 GO / 0 NO-GO across 6 endpoints</pre>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="origin" aria-labelledby="origin-title">
+    <div class="wrap">
+      <div class="head-row">
+        <div class="section-head">
+          <div class="eyebrow">Background</div>
+          <h2 id="origin-title">Where the baseline comes from</h2>
+          <p>The baseline is the code release of Preprint 1, a calibrated sequential decision engine for molecular property (ADMET) discovery. It decides when to stop measuring, quantifies what the model does not know, and abstains when a prediction is too uncertain to report. The <a href="system.html">System page</a> maps the larger engine it comes from.</p>
+        </div>
+        <a class="btn primary" href="../index.html#preprint-1">Preprint 1 &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="open" aria-labelledby="open-title">
+    <div class="wrap">
+      <div class="two">
+        <div>
+          <div class="section-head">
+            <div class="eyebrow">Ground rules</div>
+            <h2 id="open-title">Open source from the start</h2>
+          </div>
+          <ul class="plain-list">
+            <li>The baseline code is released under the <a href="https://github.com/snptx1/snptx-repro-discovery/blob/main/LICENSE">MIT license</a>.</li>
+            <li>Everything shared with teammates is open source.</li>
+            <li>Everything the team builds is open source.</li>
+            <li>The baseline uses public datasets only.</li>
+          </ul>
+        </div>
+        <div>
+          <div class="section-head">
+            <div class="eyebrow">Contact</div>
+            <h2 id="contact-title">Questions</h2>
+          </div>
+          <p>Daniel R. Russell<br><a href="mailto:drr508@g.harvard.edu">drr508@g.harvard.edu</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <h4><span class="brand-mark" aria-hidden="true"></span>SNPTX&trade;</h4>
+      <p>Connecting Data to Discovery</p>
+    </div>
+    <div>
+      <h4>Pages</h4>
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="research.html">Research</a></li>
+        <li><a href="system.html">System</a></li>
+        <li><a href="capstone.html">Capstone</a></li>
+        <li><a href="research.html#corrections">Corrections</a></li>
+        <li><a href="references.html">References</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <p>Daniel R. Russell</p>
+      <p>ALM in Data Science and Artificial Intelligence,<br>HSCPS '27, Harvard University</p>
+      <p>MITx MicroMasters in Statistics and Data Science, MIT Institute for Data, Systems, and Society (IDSS)</p>
+      <p><a href="mailto:drr508@g.harvard.edu">drr508@g.harvard.edu</a> | <a href="mailto:dan@snptx.ai">dan@snptx.ai</a></p>
+    </div>
+    <div class="legal"><span>SNPTX&trade; Academic 2026 &middot; <a href="references.html#generative-ai">Generative AI statement</a></span><a class="venture" href="https://innovationlabs.harvard.edu/">Member venture at the Harvard Innovation Labs</a></div>
+  </div>
+</footer>
+<script>
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('[data-copy]');
+  if (!b) return;
+  var pre = b.closest('.codebox').querySelector('pre');
+  navigator.clipboard.writeText(pre.innerText.trim()).then(function () {
+    var t = b.textContent; b.textContent = 'Copied';
+    setTimeout(function () { b.textContent = t; }, 1500);
+  });
+});
+</script>
+</body>
+</html>

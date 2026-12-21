@@ -1,0 +1,15 @@
+/* Capstone page. Loaded after snptx.css; page-only rules. */
+
+.capstone .stats { margin-top: 28px; }
+.capstone .hero-actions { margin-top: 24px; }
+
+/* The browser path leads the run section, so it needs no rule above it. */
+#run .browser-path.first { margin-top: 0; border-top: 0; padding-top: 0; }
+#run .own-machine { margin-top: 26px; border-top: 1px solid var(--rule); padding-top: 16px; }
+#run .own-machine h4 { font-family: var(--display); font-weight: 600; font-size: 1.1rem; margin-bottom: 10px; }
+
+#origin .links { margin-top: 18px; }
+
+/* A primary button on the dark hero: light pill, dark text. */
+.hero.dark .btn.primary { background: var(--ink); border-color: var(--ink); color: var(--hero-bg); }
+.hero.dark .btn.primary:hover { background: #ffffff; border-color: #ffffff; }

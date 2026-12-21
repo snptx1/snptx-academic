@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 162" width="520" height="162" role="img"><title>Saved attention scores for every eligible atom</title><desc>hERG: 3709 atoms, scores from 0.999999855 to 1.000000130; BBB: 8454 atoms, scores from 0.999999896 to 1.000000119.</desc><style>
+text{font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:13px;fill:#18222b}
+.m{fill:#53606b}.s{font-size:11.5px}.b{font-weight:600}.e{text-anchor:end}.c{text-anchor:middle}
+.grid{stroke:#d3d8d2;stroke-width:1}.axis{stroke:#53606b;stroke-width:1}
+.p1{fill:#24558f}.p1s{stroke:#24558f}.p1t{fill:#24558f}
+.p2{fill:#8a3f79}.p2s{stroke:#8a3f79}.p2t{fill:#8a3f79}
+.ink{fill:#18222b}.inks{stroke:#18222b}
+.ghost{fill:#d9dedb}.ghosts{stroke:#aab3b0}
+.warn{fill:#9a5700}.warns{stroke:#9a5700}.warnt{fill:#9a5700}.warnw{fill:#f7ecd9}
+.surf{fill:#ffffff}.nofill{fill:none}.inv{fill:#ffffff}
+@media (prefers-color-scheme: dark){
+text{fill:#e8edf0}.m{fill:#9ba8b2}.grid{stroke:#2b363f}.axis{stroke:#9ba8b2}
+.p1{fill:#8ab4ea}.p1s{stroke:#8ab4ea}.p1t{fill:#8ab4ea}
+.p2{fill:#dba0cf}.p2s{stroke:#dba0cf}.p2t{fill:#dba0cf}
+.ink{fill:#e8edf0}.inks{stroke:#e8edf0}
+.ghost{fill:#2b363f}.ghosts{stroke:#53606b}
+.warn{fill:#e2a84a}.warns{stroke:#e2a84a}.warnt{fill:#e2a84a}.warnw{fill:#33260f}
+.surf{fill:#161e24}.inv{fill:#0f1519}
+}
+</style><line x1="150.0" y1="14.0" x2="150.0" y2="122.0" class="grid" /><text x="150.0" y="138.0" class="m s c">0</text><line x1="263.3" y1="14.0" x2="263.3" y2="122.0" class="grid" /><text x="263.3" y="138.0" class="m s c">0.5</text><line x1="376.7" y1="14.0" x2="376.7" y2="122.0" class="grid" /><text x="376.7" y="138.0" class="m s c">1</text><line x1="490.0" y1="14.0" x2="490.0" y2="122.0" class="grid" /><text x="490.0" y="138.0" class="m s c">1.5</text><text x="150.0" y="158.0" class="m s">Attention score per atom</text><text x="138.0" y="38.0" class="e b">hERG</text><text x="138.0" y="54.0" class="e m s">3,709 atoms</text><line x1="150.0" y1="41.0" x2="490.0" y2="41.0" class="ghosts" stroke-width="1"/><line x1="376.7" y1="28.0" x2="376.7" y2="54.0" class="p2s" stroke-width="5" stroke-linecap="round"/><text x="364.7" y="33.0" class="s b e">All equal 1</text><text x="364.7" y="49.0" class="m s e">s.d. 3.6 × 10⁻⁸</text><text x="138.0" y="92.0" class="e b">BBB</text><text x="138.0" y="108.0" class="e m s">8,454 atoms</text><line x1="150.0" y1="95.0" x2="490.0" y2="95.0" class="ghosts" stroke-width="1"/><line x1="376.7" y1="82.0" x2="376.7" y2="108.0" class="p2s" stroke-width="5" stroke-linecap="round"/><text x="364.7" y="87.0" class="s b e">All equal 1</text><text x="364.7" y="103.0" class="m s e">s.d. 3.3 × 10⁻⁸</text></svg>
