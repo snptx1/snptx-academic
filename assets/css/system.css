@@ -6,8 +6,11 @@
 
 .hero.system { padding-bottom: 40px; }
 .hero.system h1 { max-width: 24ch; font-size: clamp(2rem, 3.9vw, 3.3rem); }
-.hero.system .lede { max-width: 60ch; }
-.hero.system .diagram { margin: 32px 0 0; padding: 0; background: transparent; }
+/* heading at the left, the engine in one sentence at the right */
+.sys-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: start; }
+.hero.system .lede { max-width: 34em; margin-top: 0.45em; font-size: clamp(1.1rem, 1.45vw, 1.26rem); }
+.hero.system .diagram { margin: 52px 0 0; padding: 0; background: transparent; }
+@media (max-width: 860px) { .sys-head { grid-template-columns: minmax(0, 1fr); gap: 18px; } .hero.system .lede { margin-top: 0; } .hero.system .diagram { margin-top: 32px; } }
 
 /* the map: every part is a link to its section */
 .sysmap { display: block; width: 100%; height: auto; }
