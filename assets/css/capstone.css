@@ -12,6 +12,7 @@
 /* what is on offer, as plain pills */
 .feats { list-style: none; margin: 20px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .feats li { border: 1px solid #5b6b78; border-radius: 999px; padding: 4px 14px; font-size: 0.9rem; font-weight: 600; }
+@media (max-width: 560px) { .feats li { font-size: 0.84rem; padding: 4px 12px; } }
 
 /* Buttons on the dark hero: the primary is a light pill, the others are outlined. */
 .hero.dark .btn.primary { background: var(--ink); border-color: var(--ink); color: var(--hero-bg); }
