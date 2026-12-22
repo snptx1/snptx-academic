@@ -11,7 +11,7 @@
 <link rel="icon" type="image/png" href="../assets/brand/favicon.png">
 <link rel="preload" href="../assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/snptx.css?v=22">
-<link rel="stylesheet" href="../assets/css/system.css?v=24">
+<link rel="stylesheet" href="../assets/css/system.css?v=25">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -178,8 +178,8 @@
       <figure class="fig wide-fig">
         <h4>Six sequential tests in the published campaign, each stopped at the GO boundary</h4>
         <picture>
-          <source media="(max-width: 700px)" srcset="../assets/charts/system-paths-narrow.svg?v=24">
-          <img src="../assets/charts/system-paths.svg?v=24" alt="Six small charts, one for each endpoint of the published campaign, showing the evidence for a shift after each measurement, with a GO boundary above and a NO-GO boundary below. Every test ends at the GO boundary: BBB after 38 measurements, AMES after 24, hERG after 18, Solubility after 10, Caco2 after 17 and HIA after 33. A dotted line in each chart marks the measurements a fixed-sample test would need: 68.7, 68.7, 49, 68.7, 68.7 and 33.">
+          <source media="(max-width: 700px)" srcset="../assets/charts/system-paths-narrow.svg?v=25">
+          <img src="../assets/charts/system-paths.svg?v=25" alt="Six small charts, one for each endpoint of the published campaign, showing the evidence for a shift after each measurement, with a GO boundary above and a NO-GO boundary below. Every test ends at the GO boundary: BBB after 38 measurements, AMES after 24, hERG after 18, Solubility after 10, Caco2 after 17 and HIA after 33. A dotted line in each chart marks the measurements a fixed-sample test would need: 68.7, 68.7, 49, 68.7, 68.7 and 33.">
         </picture>
 <!-- decision:caption:start -->
 <figcaption>In the published campaign, six decisions took <b>140 measurements</b>, against 357 for fixed-sample tests. Each line follows one test&rsquo;s evidence, measurement by measurement, to the point where it stopped.</figcaption>
@@ -211,13 +211,13 @@
 <div class="findings">
         <figure class="fig">
           <h4>Prediction sets land near the 0.90 coverage target</h4>
-          <picture><source media="(max-width: 560px)" srcset="../assets/charts/p1-coverage-narrow.svg?v=24"><img src="../assets/charts/p1-coverage.svg?v=24" alt="Dot plot of empirical coverage against a 0.90 target. BBB: random 0.878, scaffold 0.884. hERG: random 0.909, scaffold 0.869. AMES: random 0.897, scaffold 0.899."></picture>
+          <picture><source media="(max-width: 560px)" srcset="../assets/charts/p1-coverage-narrow.svg?v=25"><img src="../assets/charts/p1-coverage.svg?v=25" alt="Dot plot of empirical coverage against a 0.90 target. BBB: random 0.878, scaffold 0.884. hERG: random 0.909, scaffold 0.869. AMES: random 0.897, scaffold 0.899."></picture>
           <figcaption>Under scaffold splits, <b>two of three endpoints fall just below target</b> (BBB 0.884, hERG 0.869, AMES 0.899), measured on one split per endpoint.</figcaption>
           <div class="src">Data: <a href="https://github.com/snptx1/snptx-repro-discovery/blob/main/preprint/feasibility_summary.json">feasibility_summary.json</a></div>
         </figure>
         <figure class="fig">
           <h4>Withholding uncertain predictions raises accuracy on the rest</h4>
-          <picture><source media="(max-width: 560px)" srcset="../assets/charts/p1-risk-coverage-narrow.svg?v=24"><img src="../assets/charts/p1-risk-coverage.svg?v=24" alt="Line chart of retained accuracy against the share of predictions kept. Random split: 0.864 at full coverage, 0.944 at 70 percent. Scaffold split: 0.939 at 70 percent."></picture>
+          <picture><source media="(max-width: 560px)" srcset="../assets/charts/p1-risk-coverage-narrow.svg?v=25"><img src="../assets/charts/p1-risk-coverage.svg?v=25" alt="Line chart of retained accuracy against the share of predictions kept. Random split: 0.864 at full coverage, 0.944 at 70 percent. Scaffold split: 0.939 at 70 percent."></picture>
           <figcaption>On the BBB endpoint, keeping the most confident 70% lifts accuracy <b>from 0.864 to 0.94</b> (random split 0.944, scaffold split 0.939).</figcaption>
           <div class="src">Data: <a href="https://github.com/snptx1/snptx-repro-discovery/blob/main/preprint/conformal_selective_real.npz">conformal_selective_real.npz</a></div>
         </figure>
@@ -327,16 +327,16 @@ POST /predict/batch
       <div class="section-head">
         <div class="eyebrow">Scale</div>
 <!-- scale:head:start -->
-<h2 id="scale-title">38,390 lines of Python across 20 packages</h2>
-        <p>Each bar is one package of the engine, colored by the work it does. The tests add a further 12,109 lines.</p>
+<h2 id="scale-title">38,390 lines of Python in 20 parts of the codebase</h2>
+        <p>Each bar is one part of the engine&rsquo;s code, colored by the work it does. The tests add a further 12,109 lines.</p>
 <!-- scale:head:end -->
       </div>
       <figure class="diagram">
         <div class="key" aria-label="Color key"><span class="role-run">Runs the work</span><span class="role-decide">Decides</span><span class="role-check">Checks and records</span><span class="role-neutral">Serves and deploys</span></div>
         <!-- scale:figure:start -->
 <picture>
-          <source media="(max-width: 560px)" srcset="../assets/charts/system-code-narrow.svg?v=24">
-          <img src="../assets/charts/system-code.svg?v=24" alt="Bar chart of lines of Python in each package of the engine, grouped by area. Pipeline and workflows 15,568: workflow scripts 11,788, utility scripts 2,495, snakefile 775, pipeline 510. Decision and analysis 6,946: intelligence 6,047, autonomy 899. Serving, deployment and dashboard 5,250: dashboard 2,068, deployment 1,978, serving 858, package 346. Data adapters and validation 5,061: adapters 4,425, validation 462, preprocessing 174. Models and fusion 4,327: multimodal 1,851, models 1,400, sketches 644, embeddings 289, mining 143. Evaluation and safety 1,238: safety 758, monitoring 480.">
+          <source media="(max-width: 560px)" srcset="../assets/charts/system-code-narrow.svg?v=25">
+          <img src="../assets/charts/system-code.svg?v=25" alt="Bar chart of lines of Python in each part of the engine’s code, grouped by area. Pipeline and workflows 15,568: workflow scripts 11,788, utility scripts 2,495, snakefile 775, pipeline 510. Decision and analysis 6,946: intelligence 6,047, autonomy 899. Serving, deployment and dashboard 5,250: dashboard 2,068, deployment 1,978, serving 858, package 346. Data adapters and validation 5,061: adapters 4,425, validation 462, preprocessing 174. Models and fusion 4,327: multimodal 1,851, models 1,400, sketches 644, embeddings 289, mining 143. Evaluation and safety 1,238: safety 758, monitoring 480.">
         </picture>
         <div class="src">Data: line counts of the engine repository, without blank lines or comments</div>
 <!-- scale:figure:end -->
