@@ -6,12 +6,12 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f5f6f2" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1519" media="(prefers-color-scheme: dark)">
-<meta name="description" content="A student-initiated Harvard ALM capstone for Spring 2027, open source throughout, starting from a public, MIT-licensed baseline that runs in a browser.">
+<meta name="description" content="A student-initiated Harvard ALM capstone for Spring 2027 that measures how often a system choosing its own experiments reports a wrong finding. Open source throughout, starting from a public, MIT-licensed baseline that runs in a browser.">
 <title>SNPTX capstone: a student-initiated Harvard ALM project, Spring 2027</title>
 <link rel="icon" type="image/png" href="../assets/brand/favicon.png">
 <link rel="preload" href="../assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/snptx.css?v=6">
-<link rel="stylesheet" href="../assets/css/capstone.css?v=2">
+<link rel="stylesheet" href="../assets/css/capstone.css?v=7">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -33,32 +33,65 @@
 
   <header class="hero dark capstone" id="top">
     <div class="wrap">
-      <div class="eyebrow">Harvard ALM in Data Science &middot; Capstone, Spring 2027</div>
-      <h1>A student-initiated capstone, open source throughout.</h1>
-      <p class="lede">Everything shared with teammates, and everything the team builds, is open source. The starting code is a public, MIT-licensed baseline.</p>
-      <div class="stats" aria-label="At a glance">
-        <div class="stat">
-          <div class="n">Spring <small>2027</small></div>
-          <p><b>Student-initiated</b> Harvard ALM capstone.</p>
-        </div>
-        <div class="stat">
-          <div class="n">MIT <small>license</small></div>
-          <p><b>The public baseline</b> the project starts from.</p>
-        </div>
-        <div class="stat">
-          <div class="n">Browser</div>
-          <p><b>Runs in GitHub Codespaces</b> with nothing to install.</p>
-        </div>
-      </div>
+      <div class="eyebrow">Harvard ALM in Data Science &middot; Student-initiated capstone, Spring 2027</div>
+      <h1>When a system chooses its own experiments, how often are its findings wrong?</h1>
+      <p class="lede">This capstone team measures how often such a system&rsquo;s reported findings are wrong, and what each safeguard costs in extra measurements.</p>
+      <ul class="feats" aria-label="At a glance">
+        <li>Open source throughout</li>
+        <li>A GPU is available to the team</li>
+        <li>No domain background is required</li>
+      </ul>
       <div class="links hero-actions">
         <a class="btn primary" href="#run">Run the baseline &darr;</a>
+        <a class="btn" href="mailto:?subject=SNPTX%20capstone%3A%20run%20the%20baseline&amp;body=https%3A%2F%2Fsnptx1.github.io%2Fsnptx-academic%2Fpages%2Fcapstone.html">Email this page to myself</a>
         <!-- slot: "Express interest" button, added once the interest form exists -->
+      </div>
+      <div class="shown wide">
+        <div class="shown-head"><span>The baseline the project starts from</span><a href="https://github.com/snptx1/snptx-repro-discovery">Repository &rarr;</a></div>
+        <div class="stats" aria-label="The baseline, measured">
+          <div class="stat">
+            <span class="k">Closed-loop campaign</span>
+            <!-- hero:campaign:start --><div class="n">140 <small>of</small> 357</div><!-- hero:campaign:end -->
+            <img src="../assets/charts/hero-campaign.svg?v=7" alt="Fixed-sample tests 357 measurements, the campaign 140.">
+            <p><b>Measurements</b> for six go/no-go decisions, when the baseline is run as published.</p>
+          </div>
+          <div class="stat">
+            <span class="k">Run time</span>
+            <div class="n">5 <small>to</small> 9 <small>minutes</small></div>
+            <p><b>The whole campaign,</b> in a browser through GitHub Codespaces or on your own machine.</p>
+          </div>
+          <div class="stat">
+            <span class="k">Compute</span>
+            <div class="n">CPU <small>and</small> GPU</div>
+            <p><b>The baseline needs only a CPU.</b> A GPU is available to the team.</p>
+          </div>
+        </div>
       </div>
     </div>
   </header>
 
-  <!-- slot: the project (pitch copy, heading up to 8 words and up to 120 words) -->
-  <!-- slot: express interest (form link, one line each for January 5 and 6) -->
+  <section id="project" aria-labelledby="project-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">The project</div>
+        <h2 id="project-title">What the team builds</h2>
+        <p>A system that chooses its own experiments also chooses the evidence its conclusions rest on. The team builds an open benchmark on public data where the true answers are known. No domain background is required.</p>
+      </div>
+      <figure class="diagram layers-fig">
+        <h3>Five layers of the project, and where each starts in the baseline</h3>
+        <div class="key" aria-label="Color key"><span class="role-run">Runs the work</span><span class="role-decide">Decides</span><span class="role-check">Checks and records</span></div>
+        <ol class="lstack">
+          <li class="role-run"><span class="mk" aria-hidden="true"></span><div><h4>Tasks and data</h4><p>Datasets, splits, definitions of a true finding, license records</p><p class="where"><a href="https://github.com/snptx1/snptx-repro-discovery/blob/main/src/adapters/admet.py"><code>src/<wbr>adapters/<wbr>admet.py</code></a></p></div></li>
+          <li class="role-run"><span class="mk" aria-hidden="true"></span><div><h4>Models and uncertainty</h4><p>Predictive models, calibration, matched compute budgets</p><p class="where"><a href="https://github.com/snptx1/snptx-repro-discovery/blob/main/src/safety/uncertainty.py"><code>src/<wbr>safety/<wbr>uncertainty.py</code></a> <a href="https://github.com/snptx1/snptx-repro-discovery/blob/main/src/models/gnn.py"><code>src/<wbr>models/<wbr>gnn.py</code></a></p></div></li>
+          <li class="role-decide"><span class="mk" aria-hidden="true"></span><div><h4>Decision policies</h4><p>Rules for what to measure next and when to stop</p><p class="where"><a href="https://github.com/snptx1/snptx-repro-discovery/blob/main/src/intelligence/experiment_design.py"><code>src/<wbr>intelligence/<wbr>experiment_design.py</code></a></p></div></li>
+          <li class="role-check"><span class="mk" aria-hidden="true"></span><div><h4>Statistical safeguards</h4><p>What a campaign is allowed to claim</p><p class="where"><a href="https://github.com/snptx1/snptx-repro-discovery/blob/main/src/intelligence/experiment_design.py"><code>src/<wbr>intelligence/<wbr>experiment_design.py</code></a> <a href="https://github.com/snptx1/snptx-repro-discovery/blob/main/src/safety/uncertainty.py"><code>src/<wbr>safety/<wbr>uncertainty.py</code></a></p></div></li>
+          <li class="role-check"><span class="mk" aria-hidden="true"></span><div><h4>Evaluation harness</h4><p>Repeated runs at scale, record-keeping, comparison, reporting</p><p class="where"><a href="https://github.com/snptx1/snptx-repro-discovery/blob/main/preprint/e8_campaign.py"><code>preprint/<wbr>e8_campaign.py</code></a> <a href="https://github.com/snptx1/snptx-repro-discovery/blob/main/src/intelligence/catalog.py"><code>src/<wbr>intelligence/<wbr>catalog.py</code></a></p></div></li>
+        </ol>
+      </figure>
+    </div>
+  </section>
+
+  <!-- slot: express interest (form link), added once the interest form exists -->
 
   <section id="run" aria-labelledby="run-title">
     <div class="wrap">
@@ -71,19 +104,20 @@
         <a class="btn primary" href="https://github.com/snptx1/snptx-repro-discovery">Repository &rarr;</a>
       </div>
       <div class="two run-grid">
-        <div>
+        <div class="run-steps">
+          <p class="phone-note"><b>The run needs a laptop.</b> <a class="btn" href="mailto:?subject=SNPTX%20capstone%3A%20run%20the%20baseline&amp;body=https%3A%2F%2Fsnptx1.github.io%2Fsnptx-academic%2Fpages%2Fcapstone.html">Email this page to myself</a></p>
           <div class="browser-path first">
-            <h4>In a browser, with nothing installed</h4>
-            <ol>
+            <h3>In a browser, with nothing installed</h3>
+            <ol class="steps">
               <li>Sign in to GitHub and open the <a href="https://github.com/snptx1/snptx-repro-discovery">snptx-repro-discovery repository</a>.</li>
               <li>Click the green <b>Code</b> button, choose the <b>Codespaces</b> tab, then <b>Create codespace on main</b>.</li>
-              <li>Wait while the codespace sets itself up. It installs everything it needs, which takes several minutes.</li>
-              <li>When the terminal at the bottom of the window shows a prompt, type <code>make test</code> and press Enter.</li>
-              <li>Then type <code>make repro-campaign</code> and press Enter. The campaign takes five to nine minutes.</li>
+              <li>Wait while the codespace sets itself up. It installs everything it needs. <span class="t">Several minutes</span></li>
+              <li>When the terminal at the bottom of the window shows a prompt, type <code>make test</code> and press Enter. <span class="t">About 15 seconds</span></li>
+              <li>Then type <code>make repro-campaign</code> and press Enter. <span class="t">5 to 9 minutes</span></li>
             </ol>
           </div>
           <div class="own-machine">
-            <h4>Or on your own machine</h4>
+            <h3>Or on your own machine</h3>
             <div class="codebox">
               <div class="codebox-head"><span>Shell</span><button type="button" class="copy" data-copy>Copy</button></div>
 <pre class="run">git clone https://github.com/snptx1/snptx-repro-discovery.git
@@ -92,17 +126,34 @@ make install
 make test
 make repro-campaign</pre>
             </div>
-            <p class="small muted" style="margin-top:12px">Needs Python 3.11, make and git. The first run downloads the public datasets. The install takes a few minutes, the tests about fifteen seconds and the campaign five to nine minutes, depending on the machine.</p>
+            <p class="small muted need">Needs Python 3.11, make and git. The first run downloads the public datasets. The install takes a few minutes, the tests about fifteen seconds and the campaign five to nine minutes, depending on the machine.</p>
           </div>
         </div>
-        <figure class="fig">
+        <figure class="fig run-result">
           <h4>What you should see</h4>
-          <picture><source media="(max-width: 560px)" srcset="../assets/charts/p1-campaign-narrow.svg?v=2"><img src="../assets/charts/p1-campaign.svg?v=2" alt="Bar chart of measurements used against the fixed-sample requirement for six endpoints. BBB 38 of 68.7, AMES 24 of 68.7, hERG 18 of 49, Solubility 10 of 68.7, Caco2 17 of 68.7, HIA 33 of 33."></picture>
-          <figcaption>Six GO decisions from <b>140 measurements</b>, where fixed-sample tests would need 357. The run ends with these two lines:</figcaption>
-<pre class="run expect">totals: used 140 vs fixed 357 measurements -&gt; saved 61%
-decisions: 6 GO / 0 NO-GO across 6 endpoints</pre>
+          <picture><source media="(max-width: 560px)" srcset="../assets/charts/p1-campaign-narrow.svg?v=7"><img src="../assets/charts/p1-campaign.svg?v=7" alt="Bar chart of measurements used against the fixed-sample requirement for six endpoints. BBB 38 of 68.7, AMES 24 of 68.7, hERG 18 of 49, Solubility 10 of 68.7, Caco2 17 of 68.7, HIA 33 of 33."></picture>
+          <!-- run:caption:start --><figcaption>Six GO decisions from <b>140 measurements</b>, where fixed-sample tests would need 357. The run ends with these two lines:</figcaption><!-- run:caption:end -->
+          <div class="term"><div class="term-head">Terminal</div><!-- run:log:start --><pre class="run"><span class="cmd">$ make repro-campaign</span>
+<span class="dim">&hellip;</span>
+totals: used 140 vs fixed 357 measurements -&gt; saved 61%
+decisions: 6 GO / 0 NO-GO across 6 endpoints</pre><!-- run:log:end --></div>
+          <div class="src">Data: <a href="https://github.com/snptx1/snptx-repro-discovery/blob/main/preprint/e8_campaign_results.json">e8_campaign_results.json</a></div>
         </figure>
       </div>
+    </div>
+  </section>
+
+  <section id="dates" aria-labelledby="dates-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Dates</div>
+        <h2 id="dates-title">January 5 and 6, then the Spring term</h2>
+      </div>
+      <ol class="dirs when">
+        <li class="dir"><span class="from">January 5</span><h3>The pitch</h3><p>In class, then a longer session after class.</p></li>
+        <li class="dir"><span class="from">January 6</span><h3>Working session</h3><p>After class. Install the baseline together.</p></li>
+        <li class="dir"><span class="from">Spring 2027</span><h3>The capstone</h3><p>The project runs through the Spring term.</p></li>
+      </ol>
     </div>
   </section>
 
