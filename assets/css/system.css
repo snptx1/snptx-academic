@@ -15,12 +15,20 @@
 .sysmap .cap { font-size: 13.5px; font-weight: 700; letter-spacing: 1.6px; }
 .sysmap .ln { font-size: 15px; }
 .sysmap .note { font-size: 12px; font-weight: 700; letter-spacing: 1.4px; fill: #a3b0ba; }
+.sysmap .st { font-size: 17.5px; font-weight: 700; }
+.sysmap .cap2 { font-size: 11.5px; font-weight: 700; letter-spacing: 1.4px; fill: #c5d0d9; }
+.sysmap .ln2 { font-size: 13.5px; }
+.sysmap .sub { font-size: 13.5px; fill: #a3b0ba; }
+.sysmap .chip { font-size: 13px; font-weight: 600; }
+.sysmap .run { font-size: 14px; font-weight: 600; }
+.sysmap .fam { font-size: 12.5px; fill: #c5d0d9; }
+.sysmap .passive { pointer-events: none; }
 .sysmap .bn { font-size: 14px; font-weight: 800; text-anchor: middle; }
 .sysmap a { cursor: pointer; }
 .sysmap a:hover .box, .sysmap a:focus-visible .box { fill: #1f303c; stroke-width: 3.5; }
 .sysmap a:focus-visible { outline: none; }
 .sysmap a:focus-visible .box { stroke: #ffffff; }
-.sysmap a:hover .cap, .sysmap a:focus-visible .cap { text-decoration: underline; }
+.sysmap a:hover :is(.cap, .cap2), .sysmap a:focus-visible :is(.cap, .cap2) { text-decoration: underline; }
 /* pointing at a part keeps its own arrows bright and dims the rest */
 .sysmap:has(a:is(:hover, :focus-visible)) .e { opacity: 0.28; }
 .sysmap:has(a.p1:is(:hover, :focus-visible)) .e:is(.f1, .t1),
@@ -41,7 +49,7 @@
 .parts small { color: var(--ink-2); font-size: 0.88rem; line-height: 1.35; }
 .parts .num, .rail .num { flex: none; width: calc(1.75em * var(--grow, 1)); height: calc(1.75em * var(--grow, 1)); border-radius: var(--radius, 50%); clip-path: var(--shape, none); display: grid; place-items: center; background: var(--c); color: var(--ct); font-weight: 800; font-size: 0.86rem; line-height: 1; }
 .hero.system figcaption { display: none; }
-@media (max-width: 960px) {
+@media (max-width: 1180px) {
   .sysmap { display: none; }
   .parts { display: grid; }
   .hero.system figcaption { display: block; }
