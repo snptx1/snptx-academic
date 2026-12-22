@@ -6,12 +6,12 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f5f6f2" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1519" media="(prefers-color-scheme: dark)">
-<meta name="description" content="A student-initiated Harvard ALM capstone for Spring 2027 that measures how often a system choosing its own experiments reports a wrong finding. Open source throughout, starting from a public, MIT-licensed baseline that runs in a browser.">
+<meta name="description" content="A student-initiated Harvard ALM capstone for Spring 2027 that measures the error rate of the findings a system reports when it chooses its own experiments. Open source throughout, starting from a public, MIT-licensed baseline that runs in a browser.">
 <title>SNPTX capstone: a student-initiated Harvard ALM project, Spring 2027</title>
 <link rel="icon" type="image/png" href="../assets/brand/favicon.png">
 <link rel="preload" href="../assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/snptx.css?v=6">
-<link rel="stylesheet" href="../assets/css/capstone.css?v=8">
+<link rel="stylesheet" href="../assets/css/capstone.css?v=9">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -35,7 +35,7 @@
     <div class="wrap">
       <div class="eyebrow">Harvard ALM in Data Science &middot; Student-initiated capstone, Spring 2027</div>
       <h1>When a system chooses its own experiments, how far can its findings be trusted?</h1>
-      <p class="lede">This capstone team measures how often such a system&rsquo;s reported findings are wrong, and what each safeguard costs in extra measurements.</p>
+      <p class="lede">This capstone team measures the error rate of such a system&rsquo;s reported findings, and what each safeguard costs in extra measurements.</p>
       <ul class="feats" aria-label="At a glance">
         <li>Open source throughout</li>
         <li>$25k in AWS GPU is available to the team</li>
@@ -52,7 +52,7 @@
           <div class="stat">
             <span class="k">Closed-loop campaign</span>
             <!-- hero:campaign:start --><div class="n">140 <small>of</small> 357</div><!-- hero:campaign:end -->
-            <img src="../assets/charts/hero-campaign.svg?v=8" alt="Fixed-sample tests 357 measurements, the campaign 140.">
+            <img src="../assets/charts/hero-campaign.svg?v=9" alt="Fixed-sample tests 357 measurements, the campaign 140.">
             <p><b>Measurements</b> for six go/no-go decisions, when the baseline is run as published.</p>
           </div>
           <div class="stat">
@@ -131,7 +131,7 @@ make repro-campaign</pre>
         </div>
         <figure class="fig run-result">
           <h4>What you should see</h4>
-          <picture><source media="(max-width: 560px)" srcset="../assets/charts/p1-campaign-narrow.svg?v=8"><img src="../assets/charts/p1-campaign.svg?v=8" alt="Bar chart of measurements used against the fixed-sample requirement for six endpoints. BBB 38 of 68.7, AMES 24 of 68.7, hERG 18 of 49, Solubility 10 of 68.7, Caco2 17 of 68.7, HIA 33 of 33."></picture>
+          <picture><source media="(max-width: 560px)" srcset="../assets/charts/p1-campaign-narrow.svg?v=9"><img src="../assets/charts/p1-campaign.svg?v=9" alt="Bar chart of measurements used against the fixed-sample requirement for six endpoints. BBB 38 of 68.7, AMES 24 of 68.7, hERG 18 of 49, Solubility 10 of 68.7, Caco2 17 of 68.7, HIA 33 of 33."></picture>
           <!-- run:caption:start --><figcaption>Six GO decisions from <b>140 measurements</b>, where fixed-sample tests would need 357. The run ends with these two lines:</figcaption><!-- run:caption:end -->
           <div class="term"><div class="term-head">Terminal</div><!-- run:log:start --><pre class="run"><span class="cmd">$ make repro-campaign</span>
 <span class="dim">&hellip;</span>
