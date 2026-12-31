@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//SNPTX//Capstone//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:capstone-jan6@snptx-academic
+DTSTAMP:20261230T000000Z
+DTSTART:20270106T223000Z
+DTEND:20270106T233000Z
+SUMMARY:SNPTX capstone: working session
+LOCATION:South Arcade Room\, Smith Campus Center\, Harvard University
+DESCRIPTION:After class. Install the baseline together and talk about who would own what. https://snptx1.github.io/snptx-academic/pages/capstone.html
+END:VEVENT
+END:VCALENDAR
