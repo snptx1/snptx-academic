@@ -6,12 +6,12 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f5f6f2" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1519" media="(prefers-color-scheme: dark)">
-<meta name="description" content="A student-initiated Harvard ALM capstone for Spring 2027 that measures the error rate of the findings a system reports when it chooses its own experiments. Open source throughout, starting from a public, MIT-licensed baseline that runs in a browser.">
+<meta name="description" content="A student-initiated Harvard ALM capstone for Spring 2027. A team takes the SNPTX decision engine from prototype to an open, pilot-ready release by May, with published evidence and a demo day. Open source throughout, starting from a public, MIT-licensed baseline that runs in a browser.">
 <title>SNPTX capstone: a student-initiated Harvard ALM project, Spring 2027</title>
 <link rel="icon" type="image/png" href="../assets/brand/favicon.png">
 <link rel="preload" href="../assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/snptx.css?v=7">
-<link rel="stylesheet" href="../assets/css/capstone.css?v=9">
+<link rel="stylesheet" href="../assets/css/capstone.css?v=10">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -33,12 +33,12 @@
   <header class="hero dark capstone" id="top">
     <div class="wrap">
       <div class="eyebrow">Harvard ALM in Data Science &middot; Student-initiated capstone, Spring 2027</div>
-      <h1>When a system chooses its own experiments, how far can its findings be trusted?</h1>
-      <p class="lede">This capstone team measures the error rate of such a system&rsquo;s reported findings, and what each safeguard costs in extra measurements.</p>
+      <h1>A team takes the SNPTX decision engine from prototype to pilot-ready by May</h1>
+      <p class="lede">SNPTX is an autonomous decision engine for biomedical discovery, from an early stage startup that is a member venture at the Harvard Innovation Labs. The team ships an open release of the engine, publishes the evidence that it holds up, and presents it at a demo day.</p>
       <ul class="feats" aria-label="At a glance">
         <li>Open source throughout</li>
         <li>$25k in AWS GPU is available to the team</li>
-        <li>No domain background is required</li>
+        <li>No biomedical background is required</li>
       </ul>
       <div class="links hero-actions">
         <a class="btn primary" href="#run">Run the baseline &darr;</a>
@@ -74,19 +74,48 @@
       <div class="section-head">
         <div class="eyebrow">The project</div>
         <h2 id="project-title">What the team builds</h2>
-        <p>A system that chooses its own experiments also chooses the evidence its conclusions rest on. The team builds an open benchmark on public data where the true answers are known. No domain background is required.</p>
+        <p>An open, pilot-ready release of the engine. Pilot-ready means that someone outside the team starts from a clean machine and the documentation, and gets a finished, traceable decision report on data they bring. The team also publishes the evidence that the engine&rsquo;s promises hold on data where the answer is known.</p>
       </div>
       <figure class="diagram layers-fig">
-        <h3>Five layers of the project, and where each starts in the baseline</h3>
+        <h3>Each teammate owns a showcase and a question</h3>
         <div class="key" aria-label="Color key"><span class="role-run">Runs the work</span><span class="role-decide">Decides</span><span class="role-check">Checks and records</span></div>
+        <p class="sub">A showcase, first and fast: the engine on one kind of data</p>
         <ol class="lstack">
-          <li class="role-run"><span class="mk" aria-hidden="true"></span><div><h4>Tasks and data</h4><p>Datasets, splits, definitions of a true finding, license records</p><p class="where"><a href="https://github.com/snptx1/snptx-repro-discovery/blob/main/src/adapters/admet.py"><code>src/<wbr>adapters/<wbr>admet.py</code></a></p></div></li>
-          <li class="role-run"><span class="mk" aria-hidden="true"></span><div><h4>Models and uncertainty</h4><p>Predictive models, calibration, matched compute budgets</p><p class="where"><a href="https://github.com/snptx1/snptx-repro-discovery/blob/main/src/safety/uncertainty.py"><code>src/<wbr>safety/<wbr>uncertainty.py</code></a> <a href="https://github.com/snptx1/snptx-repro-discovery/blob/main/src/models/gnn.py"><code>src/<wbr>models/<wbr>gnn.py</code></a></p></div></li>
-          <li class="role-decide"><span class="mk" aria-hidden="true"></span><div><h4>Decision policies</h4><p>Rules for what to measure next and when to stop</p><p class="where"><a href="https://github.com/snptx1/snptx-repro-discovery/blob/main/src/intelligence/experiment_design.py"><code>src/<wbr>intelligence/<wbr>experiment_design.py</code></a></p></div></li>
-          <li class="role-check"><span class="mk" aria-hidden="true"></span><div><h4>Statistical safeguards</h4><p>What a campaign is allowed to claim</p><p class="where"><a href="https://github.com/snptx1/snptx-repro-discovery/blob/main/src/intelligence/experiment_design.py"><code>src/<wbr>intelligence/<wbr>experiment_design.py</code></a> <a href="https://github.com/snptx1/snptx-repro-discovery/blob/main/src/safety/uncertainty.py"><code>src/<wbr>safety/<wbr>uncertainty.py</code></a></p></div></li>
-          <li class="role-check"><span class="mk" aria-hidden="true"></span><div><h4>Evaluation harness</h4><p>Repeated runs at scale, record-keeping, comparison, reporting</p><p class="where"><a href="https://github.com/snptx1/snptx-repro-discovery/blob/main/preprint/e8_campaign.py"><code>preprint/<wbr>e8_campaign.py</code></a> <a href="https://github.com/snptx1/snptx-repro-discovery/blob/main/src/intelligence/catalog.py"><code>src/<wbr>intelligence/<wbr>catalog.py</code></a></p></div></li>
+          <li class="role-run"><span class="mk" aria-hidden="true"></span><div><h4>Clinical tables</h4><p>Records in rows and columns, with one outcome per record</p></div></li>
+          <li class="role-run"><span class="mk" aria-hidden="true"></span><div><h4>Molecular property tables</h4><p>The kind of data the baseline already runs on</p><p class="where"><a href="https://github.com/snptx1/snptx-repro-discovery/blob/main/src/adapters/admet.py"><code>src/<wbr>adapters/<wbr>admet.py</code></a></p></div></li>
+          <li class="role-run"><span class="mk" aria-hidden="true"></span><div><h4>Images</h4><p>Labeled image collections</p></div></li>
+          <li class="role-run"><span class="mk" aria-hidden="true"></span><div><h4>Graphs</h4><p>Entities and the relationships between them</p></div></li>
         </ol>
+        <p class="sub">A question about the engine, carried through the term and tested on everyone&rsquo;s data</p>
+        <ol class="lstack">
+          <li class="role-check"><span class="mk" aria-hidden="true"></span><div><h4>Does the error rate hold over hundreds of runs?</h4><p>The stopping rule and its promised rate of false GO decisions</p><p class="where"><a href="https://github.com/snptx1/snptx-repro-discovery/blob/main/src/intelligence/experiment_design.py"><code>src/<wbr>intelligence/<wbr>experiment_design.py</code></a></p></div></li>
+          <li class="role-check"><span class="mk" aria-hidden="true"></span><div><h4>Does the uncertainty hold when the data shifts?</h4><p>Prediction sets and their measured coverage</p><p class="where"><a href="https://github.com/snptx1/snptx-repro-discovery/blob/main/src/safety/uncertainty.py"><code>src/<wbr>safety/<wbr>uncertainty.py</code></a></p></div></li>
+          <li class="role-decide"><span class="mk" aria-hidden="true"></span><div><h4>Does choosing what to measure next beat random?</h4><p>Acquisition rules, connected to the campaign and tested</p><p class="where"><a href="https://github.com/snptx1/snptx-repro-discovery/blob/main/src/intelligence/surrogate.py"><code>src/<wbr>intelligence/<wbr>surrogate.py</code></a></p></div></li>
+          <li class="role-check"><span class="mk" aria-hidden="true"></span><div><h4>How does it compare with today&rsquo;s tools?</h4><p>The same decisions, made with standard methods</p><p class="where"><a href="https://github.com/snptx1/snptx-repro-discovery/blob/main/preprint/e8_campaign.py"><code>preprint/<wbr>e8_campaign.py</code></a></p></div></li>
+        </ol>
+        <p class="sub fine">The four kinds of data and the four questions are a starting set. The team confirms them during the residency.</p>
       </figure>
+      <div class="two leave">
+        <div>
+          <h3>What you leave with</h3>
+          <ul class="plain-list">
+            <li>A showcase with your name on it</li>
+            <li>A shipped open-source release</li>
+            <li>A recorded demo</li>
+            <li>Co-authorship on the evidence write-up</li>
+            <li>A term spent inside an early startup</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Shared across the team</h3>
+          <ul class="plain-list">
+            <li>The core release</li>
+            <li>The evidence package</li>
+            <li>Documentation</li>
+            <li>The demo day</li>
+          </ul>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -146,12 +175,15 @@ decisions: 6 GO / 0 NO-GO across 6 endpoints</pre><!-- run:log:end --></div>
     <div class="wrap">
       <div class="section-head">
         <div class="eyebrow">Dates</div>
-        <h2 id="dates-title">January 5 and 6, then the Spring term</h2>
+        <h2 id="dates-title">January 5 and 6, then February to May</h2>
       </div>
       <ol class="dirs when">
-        <li class="dir"><span class="from">January 5</span><h3>The pitch</h3><p>In class, then a longer session after class.</p></li>
-        <li class="dir"><span class="from">January 6</span><h3>Working session</h3><p>After class. Install the baseline together.</p></li>
-        <li class="dir"><span class="from">Spring 2027</span><h3>The capstone</h3><p>The project runs through the Spring term.</p></li>
+        <li class="dir"><span class="from">January 5</span><h3>The pitch</h3><p>In class. Then at 5:30 PM in the South Arcade Room, Smith Campus Center, where the engine runs live.</p></li>
+        <li class="dir"><span class="from">January 6</span><h3>Working session</h3><p>5:30 PM, South Arcade Room, Smith Campus Center. Install the baseline together and talk about who would own what.</p></li>
+        <li class="dir"><span class="from">February</span><h3>Release 0.1</h3><p>One clean path from a table of data to a decision report that can be traced.</p></li>
+        <li class="dir"><span class="from">March</span><h3>Showcases</h3><p>Side by side, one owner each.</p></li>
+        <li class="dir"><span class="from">April</span><h3>Evidence</h3><p>The engine&rsquo;s promises checked on data where the answer is known, and published.</p></li>
+        <li class="dir"><span class="from">May</span><h3>Demo day</h3><p>Live on Zoom, and recorded.</p></li>
       </ol>
     </div>
   </section>
@@ -182,6 +214,7 @@ decisions: 6 GO / 0 NO-GO across 6 endpoints</pre><!-- run:log:end --></div>
             <li>Everything shared with teammates is open source.</li>
             <li>Everything the team builds is open source.</li>
             <li>The baseline uses public datasets only.</li>
+            <li>The team writes its own charter.</li>
           </ul>
         </div>
         <div>

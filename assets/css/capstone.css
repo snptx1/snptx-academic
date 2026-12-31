@@ -21,7 +21,7 @@
 .hero.dark .btn:not(.primary):hover { border-color: #ffffff; }
 .hero.dark a:focus-visible { outline-color: #ffffff; }
 
-/* ---------- The project: five layers ---------- */
+/* ---------- The project: a showcase and a question ---------- */
 
 .layers-fig { margin-bottom: 0; padding: 22px 22px 24px; }
 .layers-fig h3 { font-size: 1.28rem; }
@@ -37,6 +37,13 @@
 .lstack a { color: var(--link); }
 @media (max-width: 1100px) { .lstack li > div { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 560px) { .layers-fig { padding: 16px; } .lstack li { padding: 12px 14px 13px; gap: 12px; } }
+
+/* a showcase and a question: two short lists inside the figure, then what each teammate leaves with */
+.layers-fig .sub { margin: 20px 0 10px; font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 600; color: #a3b0ba; }
+.layers-fig .key + .sub { margin-top: 16px; }
+.layers-fig .sub.fine { margin: 16px 0 0; text-transform: none; letter-spacing: 0; font-weight: 400; font-size: 0.9rem; }
+#project .leave { margin-top: 30px; }
+#project .leave h3 { font-size: 1.15rem; margin-bottom: 10px; }
 
 /* ---------- Run the baseline ---------- */
 
