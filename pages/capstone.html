@@ -11,7 +11,7 @@
 <link rel="icon" type="image/png" href="../assets/brand/favicon.png">
 <link rel="preload" href="../assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/snptx.css?v=7">
-<link rel="stylesheet" href="../assets/css/capstone.css?v=11">
+<link rel="stylesheet" href="../assets/css/capstone.css?v=12">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -36,19 +36,9 @@
         <div class="cap-text">
           <div class="eyebrow">Harvard ALM in Data Science &middot; Student-initiated capstone, Spring 2027</div>
           <h1>This spring, a Capstone team will take SNPTX from prototype to pilot-ready.</h1>
-          <a class="when-card" href="#when"><span class="wk">After class</span><b>January 5 &middot; 5:30 PM</b><span class="wl">South Arcade Room, Smith Campus Center</span></a>
-          <p class="lede">SNPTX is an autonomous decision engine for biomedical discovery, from an early stage startup that is a member venture at the Harvard Innovation Labs. The team ships an open release of the engine, publishes the evidence that it holds up, and presents it at a demo day.</p>
-          <ul class="feats" aria-label="At a glance">
-            <li>Open source throughout</li>
-            <li>$25k in AWS GPU is available to the team</li>
-            <li>No biomedical background is required</li>
-          </ul>
-          <div class="links hero-actions">
-            <a class="btn primary" href="../assets/capstone/snptx-capstone-jan5.ics">Add January 5 to my calendar</a>
-            <a class="btn" href="#run">Run the baseline &darr;</a>
-            <a class="btn" href="mailto:?subject=SNPTX%20capstone%3A%20run%20the%20baseline&amp;body=https%3A%2F%2Fsnptx1.github.io%2Fsnptx-academic%2Fpages%2Fcapstone.html">Email this page to myself</a>
-            <!-- slot: "Express interest" button, added once the interest form exists -->
-          </div>
+          <p class="lede">The team ships an open release of the engine, publishes the evidence that it holds up, and presents it at a demo day.</p>
+          <a class="when-card" href="../assets/capstone/snptx-capstone-jan5.ics"><span class="wk">After class</span><b>January 5 &middot; 5:30 PM</b><span class="wl">South Arcade Room, Smith Campus Center</span><span class="wa">Add to calendar &rarr;</span></a>
+          <!-- slot: "Express interest" button, added once the interest form exists -->
         </div>
         <figure class="cap-loop">
         <svg viewBox="0 0 520 470" role="img" aria-label="A loop of four steps: predict, measure, decide, record. Decide is the engine's step.">
@@ -66,29 +56,7 @@
           <rect class="cl-node cl-check" x="10" y="205" width="144" height="54" rx="27"/><text class="cl-t" x="82" y="240">Record</text>
           <text class="cl-name" x="260" y="236">SNPTX</text><text class="cl-sub" x="260" y="268">Decision engine</text>
         </svg>
-        <figcaption>Every experiment goes around this loop. The engine was built for the third step, and it decides when the evidence is enough to act.</figcaption>
       </figure>
-      </div>
-      <div class="shown wide">
-        <div class="shown-head"><span>The baseline the project starts from</span><a href="https://github.com/snptx1/snptx-repro-discovery">Repository &rarr;</a></div>
-        <div class="stats" aria-label="The baseline, measured">
-          <div class="stat">
-            <span class="k">Closed-loop campaign</span>
-            <!-- hero:campaign:start --><div class="n">140 <small>of</small> 357</div><!-- hero:campaign:end -->
-            <img src="../assets/charts/hero-campaign.svg?v=9" alt="Fixed-sample tests 357 measurements, the campaign 140.">
-            <p><b>Measurements</b> for six go/no-go decisions, when the baseline is run as published.</p>
-          </div>
-          <div class="stat">
-            <span class="k">Run time</span>
-            <div class="n">5 <small>to</small> 9 <small>minutes</small></div>
-            <p><b>The whole campaign,</b> in a browser through GitHub Codespaces or on your own machine.</p>
-          </div>
-          <div class="stat">
-            <span class="k">Compute</span>
-            <div class="n">CPU <small>and</small> GPU</div>
-            <p><b>The baseline needs only a CPU.</b> $25k in AWS GPU is available to the team.</p>
-          </div>
-        </div>
       </div>
     </div>
   </header>
@@ -103,7 +71,7 @@
         <div class="sess-card">
           <span class="from">January 5 &middot; 5:30 PM</span>
           <h3>Live demo and team formation</h3>
-          <p>South Arcade Room, Smith Campus Center. See the engine run live, hear what each teammate would own, and meet the others who are interested, the evening before the first round of team formation in class.</p>
+          <p>South Arcade Room, Smith Campus Center. See the engine run live, hear what each teammate would own, and meet the others who are interested.</p>
           <div class="links"><a class="btn primary" href="../assets/capstone/snptx-capstone-jan5.ics">Add to calendar</a><a class="btn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=SNPTX%20capstone%3A%20live%20demo%20and%20team%20formation&amp;dates=20270105T223000Z%2F20270105T233000Z&amp;location=South%20Arcade%20Room%2C%20Smith%20Campus%20Center%2C%20Harvard%20University&amp;details=https%3A%2F%2Fsnptx1.github.io%2Fsnptx-academic%2Fpages%2Fcapstone.html">Google Calendar</a></div>
         </div>
         <div class="sess-card">
@@ -148,7 +116,9 @@
       <div class="section-head">
         <div class="eyebrow">The project</div>
         <h2 id="ships-title">What the team builds</h2>
-        <p>An open, pilot-ready release of the engine. Pilot-ready means that someone outside the team starts from a clean machine and the documentation, and gets a finished, traceable decision report on data they bring. The team also publishes the evidence that the engine&rsquo;s promises hold on data where the answer is known.</p>
+        <p>SNPTX is an autonomous decision engine for biomedical discovery, from an early stage startup that is a member venture at the Harvard Innovation Labs.</p>
+        <p>The team builds an open, pilot-ready release of the engine. Pilot-ready means that someone outside the team starts from a clean machine and the documentation, and gets a finished, traceable decision report on data they bring. The team also publishes the evidence that the engine&rsquo;s promises hold on data where the answer is known.</p>
+        <p class="quiet">Open source throughout &middot; $25k in AWS GPU is available to the team &middot; No biomedical background is required</p>
       </div>
       <figure class="diagram road">
         <h3>January to May</h3>
@@ -199,6 +169,29 @@
         </div>
         <a class="btn primary" href="https://github.com/snptx1/snptx-repro-discovery">Repository &rarr;</a>
       </div>
+      <figure class="diagram base-stats">
+      <div class="shown wide">
+        <div class="shown-head"><span>The baseline the project starts from</span><a href="https://github.com/snptx1/snptx-repro-discovery">Repository &rarr;</a></div>
+        <div class="stats" aria-label="The baseline, measured">
+          <div class="stat">
+            <span class="k">Closed-loop campaign</span>
+            <!-- hero:campaign:start --><div class="n">140 <small>of</small> 357</div><!-- hero:campaign:end -->
+            <img src="../assets/charts/hero-campaign.svg?v=9" alt="Fixed-sample tests 357 measurements, the campaign 140.">
+            <p><b>Measurements</b> for six go/no-go decisions, when the baseline is run as published.</p>
+          </div>
+          <div class="stat">
+            <span class="k">Run time</span>
+            <div class="n">5 <small>to</small> 9 <small>minutes</small></div>
+            <p><b>The whole campaign,</b> in a browser through GitHub Codespaces or on your own machine.</p>
+          </div>
+          <div class="stat">
+            <span class="k">Compute</span>
+            <div class="n">CPU <small>and</small> GPU</div>
+            <p><b>The baseline needs only a CPU.</b> $25k in AWS GPU is available to the team.</p>
+          </div>
+        </div>
+      </div>
+      </figure>
       <div class="two run-grid">
         <div class="run-steps">
           <p class="phone-note"><b>The run needs a laptop.</b> <a class="btn" href="mailto:?subject=SNPTX%20capstone%3A%20run%20the%20baseline&amp;body=https%3A%2F%2Fsnptx1.github.io%2Fsnptx-academic%2Fpages%2Fcapstone.html">Email this page to myself</a></p>
