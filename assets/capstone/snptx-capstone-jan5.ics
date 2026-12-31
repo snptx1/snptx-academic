@@ -8,8 +8,8 @@ UID:capstone-jan5@snptx-academic
 DTSTAMP:20261230T000000Z
 DTSTART:20270105T223000Z
 DTEND:20270105T233000Z
-SUMMARY:SNPTX capstone: the extended pitch
+SUMMARY:SNPTX capstone: live demo
 LOCATION:South Arcade Room\, Smith Campus Center\, Harvard University
-DESCRIPTION:After class. The engine runs live\, with time for questions. https://snptx1.github.io/snptx-academic/pages/capstone.html
+DESCRIPTION:After class. The engine runs live. https://snptx1.github.io/snptx-academic/pages/capstone.html
 END:VEVENT
 END:VCALENDAR
