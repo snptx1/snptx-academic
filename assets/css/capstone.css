@@ -133,3 +133,10 @@
 }
 
 #origin .links { margin-top: 18px; }
+
+/* ---------- Ground rules: three cards across ---------- */
+.rules { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.rules li { border: 1px solid var(--rule); border-radius: 10px; background: var(--surface); padding: 20px 22px 22px; display: grid; gap: 8px; align-content: start; }
+.rules h3 { font-size: 1.25rem; }
+.rules p { color: var(--ink-2); font-size: 1rem; }
+@media (max-width: 860px) { .rules { grid-template-columns: minmax(0, 1fr); gap: 12px; } }
